@@ -1,8 +1,11 @@
-.PHONY: extract clean all imss banxico inegi
+.PHONY: extract clean all catalogos imss banxico inegi
 
 all: extract clean
 
-extract: imss banxico inegi
+extract: catalogos imss banxico inegi
+
+catalogos:
+	uv run python -m durango.extract.catalogos
 
 imss:
 	uv run python -m durango.extract.imss --desde 2015-01 --hasta 2026-12
@@ -14,4 +17,5 @@ inegi:
 	uv run python -m durango.extract.inegi
 
 clean:
+	uv run python -m durango.clean.municipios
 	uv run python -m durango.clean.imss
