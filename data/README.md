@@ -38,6 +38,7 @@ Esta información alimenta la nota metodológica en `paper/`.
 - `tipo_reportado` y `estatus_reportado`: lo que dice la fuente, sin verificar
 - `estatus_verificable` (anunciado / en construcción / operando / sin evidencia) y `evidencia`: se llenan solo con evidencia independiente (IMSS, permisos, IED, visita)
 - `monto` en la `moneda` original (mdd o mdp), sin convertir
+- `hito_reportado` y `fecha_hito`: el último hito publicado (anuncio, primera piedra, inauguración) y su fecha; sirve para separar proyectos anteriores a 2025
 
 ## declaraciones.csv
 
