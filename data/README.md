@@ -18,9 +18,28 @@ Esta información alimenta la nota metodológica en `paper/`.
 - Una fila por municipio (39). Cruce por nombre sin acentos; el script falla si alguno queda sin pareja
 - Variables: `cvegeo`, `cve_mun_inegi`, `municipio`, `pob_total_2020` (Censo 2020), `cve_municipio_imss`
 
+## remesas_municipio.csv
+
+- Fuente: Banxico, SIE, cuadro CE166 "Ingresos por remesas, distribución por municipio" (series SE41477–SE41516)
+- Corte: trimestral, de 2013-T1 al último trimestre publicado (2026-T3 al 7 dic. 2026)
+- Variables: `cvegeo` (vacío para "No identificado"), `municipio`, `trimestre` (p. ej. `2026Q3`), `mdd` (millones de dólares corrientes)
+- Control: la suma de los municipios cuadra con el total de Durango de CE100 (tolerancia 0.5 mdd)
+
+## remesas_entidad.csv
+
+- Fuente: Banxico, SIE, cuadro CE100 "Ingresos por remesas, distribución por entidad federativa" (SE29670–SE29701; total nacional SE29702)
+- Corte: trimestral, de 2003-T1 al último trimestre publicado
+- Variables: `entidad` (32 entidades y "Nacional"), `trimestre`, `mdd`
+
 ## tracker_inversiones.csv
 
-- Fuente: boletines oficiales y prensa (captura manual)
-- Una fila por anuncio de inversión
-- `estatus_verificable`: anunciado / en construcción / operando / sin evidencia
-- `evidencia`: liga a la fuente que respalda el estatus
+- Fuente: notas de prensa y boletines (captura manual). Cada fila liga su fuente en `fuente_anuncio`
+- Una fila por proyecto. `en_lista_28` marca los 28 proyectos que el gobierno presentó el 2025-09-10 (4,170 mdd, 16,373 empleos directos) y repitió el 2026-01-19 con "más de 20 mil empleos directos"; el gobierno no publicó monto ni empleos por proyecto
+- `tipo_reportado` y `estatus_reportado`: lo que dice la fuente, sin verificar
+- `estatus_verificable` (anunciado / en construcción / operando / sin evidencia) y `evidencia`: se llenan solo con evidencia independiente (IMSS, permisos, IED, visita)
+- `monto` en la `moneda` original (mdd o mdp), sin convertir
+
+## declaraciones.csv
+
+- Afirmaciones públicas con fecha para la sección "Lo que se dijo vs. lo que dicen los datos"
+- `verificada_textual`: True si la cita se leyó en la fuente; False si viene de una referencia secundaria y falta confirmarla
