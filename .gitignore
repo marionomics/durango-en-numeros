@@ -1,0 +1,24 @@
+# Entorno
+.venv/
+__pycache__/
+*.pyc
+.env
+
+# Datos crudos (se regeneran con make extract)
+data/raw/*
+!data/raw/.gitkeep
+
+# Notebooks y LaTeX
+.ipynb_checkpoints/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.synctex.gz
+
+# macOS
+.DS_Store
+
+# Documentos internos de trabajo (no se publican)
+docs/interno/

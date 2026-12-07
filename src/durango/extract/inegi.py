@@ -1,0 +1,61 @@
+"""Descarga indicadores del Banco de Información Económica (BIE) de INEGI.
+
+Documentación: https://www.inegi.org.mx/servicios/api_indicadores.html
+Requiere INEGI_TOKEN en .env.
+
+POR LLENAR: los ids de indicador (INDICADORES), por ejemplo el ITAEE de
+Durango, la informalidad laboral y la tasa de desocupación estatal. Se
+buscan con el constructor de consultas de la misma página.
+"""
+
+from __future__ import annotations
+
+import pandas as pd
+import requests
+
+from durango.config import CVE_ENT_INEGI, INEGI_TOKEN, RAW
+
+API = (
+    "https://www.inegi.org.mx/app/api/indicadores/desarrolladores/jsonxml/"
+    "INDICATOR/{ind}/es/{area}/false/{fuente}/2.0/{token}?type=json"
+)
+
+# nombre_legible -> (id_indicador, fuente "BIE" o "BISE")
+INDICADORES: dict[str, tuple[str, str]] = {
+    # "itaee_durango": ("...", "BIE"),
+}
+
+AREA = f"070000{CVE_ENT_INEGI}"  # área geográfica estatal; verificar formato
+
+
+def descargar() -> pd.DataFrame:
+    if not INEGI_TOKEN:
+        raise SystemExit("Falta INEGI_TOKEN en .env")
+    if not INDICADORES:
+        raise SystemExit("Llena INDICADORES antes de correr")
+
+    filas = []
+    for nombre, (ind, fuente) in INDICADORES.items():
+        url = API.format(ind=ind, area=AREA, fuente=fuente, token=INEGI_TOKEN)
+        resp = requests.get(url, timeout=120)
+        resp.raise_for_status()
+        for serie in resp.json()["Series"]:
+            for obs in serie["OBSERVATIONS"]:
+                filas.append(
+                    {"indicador": nombre, "periodo": obs["TIME_PERIOD"], "valor": obs["OBS_VALUE"]}
+                )
+    df = pd.DataFrame(filas)
+    df["valor"] = pd.to_numeric(df["valor"], errors="coerce")
+    return df
+
+
+def main() -> None:
+    df = descargar()
+    destino = RAW / "inegi" / "bie.parquet"
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    df.to_parquet(destino, index=False)
+    print(f"[inegi] {len(df):,} observaciones")
+
+
+if __name__ == "__main__":
+    main()

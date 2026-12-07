@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Si usas estos datos o código, por favor cítalos así."
+title: "Durango en Números 2027"
+authors:
+  - family-names: "García Meza"
+    given-names: "Mario A."
+  - name: "Colegio de Economistas de Durango"
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/marionomics/durango-en-numeros"
