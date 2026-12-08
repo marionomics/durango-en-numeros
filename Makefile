@@ -23,3 +23,4 @@ clean:
 
 figures:
 	uv run python -m durango.figures.remesas
+	uv run python -m durango.figures.empleo
