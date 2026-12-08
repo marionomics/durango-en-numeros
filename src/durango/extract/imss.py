@@ -57,9 +57,13 @@ def recursos_del_anio(anio: int) -> dict[str, str]:
     """Devuelve {nombre_de_archivo: url} de los recursos del conjunto asg-AAAA."""
     if anio not in _cache_paquetes:
         resp = requests.get(CKAN_API, params={"id": f"asg-{anio}"}, timeout=60)
-        if resp.status_code != 200 or not resp.json().get("success"):
-            print(f"[imss] asg-{anio}: no se encontró el conjunto (HTTP {resp.status_code})")
+        if resp.status_code == 404:
+            print(f"[imss] asg-{anio}: el conjunto no existe")
             _cache_paquetes[anio] = {}
+        elif resp.status_code != 200 or not resp.json().get("success"):
+            # 403, 5xx, etc.: el portal no respondió. No es "no publicado"; se reporta
+            # como falla para que la corrida termine con error y se reintente después.
+            raise requests.HTTPError(f"asg-{anio}: HTTP {resp.status_code} del portal")
         else:
             recursos = resp.json()["result"]["resources"]
             _cache_paquetes[anio] = {
