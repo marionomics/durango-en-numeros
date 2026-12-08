@@ -23,6 +23,8 @@ from __future__ import annotations
 
 import argparse
 import calendar
+import sys
+import time
 
 import pandas as pd
 import requests
@@ -35,6 +37,8 @@ SEP = "|"
 ENCODING = "latin-1"
 COL_ENTIDAD = "cve_entidad"
 CHUNK = 500_000
+INTENTOS = 4
+ESPERA_S = 30  # se duplica en cada reintento
 
 _cache_paquetes: dict[int, dict[str, str]] = {}
 
@@ -64,6 +68,24 @@ def recursos_del_anio(anio: int) -> dict[str, str]:
     return _cache_paquetes[anio]
 
 
+def bajar_con_reintentos(url: str, temporal, fecha: str) -> None:
+    """Descarga a disco; el servidor del IMSS a veces corta la conexión a media descarga."""
+    for intento in range(1, INTENTOS + 1):
+        try:
+            with requests.get(url, stream=True, timeout=600) as resp:
+                resp.raise_for_status()
+                with open(temporal, "wb") as f:
+                    for trozo in resp.iter_content(chunk_size=1 << 20):
+                        f.write(trozo)
+            return
+        except requests.RequestException as e:
+            if intento == INTENTOS:
+                raise
+            espera = ESPERA_S * 2 ** (intento - 1)
+            print(f"[imss] {fecha}: intento {intento} falló ({type(e).__name__}); reintento en {espera} s")
+            time.sleep(espera)
+
+
 def descargar_mes(anio: int, mes: int, sobrescribir: bool = False) -> None:
     fecha = fin_de_mes(anio, mes)
     destino = RAW / "imss" / f"asg_durango_{fecha}.parquet"
@@ -82,11 +104,7 @@ def descargar_mes(anio: int, mes: int, sobrescribir: bool = False) -> None:
 
     temporal = destino.with_suffix(".csv.part")
     try:
-        with requests.get(url, stream=True, timeout=600) as resp:
-            resp.raise_for_status()
-            with open(temporal, "wb") as f:
-                for trozo in resp.iter_content(chunk_size=1 << 20):
-                    f.write(trozo)
+        bajar_con_reintentos(url, temporal, fecha)
 
         partes = []
         lector = pd.read_csv(
@@ -117,8 +135,16 @@ def main() -> None:
     p.add_argument("--hasta", default="2026-12")
     p.add_argument("--sobrescribir", action="store_true")
     args = p.parse_args()
+    fallidos = []
     for anio, mes in tqdm(meses(args.desde, args.hasta)):
-        descargar_mes(anio, mes, args.sobrescribir)
+        try:
+            descargar_mes(anio, mes, args.sobrescribir)
+        except requests.RequestException as e:
+            # Un mes caído no detiene los demás; al volver a correr se reintenta.
+            print(f"[imss] {fin_de_mes(anio, mes)}: falló tras {INTENTOS} intentos: {e}")
+            fallidos.append(fin_de_mes(anio, mes))
+    if fallidos:
+        sys.exit(f"[imss] meses sin descargar ({len(fallidos)}): {', '.join(fallidos)}. Vuelve a correr make imss.")
 
 
 if __name__ == "__main__":
