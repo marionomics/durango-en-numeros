@@ -153,6 +153,8 @@ def main() -> None:
     p.add_argument("--desde", default="2015-01")
     p.add_argument("--hasta", default="2026-12")
     p.add_argument("--sobrescribir", action="store_true")
+    p.add_argument("--max-archivos", type=int, default=None,
+                   help="descarga a lo más N archivos nuevos y termina (lotes diarios)")
     args = p.parse_args()
     fallidos = []
     bajados = 0
@@ -160,6 +162,9 @@ def main() -> None:
         try:
             if descargar_mes(anio, mes, args.sobrescribir):
                 bajados += 1
+                if args.max_archivos and bajados >= args.max_archivos:
+                    print(f"[imss] lote de {bajados} archivos listo; sigue mañana con el mismo comando")
+                    break
                 if bajados % DESCANSO_CADA == 0:
                     print(f"[imss] descanso de {DESCANSO_S // 60} min tras {bajados} archivos")
                     time.sleep(DESCANSO_S)

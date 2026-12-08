@@ -1,4 +1,4 @@
-.PHONY: extract clean figures all catalogos imss banxico inegi
+.PHONY: extract clean figures all catalogos imss imss-lote banxico inegi
 
 all: extract clean figures
 
@@ -9,6 +9,9 @@ catalogos:
 
 imss:
 	uv run python -m durango.extract.imss --desde 2015-01 --hasta 2026-12
+
+imss-lote:
+	caffeinate -i uv run python -m durango.extract.imss --desde 2015-01 --hasta 2026-12 --max-archivos 3
 
 banxico:
 	uv run python -m durango.extract.banxico
