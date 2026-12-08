@@ -40,7 +40,9 @@ CHUNK = 500_000
 INTENTOS = 4
 ESPERA_S = 30  # se duplica en cada reintento
 # Pausa entre archivos: el portal (Imperva) bloqueó la IP tras ~45 GB en un día (8 dic. 2026).
-PAUSA_S = 60
+PAUSA_S = 180          # entre archivos
+DESCANSO_CADA = 8      # archivos
+DESCANSO_S = 20 * 60   # descanso largo
 
 _cache_paquetes: dict[int, dict[str, str]] = {}
 
@@ -92,17 +94,18 @@ def bajar_con_reintentos(url: str, temporal, fecha: str) -> None:
             time.sleep(espera)
 
 
-def descargar_mes(anio: int, mes: int, sobrescribir: bool = False) -> None:
+def descargar_mes(anio: int, mes: int, sobrescribir: bool = False) -> bool:
+    """Baja un mes. Devuelve True si descargó un archivo (para contar pausas)."""
     fecha = fin_de_mes(anio, mes)
     destino = RAW / "imss" / f"asg_durango_{fecha}.parquet"
     if destino.exists() and not sobrescribir:
-        return
+        return False
     destino.parent.mkdir(parents=True, exist_ok=True)
 
     url = recursos_del_anio(anio).get(f"asg-{fecha}.csv")
     if url is None:
         print(f"[imss] {fecha}: no publicado en datos.imss.gob.mx, se omite")
-        return
+        return False
     # Solo se descarga por HTTPS y desde el dominio del IMSS.
     url = "https://" + url.split("://", 1)[-1]
     if not url.startswith("https://datos.imss.gob.mx/"):
@@ -134,6 +137,7 @@ def descargar_mes(anio: int, mes: int, sobrescribir: bool = False) -> None:
     df.to_parquet(destino, index=False)
     print(f"[imss] {fecha}: {len(df):,} filas de Durango")
     time.sleep(PAUSA_S)
+    return True
 
 
 def main() -> None:
@@ -143,9 +147,14 @@ def main() -> None:
     p.add_argument("--sobrescribir", action="store_true")
     args = p.parse_args()
     fallidos = []
+    bajados = 0
     for anio, mes in tqdm(meses(args.desde, args.hasta)):
         try:
-            descargar_mes(anio, mes, args.sobrescribir)
+            if descargar_mes(anio, mes, args.sobrescribir):
+                bajados += 1
+                if bajados % DESCANSO_CADA == 0:
+                    print(f"[imss] descanso de {DESCANSO_S // 60} min tras {bajados} archivos")
+                    time.sleep(DESCANSO_S)
         except requests.RequestException as e:
             # Un mes caído no detiene los demás; al volver a correr se reintenta.
             print(f"[imss] {fin_de_mes(anio, mes)}: falló tras {INTENTOS} intentos: {e}")
