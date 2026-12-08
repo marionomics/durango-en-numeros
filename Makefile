@@ -1,6 +1,6 @@
-.PHONY: extract clean all catalogos imss banxico inegi
+.PHONY: extract clean figures all catalogos imss banxico inegi
 
-all: extract clean
+all: extract clean figures
 
 extract: catalogos imss banxico inegi
 
@@ -20,3 +20,6 @@ clean:
 	uv run python -m durango.clean.municipios
 	uv run python -m durango.clean.imss
 	uv run python -m durango.clean.remesas
+
+figures:
+	uv run python -m durango.figures.remesas
