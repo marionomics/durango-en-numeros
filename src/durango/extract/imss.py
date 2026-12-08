@@ -47,6 +47,10 @@ DESCANSO_S = 20 * 60   # descanso largo
 _cache_paquetes: dict[int, dict[str, str]] = {}
 
 
+class Bloqueado(RuntimeError):
+    """El portal respondió 403: la IP está bloqueada. No se reintenta ni se sigue."""
+
+
 def fin_de_mes(anio: int, mes: int) -> str:
     dia = calendar.monthrange(anio, mes)[1]
     return f"{anio}-{mes:02d}-{dia:02d}"
@@ -67,6 +71,8 @@ def recursos_del_anio(anio: int) -> dict[str, str]:
         elif resp.status_code != 200 or not resp.json().get("success"):
             # 403, 5xx, etc.: el portal no respondió. No es "no publicado"; se reporta
             # como falla para que la corrida termine con error y se reintente después.
+            if resp.status_code == 403:
+                raise Bloqueado(f"asg-{anio}: HTTP 403 del portal")
             raise requests.HTTPError(f"asg-{anio}: HTTP {resp.status_code} del portal")
         else:
             recursos = resp.json()["result"]["resources"]
@@ -87,6 +93,8 @@ def bajar_con_reintentos(url: str, temporal, fecha: str) -> None:
                         f.write(trozo)
             return
         except requests.RequestException as e:
+            if getattr(e.response, "status_code", None) == 403:
+                raise Bloqueado(f"{fecha}: HTTP 403 al descargar") from e
             if intento == INTENTOS:
                 raise
             espera = ESPERA_S * 2 ** (intento - 1)
@@ -155,6 +163,9 @@ def main() -> None:
                 if bajados % DESCANSO_CADA == 0:
                     print(f"[imss] descanso de {DESCANSO_S // 60} min tras {bajados} archivos")
                     time.sleep(DESCANSO_S)
+        except Bloqueado as e:
+            sys.exit(f"[imss] el portal bloqueó la IP ({e}). Se detiene sin reintentar; "
+                     "esperar a que datos.imss.gob.mx cargue en el navegador y volver a correr.")
         except requests.RequestException as e:
             # Un mes caído no detiene los demás; al volver a correr se reintenta.
             print(f"[imss] {fin_de_mes(anio, mes)}: falló tras {INTENTOS} intentos: {e}")
