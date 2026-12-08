@@ -20,10 +20,22 @@ API = (
     "INDICATOR/{ind}/es/{area}/false/{fuente}/2.0/{token}?type=json"
 )
 
-# nombre_legible -> (id_indicador, fuente "BIE" o "BISE")
+# nombre_legible -> (id_indicador, fuente). Ids verificados el 8 dic. 2026 en el
+# constructor de consultas (inegi.org.mx/servicios/api-indicadores/) y probados con area "10".
+# Los ids del BIE se piden con la fuente "BIE-BISE".
 INDICADORES: dict[str, tuple[str, str]] = {
-    # "itaee_durango": ("...", "BIE"),
+    # ITAEE base 2018, serie desestacionalizada, trimestral desde 1980.
+    "itaee_indice_desest": ("741927", "BIE-BISE"),
+    "itaee_var_trimestral_desest": ("741928", "BIE-BISE"),
+    "itaee_var_anual_desest": ("741929", "BIE-BISE"),
+    # ENOE trimestral, serie original: tasa de desocupación, desde 2005.
+    "enoe_tasa_desocupacion": ("303259", "BIE-BISE"),
+    # Población total (BISE); el último dato es 2025.
+    "poblacion_total": ("1002000001", "BISE"),
 }
+# Pendientes: la informalidad laboral (TIL1) y la subocupación del BIE solo existen a
+# nivel nacional (303309 y 380713 dan error con area "10"); buscar la versión estatal
+# en el Banco de Indicadores (BISE) o en los tabulados de la ENOE.
 
 # Área geográfica (verificado 8 dic. 2026 con 1002000001, población total, BISE):
 # "00" nacional, "10" Durango, "10" + clave municipal de 3 dígitos para municipios ("10005").
