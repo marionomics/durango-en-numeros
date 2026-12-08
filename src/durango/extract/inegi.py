@@ -1,6 +1,6 @@
 """Descarga indicadores del Banco de Información Económica (BIE) de INEGI.
 
-Documentación: https://www.inegi.org.mx/servicios/api_indicadores.html
+Documentación: https://www.inegi.org.mx/servicios/api-indicadores/
 Requiere INEGI_TOKEN en .env.
 
 POR LLENAR: los ids de indicador (INDICADORES), por ejemplo el ITAEE de
