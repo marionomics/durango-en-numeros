@@ -25,7 +25,9 @@ INDICADORES: dict[str, tuple[str, str]] = {
     # "itaee_durango": ("...", "BIE"),
 }
 
-AREA = f"070000{CVE_ENT_INEGI}"  # área geográfica estatal; verificar formato
+# Área geográfica (verificado 8 dic. 2026 con 1002000001, población total, BISE):
+# "00" nacional, "10" Durango, "10" + clave municipal de 3 dígitos para municipios ("10005").
+AREA = CVE_ENT_INEGI
 
 
 def descargar() -> pd.DataFrame:
