@@ -39,6 +39,8 @@ COL_ENTIDAD = "cve_entidad"
 CHUNK = 500_000
 INTENTOS = 4
 ESPERA_S = 30  # se duplica en cada reintento
+# Pausa entre archivos: el portal (Imperva) bloqueó la IP tras ~45 GB en un día (8 dic. 2026).
+PAUSA_S = 60
 
 _cache_paquetes: dict[int, dict[str, str]] = {}
 
@@ -131,6 +133,7 @@ def descargar_mes(anio: int, mes: int, sobrescribir: bool = False) -> None:
     df["fecha"] = fecha
     df.to_parquet(destino, index=False)
     print(f"[imss] {fecha}: {len(df):,} filas de Durango")
+    time.sleep(PAUSA_S)
 
 
 def main() -> None:
