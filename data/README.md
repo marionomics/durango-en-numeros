@@ -38,6 +38,14 @@ Esta información alimenta la nota metodológica en `paper/`.
 - Variables: `indicador` (`itaee_indice_desest`, `itaee_var_trimestral_desest`, `itaee_var_anual_desest`, `enoe_tasa_desocupacion`, `poblacion_total`), `frecuencia` (trimestral o censal), `periodo` ("2026T2" o "2025"), `fecha` (último día del periodo), `valor`, `unidad`
 - Nota: la población de 2025 (1,943,290) viene del BISE; falta confirmar si es Conteo/Intercensal 2025 o una estimación
 
+## semarnat_mia_durango.csv
+
+- Fuente: SEMARNAT, Gaceta Ecológica semanal de la DGIRA (sinat.semarnat.gob.mx/Gacetas), proyectos con clave de Durango (prefijo 10DU). Extracción en `src/durango/extract/semarnat.py`, limpieza en `src/durango/clean/semarnat.py`
+- Corte: gacetas de 2023 a la última publicada de 2026. Incluye proyectos ingresados antes de 2023 que se resolvieron en ese periodo
+- Unidad: una fila por proyecto (clave)
+- Variables: `clave`, `cvegeo`, `municipio`, `municipio_inferido` (True si el municipio salió del texto del proyecto y no del encabezado), `sector` (inferido de la letra de la clave: E energía eléctrica, H hidráulica, I industria, M minería, V vías de comunicación, F cambio de uso de suelo forestal), `oficina` (Durango si la clave termina en D, DGIRA si no), `modalidad` (MIA particular, regional o informe preventivo), `promovente_proyecto` (texto unido, sin separar), `fecha_ingreso`, `fecha_resolucion` (vacía si no aparece resuelto), `plazos` (de construcción y operación, solo en resoluciones), `gaceta_ingreso`, `gaceta_resolucion`, `descripcion` (primeros 500 caracteres)
+- Cuidados: solo cubre obras de jurisdicción federal; la Gaceta no dice si la resolución autoriza o niega (los `plazos` solo aparecen cuando se autoriza, así que sirven de indicio). El texto del PDF pierde espacios, así que `promovente_proyecto` puede venir pegado. 7 proyectos sin municipio
+
 ## tracker_inversiones.csv
 
 - Fuente: notas de prensa y boletines (captura manual). Cada fila liga su fuente en `fuente_anuncio`
