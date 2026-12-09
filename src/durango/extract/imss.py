@@ -143,8 +143,7 @@ def descargar_mes(anio: int, mes: int, sobrescribir: bool = False) -> bool:
         raise RuntimeError(f"[imss] {fecha}: el filtro cve_entidad={CVE_ENT_INEGI} dejó 0 filas")
     df["fecha"] = fecha
     df.to_parquet(destino, index=False)
-    print(f"[imss] {fecha}: {len(df):,} filas de Durango")
-    time.sleep(PAUSA_S)
+    print(f"[imss] {fecha}: {len(df):,} filas de Durango", flush=True)
     return True
 
 
@@ -155,16 +154,38 @@ def main() -> None:
     p.add_argument("--sobrescribir", action="store_true")
     p.add_argument("--max-archivos", type=int, default=None,
                    help="descarga a lo más N archivos nuevos y termina (lotes diarios)")
+    p.add_argument("--pausa-min", type=float, default=PAUSA_S / 60,
+                   help="minutos de pausa después de cada archivo bajado")
+    p.add_argument("--esperar-bloqueo-h", type=float, default=0,
+                   help="si el portal da 403, espera estas horas y reintenta en vez de terminar")
+    p.add_argument("--max-bloqueos", type=int, default=12,
+                   help="con --esperar-bloqueo-h: se rinde tras N bloqueos seguidos")
     args = p.parse_args()
     fallidos = []
     bajados = 0
+    bloqueos_seguidos = 0
     for anio, mes in tqdm(meses(args.desde, args.hasta)):
         try:
-            if descargar_mes(anio, mes, args.sobrescribir):
+            while True:
+                try:
+                    bajo = descargar_mes(anio, mes, args.sobrescribir)
+                    bloqueos_seguidos = 0
+                    break
+                except Bloqueado as e:
+                    bloqueos_seguidos += 1
+                    if not args.esperar_bloqueo_h or bloqueos_seguidos > args.max_bloqueos:
+                        raise
+                    print(f"[imss] {time.strftime('%H:%M')} 403 ({e}); bloqueo {bloqueos_seguidos} "
+                          f"de {args.max_bloqueos}, espera {args.esperar_bloqueo_h:g} h", flush=True)
+                    _cache_paquetes.clear()
+                    time.sleep(args.esperar_bloqueo_h * 3600)
+            if bajo:
                 bajados += 1
                 if args.max_archivos and bajados >= args.max_archivos:
                     print(f"[imss] lote de {bajados} archivos listo; sigue mañana con el mismo comando")
                     break
+                print(f"[imss] {time.strftime('%H:%M')} pausa de {args.pausa_min:g} min", flush=True)
+                time.sleep(args.pausa_min * 60)
                 if bajados % DESCANSO_CADA == 0:
                     print(f"[imss] descanso de {DESCANSO_S // 60} min tras {bajados} archivos")
                     time.sleep(DESCANSO_S)
