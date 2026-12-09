@@ -1,0 +1,657 @@
+indicador,frecuencia,periodo,fecha,valor,unidad
+enoe_tasa_desocupacion,trimestral,2005T1,2005-03-31,4.074502810541355,% de la PEA
+enoe_tasa_desocupacion,trimestral,2005T2,2005-06-30,3.358417997734477,% de la PEA
+enoe_tasa_desocupacion,trimestral,2005T3,2005-09-30,3.289761971155262,% de la PEA
+enoe_tasa_desocupacion,trimestral,2005T4,2005-12-31,2.9108625421197067,% de la PEA
+enoe_tasa_desocupacion,trimestral,2006T1,2006-03-31,4.0193660839811,% de la PEA
+enoe_tasa_desocupacion,trimestral,2006T2,2006-06-30,3.374686289913308,% de la PEA
+enoe_tasa_desocupacion,trimestral,2006T3,2006-09-30,4.538818661740388,% de la PEA
+enoe_tasa_desocupacion,trimestral,2006T4,2006-12-31,3.1729315094681,% de la PEA
+enoe_tasa_desocupacion,trimestral,2007T1,2007-03-31,4.885210309344081,% de la PEA
+enoe_tasa_desocupacion,trimestral,2007T2,2007-06-30,2.8833525184963564,% de la PEA
+enoe_tasa_desocupacion,trimestral,2007T3,2007-09-30,3.488945736586067,% de la PEA
+enoe_tasa_desocupacion,trimestral,2007T4,2007-12-31,2.856962265343531,% de la PEA
+enoe_tasa_desocupacion,trimestral,2008T1,2008-03-31,4.112260816238225,% de la PEA
+enoe_tasa_desocupacion,trimestral,2008T2,2008-06-30,3.9509741325691397,% de la PEA
+enoe_tasa_desocupacion,trimestral,2008T3,2008-09-30,3.6244606212325836,% de la PEA
+enoe_tasa_desocupacion,trimestral,2008T4,2008-12-31,5.605163583519263,% de la PEA
+enoe_tasa_desocupacion,trimestral,2009T1,2009-03-31,6.353286637669382,% de la PEA
+enoe_tasa_desocupacion,trimestral,2009T2,2009-06-30,5.65614461432498,% de la PEA
+enoe_tasa_desocupacion,trimestral,2009T3,2009-09-30,6.56082818262089,% de la PEA
+enoe_tasa_desocupacion,trimestral,2009T4,2009-12-31,7.145623733598804,% de la PEA
+enoe_tasa_desocupacion,trimestral,2010T1,2010-03-31,5.617128011012824,% de la PEA
+enoe_tasa_desocupacion,trimestral,2010T2,2010-06-30,4.60081972871571,% de la PEA
+enoe_tasa_desocupacion,trimestral,2010T3,2010-09-30,5.6999380696497495,% de la PEA
+enoe_tasa_desocupacion,trimestral,2010T4,2010-12-31,5.821134099473317,% de la PEA
+enoe_tasa_desocupacion,trimestral,2011T1,2011-03-31,7.016932176206204,% de la PEA
+enoe_tasa_desocupacion,trimestral,2011T2,2011-06-30,7.18216770661334,% de la PEA
+enoe_tasa_desocupacion,trimestral,2011T3,2011-09-30,6.237785586878274,% de la PEA
+enoe_tasa_desocupacion,trimestral,2011T4,2011-12-31,5.424005110114587,% de la PEA
+enoe_tasa_desocupacion,trimestral,2012T1,2012-03-31,5.189526655548902,% de la PEA
+enoe_tasa_desocupacion,trimestral,2012T2,2012-06-30,6.545347200687006,% de la PEA
+enoe_tasa_desocupacion,trimestral,2012T3,2012-09-30,5.46077675798127,% de la PEA
+enoe_tasa_desocupacion,trimestral,2012T4,2012-12-31,5.5591650234504835,% de la PEA
+enoe_tasa_desocupacion,trimestral,2013T1,2013-03-31,5.962451841735125,% de la PEA
+enoe_tasa_desocupacion,trimestral,2013T2,2013-06-30,5.118713121663388,% de la PEA
+enoe_tasa_desocupacion,trimestral,2013T3,2013-09-30,7.060335550636475,% de la PEA
+enoe_tasa_desocupacion,trimestral,2013T4,2013-12-31,5.615425795910173,% de la PEA
+enoe_tasa_desocupacion,trimestral,2014T1,2014-03-31,5.565283767576894,% de la PEA
+enoe_tasa_desocupacion,trimestral,2014T2,2014-06-30,6.01906588609135,% de la PEA
+enoe_tasa_desocupacion,trimestral,2014T3,2014-09-30,6.263656836999807,% de la PEA
+enoe_tasa_desocupacion,trimestral,2014T4,2014-12-31,5.520960267124668,% de la PEA
+enoe_tasa_desocupacion,trimestral,2015T1,2015-03-31,5.888891793247001,% de la PEA
+enoe_tasa_desocupacion,trimestral,2015T2,2015-06-30,4.831484945934159,% de la PEA
+enoe_tasa_desocupacion,trimestral,2015T3,2015-09-30,4.931195386090139,% de la PEA
+enoe_tasa_desocupacion,trimestral,2015T4,2015-12-31,3.954418415902501,% de la PEA
+enoe_tasa_desocupacion,trimestral,2016T1,2016-03-31,4.486518765203213,% de la PEA
+enoe_tasa_desocupacion,trimestral,2016T2,2016-06-30,5.033375405162046,% de la PEA
+enoe_tasa_desocupacion,trimestral,2016T3,2016-09-30,4.940258678088907,% de la PEA
+enoe_tasa_desocupacion,trimestral,2016T4,2016-12-31,3.5117890952168174,% de la PEA
+enoe_tasa_desocupacion,trimestral,2017T1,2017-03-31,4.045925773463905,% de la PEA
+enoe_tasa_desocupacion,trimestral,2017T2,2017-06-30,4.041501245934874,% de la PEA
+enoe_tasa_desocupacion,trimestral,2017T3,2017-09-30,3.859546925566343,% de la PEA
+enoe_tasa_desocupacion,trimestral,2017T4,2017-12-31,3.3268939033250677,% de la PEA
+enoe_tasa_desocupacion,trimestral,2018T1,2018-03-31,4.349336718966337,% de la PEA
+enoe_tasa_desocupacion,trimestral,2018T2,2018-06-30,3.7433100695371393,% de la PEA
+enoe_tasa_desocupacion,trimestral,2018T3,2018-09-30,4.96268022556708,% de la PEA
+enoe_tasa_desocupacion,trimestral,2018T4,2018-12-31,4.108218576456834,% de la PEA
+enoe_tasa_desocupacion,trimestral,2019T1,2019-03-31,4.64486465922802,% de la PEA
+enoe_tasa_desocupacion,trimestral,2019T2,2019-06-30,4.254567845384403,% de la PEA
+enoe_tasa_desocupacion,trimestral,2019T3,2019-09-30,3.9402303817303834,% de la PEA
+enoe_tasa_desocupacion,trimestral,2019T4,2019-12-31,3.259979148048853,% de la PEA
+enoe_tasa_desocupacion,trimestral,2020T1,2020-03-31,4.055116179342625,% de la PEA
+enoe_tasa_desocupacion,trimestral,2020T2,2020-06-30,4.529016957755,% de la PEA
+enoe_tasa_desocupacion,trimestral,2020T3,2020-09-30,4.808730315935426,% de la PEA
+enoe_tasa_desocupacion,trimestral,2020T4,2020-12-31,4.876845752817407,% de la PEA
+enoe_tasa_desocupacion,trimestral,2021T1,2021-03-31,4.149944560384381,% de la PEA
+enoe_tasa_desocupacion,trimestral,2021T2,2021-06-30,4.594700693931332,% de la PEA
+enoe_tasa_desocupacion,trimestral,2021T3,2021-09-30,4.210799991452322,% de la PEA
+enoe_tasa_desocupacion,trimestral,2021T4,2021-12-31,3.430675967924059,% de la PEA
+enoe_tasa_desocupacion,trimestral,2022T1,2022-03-31,3.5752059014326383,% de la PEA
+enoe_tasa_desocupacion,trimestral,2022T2,2022-06-30,3.2651400465525393,% de la PEA
+enoe_tasa_desocupacion,trimestral,2022T3,2022-09-30,3.2567484440161576,% de la PEA
+enoe_tasa_desocupacion,trimestral,2022T4,2022-12-31,3.0871965723679904,% de la PEA
+enoe_tasa_desocupacion,trimestral,2023T1,2023-03-31,2.987372699924219,% de la PEA
+enoe_tasa_desocupacion,trimestral,2023T2,2023-06-30,2.8720078336066446,% de la PEA
+enoe_tasa_desocupacion,trimestral,2023T3,2023-09-30,3.096858304269848,% de la PEA
+enoe_tasa_desocupacion,trimestral,2023T4,2023-12-31,2.8204127873396576,% de la PEA
+enoe_tasa_desocupacion,trimestral,2024T1,2024-03-31,3.045943104014312,% de la PEA
+enoe_tasa_desocupacion,trimestral,2024T2,2024-06-30,2.812456805770632,% de la PEA
+enoe_tasa_desocupacion,trimestral,2024T3,2024-09-30,3.294652322633252,% de la PEA
+enoe_tasa_desocupacion,trimestral,2024T4,2024-12-31,3.06208920907767,% de la PEA
+enoe_tasa_desocupacion,trimestral,2025T1,2025-03-31,3.447233522677179,% de la PEA
+enoe_tasa_desocupacion,trimestral,2025T2,2025-06-30,2.6601995998049928,% de la PEA
+enoe_tasa_desocupacion,trimestral,2025T3,2025-09-30,2.9505849344475794,% de la PEA
+enoe_tasa_desocupacion,trimestral,2025T4,2025-12-31,2.318639453670994,% de la PEA
+enoe_tasa_desocupacion,trimestral,2026T1,2026-03-31,3.1893384107082916,% de la PEA
+enoe_tasa_desocupacion,trimestral,2026T2,2026-06-30,2.912712560271688,% de la PEA
+enoe_tasa_desocupacion,trimestral,2026T3,2026-09-30,3.8015487124077074,% de la PEA
+itaee_indice_desest,trimestral,1980T1,1980-03-31,43.4842069405971,índice 2018=100
+itaee_indice_desest,trimestral,1980T2,1980-06-30,43.5078002435613,índice 2018=100
+itaee_indice_desest,trimestral,1980T3,1980-09-30,44.7309308069488,índice 2018=100
+itaee_indice_desest,trimestral,1980T4,1980-12-31,45.8155831836469,índice 2018=100
+itaee_indice_desest,trimestral,1981T1,1981-03-31,46.9040027813095,índice 2018=100
+itaee_indice_desest,trimestral,1981T2,1981-06-30,48.1989366154453,índice 2018=100
+itaee_indice_desest,trimestral,1981T3,1981-09-30,48.3593248011728,índice 2018=100
+itaee_indice_desest,trimestral,1981T4,1981-12-31,48.8789973183911,índice 2018=100
+itaee_indice_desest,trimestral,1982T1,1982-03-31,48.4333553483234,índice 2018=100
+itaee_indice_desest,trimestral,1982T2,1982-06-30,48.4284755774474,índice 2018=100
+itaee_indice_desest,trimestral,1982T3,1982-09-30,47.8689655675537,índice 2018=100
+itaee_indice_desest,trimestral,1982T4,1982-12-31,46.6647174044214,índice 2018=100
+itaee_indice_desest,trimestral,1983T1,1983-03-31,45.9786466828724,índice 2018=100
+itaee_indice_desest,trimestral,1983T2,1983-06-30,45.1804113772274,índice 2018=100
+itaee_indice_desest,trimestral,1983T3,1983-09-30,45.6693013736515,índice 2018=100
+itaee_indice_desest,trimestral,1983T4,1983-12-31,46.1845319146592,índice 2018=100
+itaee_indice_desest,trimestral,1984T1,1984-03-31,46.9368018326275,índice 2018=100
+itaee_indice_desest,trimestral,1984T2,1984-06-30,46.5770095966537,índice 2018=100
+itaee_indice_desest,trimestral,1984T3,1984-09-30,47.4806712942646,índice 2018=100
+itaee_indice_desest,trimestral,1984T4,1984-12-31,47.3487202636018,índice 2018=100
+itaee_indice_desest,trimestral,1985T1,1985-03-31,47.883402910749,índice 2018=100
+itaee_indice_desest,trimestral,1985T2,1985-06-30,48.0060578282354,índice 2018=100
+itaee_indice_desest,trimestral,1985T3,1985-09-30,48.0035248915629,índice 2018=100
+itaee_indice_desest,trimestral,1985T4,1985-12-31,48.0574118146231,índice 2018=100
+itaee_indice_desest,trimestral,1986T1,1986-03-31,47.2300750532331,índice 2018=100
+itaee_indice_desest,trimestral,1986T2,1986-06-30,46.5553841386735,índice 2018=100
+itaee_indice_desest,trimestral,1986T3,1986-09-30,46.1277832053667,índice 2018=100
+itaee_indice_desest,trimestral,1986T4,1986-12-31,45.7374784905116,índice 2018=100
+itaee_indice_desest,trimestral,1987T1,1987-03-31,46.0791382536114,índice 2018=100
+itaee_indice_desest,trimestral,1987T2,1987-06-30,47.4774993032665,índice 2018=100
+itaee_indice_desest,trimestral,1987T3,1987-09-30,47.6902104728153,índice 2018=100
+itaee_indice_desest,trimestral,1987T4,1987-12-31,48.1003172028675,índice 2018=100
+itaee_indice_desest,trimestral,1988T1,1988-03-31,47.7462954906213,índice 2018=100
+itaee_indice_desest,trimestral,1988T2,1988-06-30,47.7105345467052,índice 2018=100
+itaee_indice_desest,trimestral,1988T3,1988-09-30,47.7756505897836,índice 2018=100
+itaee_indice_desest,trimestral,1988T4,1988-12-31,48.4460108505297,índice 2018=100
+itaee_indice_desest,trimestral,1989T1,1989-03-31,49.3542185019553,índice 2018=100
+itaee_indice_desest,trimestral,1989T2,1989-06-30,48.8064043154049,índice 2018=100
+itaee_indice_desest,trimestral,1989T3,1989-09-30,49.938664391481,índice 2018=100
+itaee_indice_desest,trimestral,1989T4,1989-12-31,49.6683252222872,índice 2018=100
+itaee_indice_desest,trimestral,1990T1,1990-03-31,50.6146872099044,índice 2018=100
+itaee_indice_desest,trimestral,1990T2,1990-06-30,51.583944637814,índice 2018=100
+itaee_indice_desest,trimestral,1990T3,1990-09-30,51.9152172459032,índice 2018=100
+itaee_indice_desest,trimestral,1990T4,1990-12-31,52.7742071257092,índice 2018=100
+itaee_indice_desest,trimestral,1991T1,1991-03-31,52.9449592173427,índice 2018=100
+itaee_indice_desest,trimestral,1991T2,1991-06-30,53.0079563853353,índice 2018=100
+itaee_indice_desest,trimestral,1991T3,1991-09-30,53.1481306620526,índice 2018=100
+itaee_indice_desest,trimestral,1991T4,1991-12-31,54.2036640976962,índice 2018=100
+itaee_indice_desest,trimestral,1992T1,1992-03-31,53.8128989746535,índice 2018=100
+itaee_indice_desest,trimestral,1992T2,1992-06-30,54.5477861418758,índice 2018=100
+itaee_indice_desest,trimestral,1992T3,1992-09-30,54.5996175107801,índice 2018=100
+itaee_indice_desest,trimestral,1992T4,1992-12-31,54.8560483053828,índice 2018=100
+itaee_indice_desest,trimestral,1993T1,1993-03-31,54.8756432781418,índice 2018=100
+itaee_indice_desest,trimestral,1993T2,1993-06-30,54.9718238700695,índice 2018=100
+itaee_indice_desest,trimestral,1993T3,1993-09-30,56.545294004676,índice 2018=100
+itaee_indice_desest,trimestral,1993T4,1993-12-31,55.7214867182993,índice 2018=100
+itaee_indice_desest,trimestral,1994T1,1994-03-31,56.8641428925246,índice 2018=100
+itaee_indice_desest,trimestral,1994T2,1994-06-30,58.3129694142153,índice 2018=100
+itaee_indice_desest,trimestral,1994T3,1994-09-30,58.5195133737056,índice 2018=100
+itaee_indice_desest,trimestral,1994T4,1994-12-31,59.104345280091,índice 2018=100
+itaee_indice_desest,trimestral,1995T1,1995-03-31,57.0828207165554,índice 2018=100
+itaee_indice_desest,trimestral,1995T2,1995-06-30,54.3132143642368,índice 2018=100
+itaee_indice_desest,trimestral,1995T3,1995-09-30,56.0109472887129,índice 2018=100
+itaee_indice_desest,trimestral,1995T4,1995-12-31,56.7132203488895,índice 2018=100
+itaee_indice_desest,trimestral,1996T1,1996-03-31,57.7753208769855,índice 2018=100
+itaee_indice_desest,trimestral,1996T2,1996-06-30,58.2415926082198,índice 2018=100
+itaee_indice_desest,trimestral,1996T3,1996-09-30,59.1053828736305,índice 2018=100
+itaee_indice_desest,trimestral,1996T4,1996-12-31,60.6759777748623,índice 2018=100
+itaee_indice_desest,trimestral,1997T1,1997-03-31,59.4869786094708,índice 2018=100
+itaee_indice_desest,trimestral,1997T2,1997-06-30,60.6567997286558,índice 2018=100
+itaee_indice_desest,trimestral,1997T3,1997-09-30,61.6188363628926,índice 2018=100
+itaee_indice_desest,trimestral,1997T4,1997-12-31,63.5624437987981,índice 2018=100
+itaee_indice_desest,trimestral,1998T1,1998-03-31,65.8777336283232,índice 2018=100
+itaee_indice_desest,trimestral,1998T2,1998-06-30,66.500741491426,índice 2018=100
+itaee_indice_desest,trimestral,1998T3,1998-09-30,66.8128736938725,índice 2018=100
+itaee_indice_desest,trimestral,1998T4,1998-12-31,66.3720668881879,índice 2018=100
+itaee_indice_desest,trimestral,1999T1,1999-03-31,65.9624375407926,índice 2018=100
+itaee_indice_desest,trimestral,1999T2,1999-06-30,66.1516913189284,índice 2018=100
+itaee_indice_desest,trimestral,1999T3,1999-09-30,66.6966332821611,índice 2018=100
+itaee_indice_desest,trimestral,1999T4,1999-12-31,66.8882949828195,índice 2018=100
+itaee_indice_desest,trimestral,2000T1,2000-03-31,66.7209495687416,índice 2018=100
+itaee_indice_desest,trimestral,2000T2,2000-06-30,67.2129386774833,índice 2018=100
+itaee_indice_desest,trimestral,2000T3,2000-09-30,67.3797809364762,índice 2018=100
+itaee_indice_desest,trimestral,2000T4,2000-12-31,67.0254881754412,índice 2018=100
+itaee_indice_desest,trimestral,2001T1,2001-03-31,70.0069712282973,índice 2018=100
+itaee_indice_desest,trimestral,2001T2,2001-06-30,70.1227975435592,índice 2018=100
+itaee_indice_desest,trimestral,2001T3,2001-09-30,69.7831396369261,índice 2018=100
+itaee_indice_desest,trimestral,2001T4,2001-12-31,69.3723038407788,índice 2018=100
+itaee_indice_desest,trimestral,2002T1,2002-03-31,68.6764302593256,índice 2018=100
+itaee_indice_desest,trimestral,2002T2,2002-06-30,69.7923939633252,índice 2018=100
+itaee_indice_desest,trimestral,2002T3,2002-09-30,70.5664789569362,índice 2018=100
+itaee_indice_desest,trimestral,2002T4,2002-12-31,71.1291748122473,índice 2018=100
+itaee_indice_desest,trimestral,2003T1,2003-03-31,72.953848220154,índice 2018=100
+itaee_indice_desest,trimestral,2003T2,2003-06-30,72.3367821045634,índice 2018=100
+itaee_indice_desest,trimestral,2003T3,2003-09-30,73.7675061867017,índice 2018=100
+itaee_indice_desest,trimestral,2003T4,2003-12-31,76.1133133748249,índice 2018=100
+itaee_indice_desest,trimestral,2004T1,2004-03-31,80.4291241958581,índice 2018=100
+itaee_indice_desest,trimestral,2004T2,2004-06-30,77.5720354566713,índice 2018=100
+itaee_indice_desest,trimestral,2004T3,2004-09-30,77.798265752334,índice 2018=100
+itaee_indice_desest,trimestral,2004T4,2004-12-31,75.9872513255484,índice 2018=100
+itaee_indice_desest,trimestral,2005T1,2005-03-31,72.3309542459739,índice 2018=100
+itaee_indice_desest,trimestral,2005T2,2005-06-30,76.3813949492731,índice 2018=100
+itaee_indice_desest,trimestral,2005T3,2005-09-30,76.0965191408537,índice 2018=100
+itaee_indice_desest,trimestral,2005T4,2005-12-31,76.915311844801,índice 2018=100
+itaee_indice_desest,trimestral,2006T1,2006-03-31,76.281340407435,índice 2018=100
+itaee_indice_desest,trimestral,2006T2,2006-06-30,76.9892373540016,índice 2018=100
+itaee_indice_desest,trimestral,2006T3,2006-09-30,78.0249535026568,índice 2018=100
+itaee_indice_desest,trimestral,2006T4,2006-12-31,78.2185192925074,índice 2018=100
+itaee_indice_desest,trimestral,2007T1,2007-03-31,79.8416959306018,índice 2018=100
+itaee_indice_desest,trimestral,2007T2,2007-06-30,78.7210721222752,índice 2018=100
+itaee_indice_desest,trimestral,2007T3,2007-09-30,79.2164359075136,índice 2018=100
+itaee_indice_desest,trimestral,2007T4,2007-12-31,80.4612641709054,índice 2018=100
+itaee_indice_desest,trimestral,2008T1,2008-03-31,82.0759907833444,índice 2018=100
+itaee_indice_desest,trimestral,2008T2,2008-06-30,83.7937060258688,índice 2018=100
+itaee_indice_desest,trimestral,2008T3,2008-09-30,84.590848371011,índice 2018=100
+itaee_indice_desest,trimestral,2008T4,2008-12-31,82.4062163701288,índice 2018=100
+itaee_indice_desest,trimestral,2009T1,2009-03-31,82.3204300930605,índice 2018=100
+itaee_indice_desest,trimestral,2009T2,2009-06-30,82.1118206268936,índice 2018=100
+itaee_indice_desest,trimestral,2009T3,2009-09-30,81.5117634765879,índice 2018=100
+itaee_indice_desest,trimestral,2009T4,2009-12-31,83.707909946361,índice 2018=100
+itaee_indice_desest,trimestral,2010T1,2010-03-31,82.7773985775608,índice 2018=100
+itaee_indice_desest,trimestral,2010T2,2010-06-30,84.5041052173465,índice 2018=100
+itaee_indice_desest,trimestral,2010T3,2010-09-30,84.4883886195625,índice 2018=100
+itaee_indice_desest,trimestral,2010T4,2010-12-31,85.7163999585567,índice 2018=100
+itaee_indice_desest,trimestral,2011T1,2011-03-31,87.6566516268191,índice 2018=100
+itaee_indice_desest,trimestral,2011T2,2011-06-30,87.3233337935161,índice 2018=100
+itaee_indice_desest,trimestral,2011T3,2011-09-30,87.5542990946354,índice 2018=100
+itaee_indice_desest,trimestral,2011T4,2011-12-31,90.1608652116559,índice 2018=100
+itaee_indice_desest,trimestral,2012T1,2012-03-31,90.5318616935969,índice 2018=100
+itaee_indice_desest,trimestral,2012T2,2012-06-30,92.5148177113319,índice 2018=100
+itaee_indice_desest,trimestral,2012T3,2012-09-30,94.0621476693999,índice 2018=100
+itaee_indice_desest,trimestral,2012T4,2012-12-31,93.4501602774224,índice 2018=100
+itaee_indice_desest,trimestral,2013T1,2013-03-31,94.8609427962267,índice 2018=100
+itaee_indice_desest,trimestral,2013T2,2013-06-30,95.8760581557848,índice 2018=100
+itaee_indice_desest,trimestral,2013T3,2013-09-30,97.5824512980624,índice 2018=100
+itaee_indice_desest,trimestral,2013T4,2013-12-31,99.0676150429795,índice 2018=100
+itaee_indice_desest,trimestral,2014T1,2014-03-31,98.8695701437404,índice 2018=100
+itaee_indice_desest,trimestral,2014T2,2014-06-30,100.93597181189,índice 2018=100
+itaee_indice_desest,trimestral,2014T3,2014-09-30,99.4506712206624,índice 2018=100
+itaee_indice_desest,trimestral,2014T4,2014-12-31,99.1254452389444,índice 2018=100
+itaee_indice_desest,trimestral,2015T1,2015-03-31,97.682367844089,índice 2018=100
+itaee_indice_desest,trimestral,2015T2,2015-06-30,97.1765710846083,índice 2018=100
+itaee_indice_desest,trimestral,2015T3,2015-09-30,96.9457156566569,índice 2018=100
+itaee_indice_desest,trimestral,2015T4,2015-12-31,97.0693458453383,índice 2018=100
+itaee_indice_desest,trimestral,2016T1,2016-03-31,97.5814982866951,índice 2018=100
+itaee_indice_desest,trimestral,2016T2,2016-06-30,98.8922655416061,índice 2018=100
+itaee_indice_desest,trimestral,2016T3,2016-09-30,99.2544852501116,índice 2018=100
+itaee_indice_desest,trimestral,2016T4,2016-12-31,99.9801742057738,índice 2018=100
+itaee_indice_desest,trimestral,2017T1,2017-03-31,100.279510413365,índice 2018=100
+itaee_indice_desest,trimestral,2017T2,2017-06-30,98.2671319275809,índice 2018=100
+itaee_indice_desest,trimestral,2017T3,2017-09-30,99.1757276008231,índice 2018=100
+itaee_indice_desest,trimestral,2017T4,2017-12-31,98.1705763791006,índice 2018=100
+itaee_indice_desest,trimestral,2018T1,2018-03-31,98.3527632337053,índice 2018=100
+itaee_indice_desest,trimestral,2018T2,2018-06-30,98.1068484931852,índice 2018=100
+itaee_indice_desest,trimestral,2018T3,2018-09-30,101.422605259155,índice 2018=100
+itaee_indice_desest,trimestral,2018T4,2018-12-31,101.908910947863,índice 2018=100
+itaee_indice_desest,trimestral,2019T1,2019-03-31,101.03100044888,índice 2018=100
+itaee_indice_desest,trimestral,2019T2,2019-06-30,101.059347615932,índice 2018=100
+itaee_indice_desest,trimestral,2019T3,2019-09-30,99.0715048087786,índice 2018=100
+itaee_indice_desest,trimestral,2019T4,2019-12-31,98.9375438767641,índice 2018=100
+itaee_indice_desest,trimestral,2020T1,2020-03-31,97.8575534707375,índice 2018=100
+itaee_indice_desest,trimestral,2020T2,2020-06-30,85.5932137398379,índice 2018=100
+itaee_indice_desest,trimestral,2020T3,2020-09-30,92.834636259105,índice 2018=100
+itaee_indice_desest,trimestral,2020T4,2020-12-31,94.3966897773621,índice 2018=100
+itaee_indice_desest,trimestral,2021T1,2021-03-31,97.145621768831,índice 2018=100
+itaee_indice_desest,trimestral,2021T2,2021-06-30,98.0915156938932,índice 2018=100
+itaee_indice_desest,trimestral,2021T3,2021-09-30,98.198289806603,índice 2018=100
+itaee_indice_desest,trimestral,2021T4,2021-12-31,99.4557244843181,índice 2018=100
+itaee_indice_desest,trimestral,2022T1,2022-03-31,96.488756191839,índice 2018=100
+itaee_indice_desest,trimestral,2022T2,2022-06-30,96.4051749226088,índice 2018=100
+itaee_indice_desest,trimestral,2022T3,2022-09-30,97.746667527685,índice 2018=100
+itaee_indice_desest,trimestral,2022T4,2022-12-31,97.8787222527217,índice 2018=100
+itaee_indice_desest,trimestral,2023T1,2023-03-31,99.2552908028459,índice 2018=100
+itaee_indice_desest,trimestral,2023T2,2023-06-30,100.017904090388,índice 2018=100
+itaee_indice_desest,trimestral,2023T3,2023-09-30,99.7501557771956,índice 2018=100
+itaee_indice_desest,trimestral,2023T4,2023-12-31,102.107259220956,índice 2018=100
+itaee_indice_desest,trimestral,2024T1,2024-03-31,103.783350977433,índice 2018=100
+itaee_indice_desest,trimestral,2024T2,2024-06-30,108.021000919454,índice 2018=100
+itaee_indice_desest,trimestral,2024T3,2024-09-30,104.885946304709,índice 2018=100
+itaee_indice_desest,trimestral,2024T4,2024-12-31,103.759764663577,índice 2018=100
+itaee_indice_desest,trimestral,2025T1,2025-03-31,103.537825701403,índice 2018=100
+itaee_indice_desest,trimestral,2025T2,2025-06-30,102.839835151644,índice 2018=100
+itaee_indice_desest,trimestral,2025T3,2025-09-30,100.548597673864,índice 2018=100
+itaee_indice_desest,trimestral,2025T4,2025-12-31,101.56569802616,índice 2018=100
+itaee_indice_desest,trimestral,2026T1,2026-03-31,102.636993909738,índice 2018=100
+itaee_indice_desest,trimestral,2026T2,2026-06-30,103.114248922554,índice 2018=100
+itaee_var_anual_desest,trimestral,1981T1,1981-03-31,7.86445489366776,%
+itaee_var_anual_desest,trimestral,1981T2,1981-06-30,10.7822881083909,%
+itaee_var_anual_desest,trimestral,1981T3,1981-09-30,8.11159957722216,%
+itaee_var_anual_desest,trimestral,1981T4,1981-12-31,6.68640214065339,%
+itaee_var_anual_desest,trimestral,1982T1,1982-03-31,3.26060139076942,%
+itaee_var_anual_desest,trimestral,1982T2,1982-06-30,0.47623241946908,%
+itaee_var_anual_desest,trimestral,1982T3,1982-09-30,-1.01399106715238,%
+itaee_var_anual_desest,trimestral,1982T4,1982-12-31,-4.53012548425693,%
+itaee_var_anual_desest,trimestral,1983T1,1983-03-31,-5.06821930423198,%
+itaee_var_anual_desest,trimestral,1983T2,1983-06-30,-6.70693050212918,%
+itaee_var_anual_desest,trimestral,1983T3,1983-09-30,-4.59517804034848,%
+itaee_var_anual_desest,trimestral,1983T4,1983-12-31,-1.02901188836236,%
+itaee_var_anual_desest,trimestral,1984T1,1984-03-31,2.08391333560503,%
+itaee_var_anual_desest,trimestral,1984T2,1984-06-30,3.09115870540797,%
+itaee_var_anual_desest,trimestral,1984T3,1984-09-30,3.96627464430221,%
+itaee_var_anual_desest,trimestral,1984T4,1984-12-31,2.52073216005264,%
+itaee_var_anual_desest,trimestral,1985T1,1985-03-31,2.01675666249479,%
+itaee_var_anual_desest,trimestral,1985T2,1985-06-30,3.0681407929726,%
+itaee_var_anual_desest,trimestral,1985T3,1985-09-30,1.10119251275509,%
+itaee_var_anual_desest,trimestral,1985T4,1985-12-31,1.49674911396938,%
+itaee_var_anual_desest,trimestral,1986T1,1986-03-31,-1.36441400945052,%
+itaee_var_anual_desest,trimestral,1986T2,1986-06-30,-3.02185548072365,%
+itaee_var_anual_desest,trimestral,1986T3,1986-09-30,-3.9075082307672,%
+itaee_var_anual_desest,trimestral,1986T4,1986-12-31,-4.82742044673655,%
+itaee_var_anual_desest,trimestral,1987T1,1987-03-31,-2.4368726882701,%
+itaee_var_anual_desest,trimestral,1987T2,1987-06-30,1.98068425737035,%
+itaee_var_anual_desest,trimestral,1987T3,1987-09-30,3.38717180596448,%
+itaee_var_anual_desest,trimestral,1987T4,1987-12-31,5.16608870960404,%
+itaee_var_anual_desest,trimestral,1988T1,1988-03-31,3.61803041505282,%
+itaee_var_anual_desest,trimestral,1988T2,1988-06-30,0.49083301955346,%
+itaee_var_anual_desest,trimestral,1988T3,1988-09-30,0.179156510573608,%
+itaee_var_anual_desest,trimestral,1988T4,1988-12-31,0.718693072655241,%
+itaee_var_anual_desest,trimestral,1989T1,1989-03-31,3.36763930020465,%
+itaee_var_anual_desest,trimestral,1989T2,1989-06-30,2.29691362528526,%
+itaee_var_anual_desest,trimestral,1989T3,1989-09-30,4.52743976271448,%
+itaee_var_anual_desest,trimestral,1989T4,1989-12-31,2.52304441645093,%
+itaee_var_anual_desest,trimestral,1990T1,1990-03-31,2.55392293953387,%
+itaee_var_anual_desest,trimestral,1990T2,1990-06-30,5.69093413327402,%
+itaee_var_anual_desest,trimestral,1990T3,1990-09-30,3.95796098775798,%
+itaee_var_anual_desest,trimestral,1990T4,1990-12-31,6.25324467761261,%
+itaee_var_anual_desest,trimestral,1991T1,1991-03-31,4.60394430133375,%
+itaee_var_anual_desest,trimestral,1991T2,1991-06-30,2.76057164204813,%
+itaee_var_anual_desest,trimestral,1991T3,1991-09-30,2.3748593987569,%
+itaee_var_anual_desest,trimestral,1991T4,1991-12-31,2.70862803979603,%
+itaee_var_anual_desest,trimestral,1992T1,1992-03-31,1.63932463097733,%
+itaee_var_anual_desest,trimestral,1992T2,1992-06-30,2.9049030778453,%
+itaee_var_anual_desest,trimestral,1992T3,1992-09-30,2.73102145013699,%
+itaee_var_anual_desest,trimestral,1992T4,1992-12-31,1.20357953386832,%
+itaee_var_anual_desest,trimestral,1993T1,1993-03-31,1.97488766399458,%
+itaee_var_anual_desest,trimestral,1993T2,1993-06-30,0.777369272312534,%
+itaee_var_anual_desest,trimestral,1993T3,1993-09-30,3.56353502570188,%
+itaee_var_anual_desest,trimestral,1993T4,1993-12-31,1.57765358543258,%
+itaee_var_anual_desest,trimestral,1994T1,1994-03-31,3.62364702369669,%
+itaee_var_anual_desest,trimestral,1994T2,1994-06-30,6.07792375971166,%
+itaee_var_anual_desest,trimestral,1994T3,1994-09-30,3.49139464880373,%
+itaee_var_anual_desest,trimestral,1994T4,1994-12-31,6.07101274754887,%
+itaee_var_anual_desest,trimestral,1995T1,1995-03-31,0.3845618924462,%
+itaee_var_anual_desest,trimestral,1995T2,1995-06-30,-6.85911743160769,%
+itaee_var_anual_desest,trimestral,1995T3,1995-09-30,-4.2867172680897,%
+itaee_var_anual_desest,trimestral,1995T4,1995-12-31,-4.04559921926237,%
+itaee_var_anual_desest,trimestral,1996T1,1996-03-31,1.21314986144203,%
+itaee_var_anual_desest,trimestral,1996T2,1996-06-30,7.23282223298072,%
+itaee_var_anual_desest,trimestral,1996T3,1996-09-30,5.52469782195806,%
+itaee_var_anual_desest,trimestral,1996T4,1996-12-31,6.98736097438062,%
+itaee_var_anual_desest,trimestral,1997T1,1997-03-31,2.96261051691906,%
+itaee_var_anual_desest,trimestral,1997T2,1997-06-30,4.14687684913193,%
+itaee_var_anual_desest,trimestral,1997T3,1997-09-30,4.25249506400451,%
+itaee_var_anual_desest,trimestral,1997T4,1997-12-31,4.75718089726713,%
+itaee_var_anual_desest,trimestral,1998T1,1998-03-31,10.7431158351602,%
+itaee_var_anual_desest,trimestral,1998T2,1998-06-30,9.63443800021215,%
+itaee_var_anual_desest,trimestral,1998T3,1998-09-30,8.42930122923873,%
+itaee_var_anual_desest,trimestral,1998T4,1998-12-31,4.4202565563455,%
+itaee_var_anual_desest,trimestral,1999T1,1999-03-31,0.128577453722523,%
+itaee_var_anual_desest,trimestral,1999T2,1999-06-30,-0.524881624880236,%
+itaee_var_anual_desest,trimestral,1999T3,1999-09-30,-0.173979063142826,%
+itaee_var_anual_desest,trimestral,1999T4,1999-12-31,0.777779145406532,%
+itaee_var_anual_desest,trimestral,2000T1,2000-03-31,1.14991509748243,%
+itaee_var_anual_desest,trimestral,2000T2,2000-06-30,1.60426337920589,%
+itaee_var_anual_desest,trimestral,2000T3,2000-09-30,1.02426107690479,%
+itaee_var_anual_desest,trimestral,2000T4,2000-12-31,0.205107923078218,%
+itaee_var_anual_desest,trimestral,2001T1,2001-03-31,4.92502232176741,%
+itaee_var_anual_desest,trimestral,2001T2,2001-06-30,4.32931355678208,%
+itaee_var_anual_desest,trimestral,2001T3,2001-09-30,3.566884111297,%
+itaee_var_anual_desest,trimestral,2001T4,2001-12-31,3.50137795221237,%
+itaee_var_anual_desest,trimestral,2002T1,2002-03-31,-1.90058353564921,%
+itaee_var_anual_desest,trimestral,2002T2,2002-06-30,-0.471178549356599,%
+itaee_var_anual_desest,trimestral,2002T3,2002-09-30,1.12253378693725,%
+itaee_var_anual_desest,trimestral,2002T4,2002-12-31,2.53252504847008,%
+itaee_var_anual_desest,trimestral,2003T1,2003-03-31,6.22836385740591,%
+itaee_var_anual_desest,trimestral,2003T2,2003-06-30,3.64565247980351,%
+itaee_var_anual_desest,trimestral,2003T3,2003-09-30,4.53618669527065,%
+itaee_var_anual_desest,trimestral,2003T4,2003-12-31,7.00716488801358,%
+itaee_var_anual_desest,trimestral,2004T1,2004-03-31,10.2465821311384,%
+itaee_var_anual_desest,trimestral,2004T2,2004-06-30,7.23733237751758,%
+itaee_var_anual_desest,trimestral,2004T3,2004-09-30,5.46413966527575,%
+itaee_var_anual_desest,trimestral,2004T4,2004-12-31,-0.165624177541313,%
+itaee_var_anual_desest,trimestral,2005T1,2005-03-31,-10.0687033843161,%
+itaee_var_anual_desest,trimestral,2005T2,2005-06-30,-1.53488367346406,%
+itaee_var_anual_desest,trimestral,2005T3,2005-09-30,-2.18738373538776,%
+itaee_var_anual_desest,trimestral,2005T4,2005-12-31,1.22133713624744,%
+itaee_var_anual_desest,trimestral,2006T1,2006-03-31,5.46154299033181,%
+itaee_var_anual_desest,trimestral,2006T2,2006-06-30,0.795799036050848,%
+itaee_var_anual_desest,trimestral,2006T3,2006-09-30,2.53419523465139,%
+itaee_var_anual_desest,trimestral,2006T4,2006-12-31,1.69434071896633,%
+itaee_var_anual_desest,trimestral,2007T1,2007-03-31,4.66740031592285,%
+itaee_var_anual_desest,trimestral,2007T2,2007-06-30,2.24945047878642,%
+itaee_var_anual_desest,trimestral,2007T3,2007-09-30,1.52705301492584,%
+itaee_var_anual_desest,trimestral,2007T4,2007-12-31,2.86728117418202,%
+itaee_var_anual_desest,trimestral,2008T1,2008-03-31,2.79840605425596,%
+itaee_var_anual_desest,trimestral,2008T2,2008-06-30,6.44380693356719,%
+itaee_var_anual_desest,trimestral,2008T3,2008-09-30,6.78446638242109,%
+itaee_var_anual_desest,trimestral,2008T4,2008-12-31,2.41725284739771,%
+itaee_var_anual_desest,trimestral,2009T1,2009-03-31,0.2978207236771,%
+itaee_var_anual_desest,trimestral,2009T2,2009-06-30,-2.00717390212574,%
+itaee_var_anual_desest,trimestral,2009T3,2009-09-30,-3.63997400867574,%
+itaee_var_anual_desest,trimestral,2009T4,2009-12-31,1.57960604620606,%
+itaee_var_anual_desest,trimestral,2010T1,2010-03-31,0.555109447294821,%
+itaee_var_anual_desest,trimestral,2010T2,2010-06-30,2.91344726275546,%
+itaee_var_anual_desest,trimestral,2010T3,2010-09-30,3.6517737023682,%
+itaee_var_anual_desest,trimestral,2010T4,2010-12-31,2.39940289213136,%
+itaee_var_anual_desest,trimestral,2011T1,2011-03-31,5.89442665885003,%
+itaee_var_anual_desest,trimestral,2011T2,2011-06-30,3.33620309796603,%
+itaee_var_anual_desest,trimestral,2011T3,2011-09-30,3.62879506304492,%
+itaee_var_anual_desest,trimestral,2011T4,2011-12-31,5.18508156577746,%
+itaee_var_anual_desest,trimestral,2012T1,2012-03-31,3.28008201707093,%
+itaee_var_anual_desest,trimestral,2012T2,2012-06-30,5.94512794265452,%
+itaee_var_anual_desest,trimestral,2012T3,2012-09-30,7.43292864206511,%
+itaee_var_anual_desest,trimestral,2012T4,2012-12-31,3.64825144262397,%
+itaee_var_anual_desest,trimestral,2013T1,2013-03-31,4.78183152499556,%
+itaee_var_anual_desest,trimestral,2013T2,2013-06-30,3.63319144716987,%
+itaee_var_anual_desest,trimestral,2013T3,2013-09-30,3.74252950404161,%
+itaee_var_anual_desest,trimestral,2013T4,2013-12-31,6.01117724023239,%
+itaee_var_anual_desest,trimestral,2014T1,2014-03-31,4.22579328156663,%
+itaee_var_anual_desest,trimestral,2014T2,2014-06-30,5.27755703919697,%
+itaee_var_anual_desest,trimestral,2014T3,2014-09-30,1.914503988933,%
+itaee_var_anual_desest,trimestral,2014T4,2014-12-31,0.0583744707489009,%
+itaee_var_anual_desest,trimestral,2015T1,2015-03-31,-1.20077623269264,%
+itaee_var_anual_desest,trimestral,2015T2,2015-06-30,-3.72454008199171,%
+itaee_var_anual_desest,trimestral,2015T3,2015-09-30,-2.51879201342691,%
+itaee_var_anual_desest,trimestral,2015T4,2015-12-31,-2.0742397561492,%
+itaee_var_anual_desest,trimestral,2016T1,2016-03-31,-0.103262809471316,%
+itaee_var_anual_desest,trimestral,2016T2,2016-06-30,1.76554331753895,%
+itaee_var_anual_desest,trimestral,2016T3,2016-09-30,2.3815076074444,%
+itaee_var_anual_desest,trimestral,2016T4,2016-12-31,2.99871018506024,%
+itaee_var_anual_desest,trimestral,2017T1,2017-03-31,2.76488081658997,%
+itaee_var_anual_desest,trimestral,2017T2,2017-06-30,-0.632136002347106,%
+itaee_var_anual_desest,trimestral,2017T3,2017-09-30,-0.0793492093481118,%
+itaee_var_anual_desest,trimestral,2017T4,2017-12-31,-1.80995666495719,%
+itaee_var_anual_desest,trimestral,2018T1,2018-03-31,-1.92137673161487,%
+itaee_var_anual_desest,trimestral,2018T2,2018-06-30,-0.163109914018689,%
+itaee_var_anual_desest,trimestral,2018T3,2018-09-30,2.26555197797538,%
+itaee_var_anual_desest,trimestral,2018T4,2018-12-31,3.8079990019884,%
+itaee_var_anual_desest,trimestral,2019T1,2019-03-31,2.72309300432227,%
+itaee_var_anual_desest,trimestral,2019T2,2019-06-30,3.009473006313,%
+itaee_var_anual_desest,trimestral,2019T3,2019-09-30,-2.31812271472309,%
+itaee_var_anual_desest,trimestral,2019T4,2019-12-31,-2.91570878685876,%
+itaee_var_anual_desest,trimestral,2020T1,2020-03-31,-3.14106260854875,%
+itaee_var_anual_desest,trimestral,2020T2,2020-06-30,-15.3040111983227,%
+itaee_var_anual_desest,trimestral,2020T3,2020-09-30,-6.29532029589295,%
+itaee_var_anual_desest,trimestral,2020T4,2020-12-31,-4.58961676374143,%
+itaee_var_anual_desest,trimestral,2021T1,2021-03-31,-0.727518394499183,%
+itaee_var_anual_desest,trimestral,2021T2,2021-06-30,14.6019776661782,%
+itaee_var_anual_desest,trimestral,2021T3,2021-09-30,5.77764265971576,%
+itaee_var_anual_desest,trimestral,2021T4,2021-12-31,5.35933486533047,%
+itaee_var_anual_desest,trimestral,2022T1,2022-03-31,-0.676165909519932,%
+itaee_var_anual_desest,trimestral,2022T2,2022-06-30,-1.71915048855688,%
+itaee_var_anual_desest,trimestral,2022T3,2022-09-30,-0.459908497192207,%
+itaee_var_anual_desest,trimestral,2022T4,2022-12-31,-1.58563244074005,%
+itaee_var_anual_desest,trimestral,2023T1,2023-03-31,2.86720932074871,%
+itaee_var_anual_desest,trimestral,2023T2,2023-06-30,3.74744319553322,%
+itaee_var_anual_desest,trimestral,2023T3,2023-09-30,2.04967422438533,%
+itaee_var_anual_desest,trimestral,2023T4,2023-12-31,4.32017998489627,%
+itaee_var_anual_desest,trimestral,2024T1,2024-03-31,4.56203406182278,%
+itaee_var_anual_desest,trimestral,2024T2,2024-06-30,8.00166420387438,%
+itaee_var_anual_desest,trimestral,2024T3,2024-09-30,5.14865414244046,%
+itaee_var_anual_desest,trimestral,2024T4,2024-12-31,1.61840152720685,%
+itaee_var_anual_desest,trimestral,2025T1,2025-03-31,-0.236574820255508,%
+itaee_var_anual_desest,trimestral,2025T2,2025-06-30,-4.79644302840088,%
+itaee_var_anual_desest,trimestral,2025T3,2025-09-30,-4.13530008895984,%
+itaee_var_anual_desest,trimestral,2025T4,2025-12-31,-2.11456400708971,%
+itaee_var_anual_desest,trimestral,2026T1,2026-03-31,-0.87005090705975,%
+itaee_var_anual_desest,trimestral,2026T2,2026-06-30,0.266836066496379,%
+itaee_var_trimestral_desest,trimestral,1980T2,1980-06-30,0.0542571766260602,%
+itaee_var_trimestral_desest,trimestral,1980T3,1980-09-30,2.81129028942002,%
+itaee_var_trimestral_desest,trimestral,1980T4,1980-12-31,2.42483748299198,%
+itaee_var_trimestral_desest,trimestral,1981T1,1981-03-31,2.37565370127406,%
+itaee_var_trimestral_desest,trimestral,1981T2,1981-06-30,2.76081732336031,%
+itaee_var_trimestral_desest,trimestral,1981T3,1981-09-30,0.332762913437601,%
+itaee_var_trimestral_desest,trimestral,1981T4,1981-12-31,1.07460664381671,%
+itaee_var_trimestral_desest,trimestral,1982T1,1982-03-31,-0.911724860403429,%
+itaee_var_trimestral_desest,trimestral,1982T2,1982-06-30,-0.0100752277865324,%
+itaee_var_trimestral_desest,trimestral,1982T3,1982-09-30,-1.15533269057566,%
+itaee_var_trimestral_desest,trimestral,1982T4,1982-12-31,-2.51571795808463,%
+itaee_var_trimestral_desest,trimestral,1983T1,1983-03-31,-1.47021295683234,%
+itaee_var_trimestral_desest,trimestral,1983T2,1983-06-30,-1.73610004476785,%
+itaee_var_trimestral_desest,trimestral,1983T3,1983-09-30,1.0820839862262,%
+itaee_var_trimestral_desest,trimestral,1983T4,1983-12-31,1.12817697120491,%
+itaee_var_trimestral_desest,trimestral,1984T1,1984-03-31,1.62883521123125,%
+itaee_var_trimestral_desest,trimestral,1984T2,1984-06-30,-0.766546125696388,%
+itaee_var_trimestral_desest,trimestral,1984T3,1984-09-30,1.94014537523213,%
+itaee_var_trimestral_desest,trimestral,1984T4,1984-12-31,-0.277904728526324,%
+itaee_var_trimestral_desest,trimestral,1985T1,1985-03-31,1.12924413621001,%
+itaee_var_trimestral_desest,trimestral,1985T2,1985-06-30,0.25615330162525,%
+itaee_var_trimestral_desest,trimestral,1985T3,1985-09-30,-0.00527628550872627,%
+itaee_var_trimestral_desest,trimestral,1985T4,1985-12-31,0.112256179482517,%
+itaee_var_trimestral_desest,trimestral,1986T1,1986-03-31,-1.72155913136016,%
+itaee_var_trimestral_desest,trimestral,1986T2,1986-06-30,-1.42851967480288,%
+itaee_var_trimestral_desest,trimestral,1986T3,1986-09-30,-0.918477940238061,%
+itaee_var_trimestral_desest,trimestral,1986T4,1986-12-31,-0.846138027308641,%
+itaee_var_trimestral_desest,trimestral,1987T1,1987-03-31,0.74700174643576,%
+itaee_var_trimestral_desest,trimestral,1987T2,1987-06-30,3.03469444666862,%
+itaee_var_trimestral_desest,trimestral,1987T3,1987-09-30,0.44802521756695,%
+itaee_var_trimestral_desest,trimestral,1987T4,1987-12-31,0.859939023095668,%
+itaee_var_trimestral_desest,trimestral,1988T1,1988-03-31,-0.736007022059926,%
+itaee_var_trimestral_desest,trimestral,1988T2,1988-06-30,-0.0748978398190658,%
+itaee_var_trimestral_desest,trimestral,1988T3,1988-09-30,0.136481478769968,%
+itaee_var_trimestral_desest,trimestral,1988T4,1988-12-31,1.40314208696397,%
+itaee_var_trimestral_desest,trimestral,1989T1,1989-03-31,1.87467994883559,%
+itaee_var_trimestral_desest,trimestral,1989T2,1989-06-30,-1.10996426076264,%
+itaee_var_trimestral_desest,trimestral,1989T3,1989-09-30,2.31990061951506,%
+itaee_var_trimestral_desest,trimestral,1989T4,1989-12-31,-0.541342409709922,%
+itaee_var_trimestral_desest,trimestral,1990T1,1990-03-31,1.90536319350778,%
+itaee_var_trimestral_desest,trimestral,1990T2,1990-06-30,1.91497267164762,%
+itaee_var_trimestral_desest,trimestral,1990T3,1990-09-30,0.642200999584586,%
+itaee_var_trimestral_desest,trimestral,1990T4,1990-12-31,1.65460133921289,%
+itaee_var_trimestral_desest,trimestral,1991T1,1991-03-31,0.323552168631869,%
+itaee_var_trimestral_desest,trimestral,1991T2,1991-06-30,0.118986148868272,%
+itaee_var_trimestral_desest,trimestral,1991T3,1991-09-30,0.264440069521488,%
+itaee_var_trimestral_desest,trimestral,1991T4,1991-12-31,1.98602175183791,%
+itaee_var_trimestral_desest,trimestral,1992T1,1992-03-31,-0.72092012513838,%
+itaee_var_trimestral_desest,trimestral,1992T2,1992-06-30,1.36563385586872,%
+itaee_var_trimestral_desest,trimestral,1992T3,1992-09-30,0.0950201146009633,%
+itaee_var_trimestral_desest,trimestral,1992T4,1992-12-31,0.469656760053438,%
+itaee_var_trimestral_desest,trimestral,1993T1,1993-03-31,0.0357207151523431,%
+itaee_var_trimestral_desest,trimestral,1993T2,1993-06-30,0.175270094676061,%
+itaee_var_trimestral_desest,trimestral,1993T3,1993-09-30,2.86232113805343,%
+itaee_var_trimestral_desest,trimestral,1993T4,1993-12-31,-1.45689805115979,%
+itaee_var_trimestral_desest,trimestral,1994T1,1994-03-31,2.05065629350847,%
+itaee_var_trimestral_desest,trimestral,1994T2,1994-06-30,2.54787366518308,%
+itaee_var_trimestral_desest,trimestral,1994T3,1994-09-30,0.35419900849698,%
+itaee_var_trimestral_desest,trimestral,1994T4,1994-12-31,0.999379305584225,%
+itaee_var_trimestral_desest,trimestral,1995T1,1995-03-31,-3.42026386377473,%
+itaee_var_trimestral_desest,trimestral,1995T2,1995-06-30,-4.85190871360594,%
+itaee_var_trimestral_desest,trimestral,1995T3,1995-09-30,3.12581927685354,%
+itaee_var_trimestral_desest,trimestral,1995T4,1995-12-31,1.25381393133146,%
+itaee_var_trimestral_desest,trimestral,1996T1,1996-03-31,1.87275651349395,%
+itaee_var_trimestral_desest,trimestral,1996T2,1996-06-30,0.807043083719217,%
+itaee_var_trimestral_desest,trimestral,1996T3,1996-09-30,1.48311580560865,%
+itaee_var_trimestral_desest,trimestral,1996T4,1996-12-31,2.65727895645274,%
+itaee_var_trimestral_desest,trimestral,1997T1,1997-03-31,-1.95958797698038,%
+itaee_var_trimestral_desest,trimestral,1997T2,1997-06-30,1.96651628058775,%
+itaee_var_trimestral_desest,trimestral,1997T3,1997-09-30,1.58603262707628,%
+itaee_var_trimestral_desest,trimestral,1997T4,1997-12-31,3.15424235611816,%
+itaee_var_trimestral_desest,trimestral,1998T1,1998-03-31,3.64254375878619,%
+itaee_var_trimestral_desest,trimestral,1998T2,1998-06-30,0.945703242643048,%
+itaee_var_trimestral_desest,trimestral,1998T3,1998-09-30,0.469366499449864,%
+itaee_var_trimestral_desest,trimestral,1998T4,1998-12-31,-0.659763278113612,%
+itaee_var_trimestral_desest,trimestral,1999T1,1999-03-31,-0.617171299012531,%
+itaee_var_trimestral_desest,trimestral,1999T2,1999-06-30,0.286911438072246,%
+itaee_var_trimestral_desest,trimestral,1999T3,1999-09-30,0.823776312241886,%
+itaee_var_trimestral_desest,trimestral,1999T4,1999-12-31,0.287363381368255,%
+itaee_var_trimestral_desest,trimestral,2000T1,2000-03-31,-0.25018639527421,%
+itaee_var_trimestral_desest,trimestral,2000T2,2000-06-30,0.737383253568358,%
+itaee_var_trimestral_desest,trimestral,2000T3,2000-09-30,0.248229377074982,%
+itaee_var_trimestral_desest,trimestral,2000T4,2000-12-31,-0.525814652572132,%
+itaee_var_trimestral_desest,trimestral,2001T1,2001-03-31,4.44828248777835,%
+itaee_var_trimestral_desest,trimestral,2001T2,2001-06-30,0.165449687694941,%
+itaee_var_trimestral_desest,trimestral,2001T3,2001-09-30,-0.484375864243181,%
+itaee_var_trimestral_desest,trimestral,2001T4,2001-12-31,-0.588732175543871,%
+itaee_var_trimestral_desest,trimestral,2002T1,2002-03-31,-1.00310000234437,%
+itaee_var_trimestral_desest,trimestral,2002T2,2002-06-30,1.62495881015607,%
+itaee_var_trimestral_desest,trimestral,2002T3,2002-09-30,1.10912514910688,%
+itaee_var_trimestral_desest,trimestral,2002T4,2002-12-31,0.797398231608648,%
+itaee_var_trimestral_desest,trimestral,2003T1,2003-03-31,2.56529534150103,%
+itaee_var_trimestral_desest,trimestral,2003T2,2003-06-30,-0.845830796654445,%
+itaee_var_trimestral_desest,trimestral,2003T3,2003-09-30,1.97786525818937,%
+itaee_var_trimestral_desest,trimestral,2003T4,2003-12-31,3.18000066612811,%
+itaee_var_trimestral_desest,trimestral,2004T1,2004-03-31,5.67024431032153,%
+itaee_var_trimestral_desest,trimestral,2004T2,2004-06-30,-3.55230616738945,%
+itaee_var_trimestral_desest,trimestral,2004T3,2004-09-30,0.291638983469844,%
+itaee_var_trimestral_desest,trimestral,2004T4,2004-12-31,-2.32783392955167,%
+itaee_var_trimestral_desest,trimestral,2005T1,2005-03-31,-4.81172435611601,%
+itaee_var_trimestral_desest,trimestral,2005T2,2005-06-30,5.59987179143937,%
+itaee_var_trimestral_desest,trimestral,2005T3,2005-09-30,-0.372964919806185,%
+itaee_var_trimestral_desest,trimestral,2005T4,2005-12-31,1.07599232289681,%
+itaee_var_trimestral_desest,trimestral,2006T1,2006-03-31,-0.824246072934376,%
+itaee_var_trimestral_desest,trimestral,2006T2,2006-06-30,0.928008006657421,%
+itaee_var_trimestral_desest,trimestral,2006T3,2006-09-30,1.34527394250303,%
+itaee_var_trimestral_desest,trimestral,2006T4,2006-12-31,0.248081903495145,%
+itaee_var_trimestral_desest,trimestral,2007T1,2007-03-31,2.07518200648154,%
+itaee_var_trimestral_desest,trimestral,2007T2,2007-06-30,-1.40355712045576,%
+itaee_var_trimestral_desest,trimestral,2007T3,2007-09-30,0.62926453093648,%
+itaee_var_trimestral_desest,trimestral,2007T4,2007-12-31,1.57142674892008,%
+itaee_var_trimestral_desest,trimestral,2008T1,2008-03-31,2.00683723910826,%
+itaee_var_trimestral_desest,trimestral,2008T2,2008-06-30,2.09283522030048,%
+itaee_var_trimestral_desest,trimestral,2008T3,2008-09-30,0.951315299142053,%
+itaee_var_trimestral_desest,trimestral,2008T4,2008-12-31,-2.58258670169677,%
+itaee_var_trimestral_desest,trimestral,2009T1,2009-03-31,-0.104101705972037,%
+itaee_var_trimestral_desest,trimestral,2009T2,2009-06-30,-0.25341153578895,%
+itaee_var_trimestral_desest,trimestral,2009T3,2009-09-30,-0.73078047195213,%
+itaee_var_trimestral_desest,trimestral,2009T4,2009-12-31,2.6942693619969,%
+itaee_var_trimestral_desest,trimestral,2010T1,2010-03-31,-1.11161701372841,%
+itaee_var_trimestral_desest,trimestral,2010T2,2010-06-30,2.0859638856225,%
+itaee_var_trimestral_desest,trimestral,2010T3,2010-09-30,-0.0185986204381261,%
+itaee_var_trimestral_desest,trimestral,2010T4,2010-12-31,1.45346758182801,%
+itaee_var_trimestral_desest,trimestral,2011T1,2011-03-31,2.26357111264646,%
+itaee_var_trimestral_desest,trimestral,2011T2,2011-06-30,-0.380253896443628,%
+itaee_var_trimestral_desest,trimestral,2011T3,2011-09-30,0.264494369472246,%
+itaee_var_trimestral_desest,trimestral,2011T4,2011-12-31,2.9770852419287,%
+itaee_var_trimestral_desest,trimestral,2012T1,2012-03-31,0.411482832457377,%
+itaee_var_trimestral_desest,trimestral,2012T2,2012-06-30,2.19034048415605,%
+itaee_var_trimestral_desest,trimestral,2012T3,2012-09-30,1.67252122021797,%
+itaee_var_trimestral_desest,trimestral,2012T4,2012-12-31,-0.650620262391266,%
+itaee_var_trimestral_desest,trimestral,2013T1,2013-03-31,1.50966302745352,%
+itaee_var_trimestral_desest,trimestral,2013T2,2013-06-30,1.07010886634207,%
+itaee_var_trimestral_desest,trimestral,2013T3,2013-09-30,1.77979067464888,%
+itaee_var_trimestral_desest,trimestral,2013T4,2013-12-31,1.52195781635032,%
+itaee_var_trimestral_desest,trimestral,2014T1,2014-03-31,-0.199908818995165,%
+itaee_var_trimestral_desest,trimestral,2014T2,2014-06-30,2.09002796830753,%
+itaee_var_trimestral_desest,trimestral,2014T3,2014-09-30,-1.47152750854342,%
+itaee_var_trimestral_desest,trimestral,2014T4,2014-12-31,-0.327022409930644,%
+itaee_var_trimestral_desest,trimestral,2015T1,2015-03-31,-1.4558092439099,%
+itaee_var_trimestral_desest,trimestral,2015T2,2015-06-30,-0.517797398490594,%
+itaee_var_trimestral_desest,trimestral,2015T3,2015-09-30,-0.237562846038686,%
+itaee_var_trimestral_desest,trimestral,2015T4,2015-12-31,0.127525169981979,%
+itaee_var_trimestral_desest,trimestral,2016T1,2016-03-31,0.52761501264551,%
+itaee_var_trimestral_desest,trimestral,2016T2,2016-06-30,1.34325387283967,%
+itaee_var_trimestral_desest,trimestral,2016T3,2016-09-30,0.366277086000344,%
+itaee_var_trimestral_desest,trimestral,2016T4,2016-12-31,0.731139710042861,%
+itaee_var_trimestral_desest,trimestral,2017T1,2017-03-31,0.299395565139871,%
+itaee_var_trimestral_desest,trimestral,2017T2,2017-06-30,-2.00676935646057,%
+itaee_var_trimestral_desest,trimestral,2017T3,2017-09-30,0.924618084825957,%
+itaee_var_trimestral_desest,trimestral,2017T4,2017-12-31,-1.01350526589347,%
+itaee_var_trimestral_desest,trimestral,2018T1,2018-03-31,0.185581934347789,%
+itaee_var_trimestral_desest,trimestral,2018T2,2018-06-30,-0.250033382321724,%
+itaee_var_trimestral_desest,trimestral,2018T3,2018-09-30,3.37974037174391,%
+itaee_var_trimestral_desest,trimestral,2018T4,2018-12-31,0.47948451675579,%
+itaee_var_trimestral_desest,trimestral,2019T1,2019-03-31,-0.861465882440993,%
+itaee_var_trimestral_desest,trimestral,2019T2,2019-06-30,0.028057890079336,%
+itaee_var_trimestral_desest,trimestral,2019T3,2019-09-30,-1.96700538252833,%
+itaee_var_trimestral_desest,trimestral,2019T4,2019-12-31,-0.135216409877958,%
+itaee_var_trimestral_desest,trimestral,2020T1,2020-03-31,-1.09158805010545,%
+itaee_var_trimestral_desest,trimestral,2020T2,2020-06-30,-12.5328493263088,%
+itaee_var_trimestral_desest,trimestral,2020T3,2020-09-30,8.46027646686749,%
+itaee_var_trimestral_desest,trimestral,2020T4,2020-12-31,1.68261931236242,%
+itaee_var_trimestral_desest,trimestral,2021T1,2021-03-31,2.91210634393257,%
+itaee_var_trimestral_desest,trimestral,2021T2,2021-06-30,0.973686624100312,%
+itaee_var_trimestral_desest,trimestral,2021T3,2021-09-30,0.108851527019937,%
+itaee_var_trimestral_desest,trimestral,2021T4,2021-12-31,1.28050567906177,%
+itaee_var_trimestral_desest,trimestral,2022T1,2022-03-31,-2.98320514768048,%
+itaee_var_trimestral_desest,trimestral,2022T2,2022-06-30,-0.0866228071839115,%
+itaee_var_trimestral_desest,trimestral,2022T3,2022-09-30,1.39151514029523,%
+itaee_var_trimestral_desest,trimestral,2022T4,2022-12-31,0.135098953628576,%
+itaee_var_trimestral_desest,trimestral,2023T1,2023-03-31,1.40640224804929,%
+itaee_var_trimestral_desest,trimestral,2023T2,2023-06-30,0.768335150069621,%
+itaee_var_trimestral_desest,trimestral,2023T3,2023-09-30,-0.267700383873704,%
+itaee_var_trimestral_desest,trimestral,2023T4,2023-12-31,2.36300728093626,%
+itaee_var_trimestral_desest,trimestral,2024T1,2024-03-31,1.64150107373855,%
+itaee_var_trimestral_desest,trimestral,2024T2,2024-06-30,4.08316931580137,%
+itaee_var_trimestral_desest,trimestral,2024T3,2024-09-30,-2.90226399316801,%
+itaee_var_trimestral_desest,trimestral,2024T4,2024-12-31,-1.0737202464287,%
+itaee_var_trimestral_desest,trimestral,2025T1,2025-03-31,-0.213896940585401,%
+itaee_var_trimestral_desest,trimestral,2025T2,2025-06-30,-0.674140629311615,%
+itaee_var_trimestral_desest,trimestral,2025T3,2025-09-30,-2.22796689084674,%
+itaee_var_trimestral_desest,trimestral,2025T4,2025-12-31,1.01155100700165,%
+itaee_var_trimestral_desest,trimestral,2026T1,2026-03-31,1.05478119522406,%
+itaee_var_trimestral_desest,trimestral,2026T2,2026-06-30,0.464993171210493,%
+poblacion_total,censal,1910,1910-12-31,483175.0,personas
+poblacion_total,censal,1921,1921-12-31,336766.0,personas
+poblacion_total,censal,1930,1930-12-31,404364.0,personas
+poblacion_total,censal,1940,1940-12-31,483829.0,personas
+poblacion_total,censal,1950,1950-12-31,629874.0,personas
+poblacion_total,censal,1960,1960-12-31,760836.0,personas
+poblacion_total,censal,1970,1970-12-31,939208.0,personas
+poblacion_total,censal,1980,1980-12-31,1182320.0,personas
+poblacion_total,censal,1990,1990-12-31,1349378.0,personas
+poblacion_total,censal,1995,1995-12-31,1431748.0,personas
+poblacion_total,censal,2000,2000-12-31,1448661.0,personas
+poblacion_total,censal,2005,2005-12-31,1509117.0,personas
+poblacion_total,censal,2010,2010-12-31,1632934.0,personas
+poblacion_total,censal,2015,2015-12-31,1759848.0,personas
+poblacion_total,censal,2020,2020-12-31,1832650.0,personas
+poblacion_total,censal,2025,2025-12-31,1943290.0,personas

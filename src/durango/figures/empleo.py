@@ -4,7 +4,7 @@
   afiliados al IMSS en Durango, por trimestre. Mismo eje y misma unidad (%),
   sin doble eje.
 
-Entradas: data/raw/inegi/bie.parquet (make inegi) y
+Entradas: data/processed/inegi_durango.csv (make inegi && make clean) y
 data/processed/imss_durango_mensual.parquet (make imss && make clean).
 """
 
@@ -13,18 +13,15 @@ from __future__ import annotations
 import pandas as pd
 from matplotlib.ticker import MultipleLocator
 
-from durango.config import PROCESSED, RAW
+from durango.config import PROCESSED
 from durango.figures import estilo as e
 
 DESDE = "2022-01-01"
 
 
 def _itaee() -> pd.Series:
-    b = pd.read_parquet(RAW / "inegi" / "bie.parquet")
-    s = b[b["indicador"] == "itaee_var_anual_desest"].copy()
-    # periodo "2026/02" = año 2026, trimestre 2
-    trimestres = s["periodo"].str[:4] + "Q" + s["periodo"].str[-2:].astype(int).astype(str)
-    s["fecha"] = pd.PeriodIndex(trimestres, freq="Q").to_timestamp(how="end").normalize()
+    b = pd.read_csv(PROCESSED / "inegi_durango.csv", parse_dates=["fecha"])
+    s = b[b["indicador"] == "itaee_var_anual_desest"]
     return s.set_index("fecha")["valor"].sort_index()
 
 

@@ -23,6 +23,7 @@ clean:
 	uv run python -m durango.clean.municipios
 	uv run python -m durango.clean.imss
 	uv run python -m durango.clean.remesas
+	uv run python -m durango.clean.inegi
 
 figures:
 	uv run python -m durango.figures.remesas

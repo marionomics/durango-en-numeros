@@ -31,6 +31,13 @@ Esta información alimenta la nota metodológica en `paper/`.
 - Corte: trimestral, de 2003-T1 al último trimestre publicado
 - Variables: `entidad` (32 entidades y "Nacional"), `trimestre`, `mdd`
 
+## inegi_durango.csv
+
+- Fuente: INEGI, API de indicadores (BIE y BISE), área "10" (Durango). Ids en `src/durango/extract/inegi.py`
+- Corte: ITAEE (base 2018, desestacionalizado) de 1980-T1 a 2026-T2; tasa de desocupación ENOE (serie original) de 2005-T1 a 2026-T3; población total de censos y conteos, 1910 a 2025
+- Variables: `indicador` (`itaee_indice_desest`, `itaee_var_trimestral_desest`, `itaee_var_anual_desest`, `enoe_tasa_desocupacion`, `poblacion_total`), `frecuencia` (trimestral o censal), `periodo` ("2026T2" o "2025"), `fecha` (último día del periodo), `valor`, `unidad`
+- Nota: la población de 2025 (1,943,290) viene del BISE; falta confirmar si es Conteo/Intercensal 2025 o una estimación
+
 ## tracker_inversiones.csv
 
 - Fuente: notas de prensa y boletines (captura manual). Cada fila liga su fuente en `fuente_anuncio`
