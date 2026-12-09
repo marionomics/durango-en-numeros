@@ -1,8 +1,8 @@
-.PHONY: extract clean figures all catalogos imss imss-lote banxico inegi
+.PHONY: extract clean figures all catalogos imss imss-lote banxico inegi denue
 
 all: extract clean figures
 
-extract: catalogos imss banxico inegi
+extract: catalogos imss banxico inegi denue
 
 catalogos:
 	uv run python -m durango.extract.catalogos
@@ -18,6 +18,9 @@ banxico:
 
 inegi:
 	uv run python -m durango.extract.inegi
+
+denue:
+	uv run python -m durango.extract.denue
 
 clean:
 	uv run python -m durango.clean.municipios
