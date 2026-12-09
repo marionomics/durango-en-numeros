@@ -45,6 +45,7 @@ Esta información alimenta la nota metodológica en `paper/`.
 - `tipo_reportado` y `estatus_reportado`: lo que dice la fuente, sin verificar
 - `estatus_verificable` (anunciado / en construcción / operando / sin evidencia) y `evidencia`: se llenan solo con evidencia independiente (IMSS, permisos, IED, visita)
 - Regla con el DENUE (`make denue`, búsqueda por nombre en `src/durango/extract/denue.py`): si el proyecto es un establecimiento nuevo y aparece en el DENUE, `estatus_verificable` = operando. En ampliaciones y reubicaciones el DENUE solo prueba que la empresa ya estaba, así que el estatus queda vacío. No aparecer en el DENUE no se marca como "sin evidencia": la API sirve la edición vigente, que puede ir atrasada respecto a plantas recientes. `evidencia` anota el estrato de personal ocupado, para compararlo con los empleos prometidos
+- Regla con la Gaceta Ecológica de SEMARNAT (`make semarnat`, 2023–2026): `evidencia` anota si el proyecto ingresó su MIA federal. Solo es concluyente para obras de jurisdicción federal (química, energía, vías); las plantas de autopartes suelen evaluarse en el estado
 - `monto` en la `moneda` original (mdd o mdp), sin convertir
 - `hito_reportado` y `fecha_hito`: el último hito publicado (anuncio, primera piedra, inauguración) y su fecha; sirve para separar proyectos anteriores a 2025
 
