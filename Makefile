@@ -1,8 +1,8 @@
-.PHONY: extract clean figures all catalogos imss imss-lote banxico inegi denue semarnat
+.PHONY: extract clean figures all catalogos imss imss-lote imss-lento banxico inegi denue semarnat se_ied
 
 all: extract clean figures
 
-extract: catalogos imss banxico inegi denue semarnat
+extract: catalogos imss banxico inegi denue semarnat se_ied
 
 catalogos:
 	uv run python -m durango.extract.catalogos
@@ -12,6 +12,13 @@ imss:
 
 imss-lote:
 	caffeinate -i uv run python -m durango.extract.imss --desde 2015-01 --hasta 2026-12 --max-archivos 3
+
+# Desatendido: 1 archivo por hora; ante un 403 espera 3 h y reintenta (hasta 12 veces).
+# Corre en segundo plano y escribe en data/raw/imss/descarga.log.
+imss-lento:
+	nohup caffeinate -i uv run python -m durango.extract.imss --desde 2015-01 --hasta 2026-12 \
+		--pausa-min 60 --esperar-bloqueo-h 3 >> data/raw/imss/descarga.log 2>&1 &
+	@echo "IMSS en segundo plano; avance: tail -f data/raw/imss/descarga.log"
 
 banxico:
 	uv run python -m durango.extract.banxico
@@ -25,13 +32,19 @@ denue:
 semarnat:
 	uv run python -m durango.extract.semarnat
 
+se_ied:
+	uv run python -m durango.extract.se_ied
+
 clean:
 	uv run python -m durango.clean.municipios
 	uv run python -m durango.clean.imss
 	uv run python -m durango.clean.remesas
 	uv run python -m durango.clean.inegi
 	uv run python -m durango.clean.semarnat
+	uv run python -m durango.clean.ied
 
 figures:
 	uv run python -m durango.figures.remesas
 	uv run python -m durango.figures.empleo
+	uv run python -m durango.figures.energia
+	uv run python -m durango.figures.ied

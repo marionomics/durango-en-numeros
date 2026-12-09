@@ -61,3 +61,23 @@ Esta información alimenta la nota metodológica en `paper/`.
 
 - Afirmaciones públicas con fecha para la sección "Lo que se dijo vs. lo que dicen los datos"
 - `verificada_textual`: True si la cita se leyó en la fuente; False si viene de una referencia secundaria y falta confirmarla
+
+## ied_entidad_tipo.csv
+
+- Fuente: Secretaría de Economía, Registro Nacional de Inversiones Extranjeras, libros `Flujos_EF_AC` y `Flujos_EF_OR` de [gob.mx/se](https://www.gob.mx/se/acciones-y-programas/competitividad-y-normatividad-inversion-extranjera-directa). Extracción en `src/durango/extract/se_ied.py` (lee los enlaces vigentes de la página), limpieza en `src/durango/clean/ied.py`
+- Corte: publicación del 3T 2026 (información al 30-09-2026). Serie `actualizada` de 2006-1T a 2026-2T; serie `original` de 2018-1T a 2026-3T
+- Unidad: entidad × tipo × trimestre × serie. 32 entidades y `Nacional` (el nacional solo trae `total`)
+- Variables: `serie` (`actualizada` = cifras revisadas; `original` = cifra publicada al cierre de cada trimestre, cada columna es una publicación distinta), `entidad` (nombre como lo escribe la SE, p. ej. `Coahuila de Zaragoza`), `tipo` (`total`, `nuevas`, `reinversion`, `cuentas_entre_companias`), `anio`, `trimestre`, `acumulado_mdd` (flujo acumulado de enero al trimestre, millones de dólares corrientes), `flujo_trim_mdd` (acumulado menos el del trimestre anterior del mismo año), `confidencial` (True si la SE publica "C"; el valor queda vacío)
+- Controles: los tres tipos suman el total (cuando ninguno es confidencial) y las 32 entidades suman el nacional (tolerancia 0.5 mdd)
+- Cuidados: el dato anual es el acumulado del 4T. La revisión puede ser grande: Durango 2024 se publicó con 230 mdd y la serie actualizada dice 307. La IED no se publica por municipio. Los CSV de datos.gob.mx traen lo mismo con un trimestre de retraso y su servidor (repodatos.atdt.gob.mx) rechaza descargas automatizadas
+
+## ied_entidad_sector.csv
+
+- Fuente y corte: los de `ied_entidad_tipo.csv`, hoja "EF por Actividad Económica", serie actualizada (SCIAN 2023)
+- Entidades: Durango, Zacatecas, San Luis Potosí, Aguascalientes, Chihuahua (gemelos del plan) y Coahuila de Zaragoza (la Laguna). Lista en `FOCO` de `clean/ied.py`
+- Variables: `entidad`, `nivel` (0 total, 2 sector, 3 subsector), `scian` (p. ej. `21`, `31-33`, `331`), `actividad`, `anio`, `trimestre` (4, o el último publicado del año en curso), `anio_completo`, `acumulado_mdd`, `confidencial`
+- Cuidado: con celdas confidenciales los sectores no suman el total
+
+## ied_entidad_origen.csv
+
+- Igual que `ied_entidad_sector.csv` pero por país de origen (hoja "EF por Origen"). `pais` = `Total` es el total de la entidad. Se quitan los países que nunca registran IED en esa entidad
