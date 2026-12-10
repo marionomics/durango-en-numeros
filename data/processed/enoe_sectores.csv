@@ -1,0 +1,121 @@
+trimestre,area,sector,ocupados,informales,n_muestra,tasa_informalidad
+2019T3,Durango,Agropecuario,94085,68127,393,72.4
+2019T3,Durango,Comercio,148676,81985,1155,55.1
+2019T3,Durango,Construcción,74029,54574,512,73.7
+2019T3,Durango,Gobierno,37600,10177,322,27.1
+2019T3,Durango,Manufacturas,131259,33207,995,25.3
+2019T3,Durango,Minería y electricidad,15212,115,104,0.8
+2019T3,Durango,No especificado,1702,1541,13,90.5
+2019T3,Durango,Restaurantes y alojamiento,55690,41189,456,74.0
+2019T3,Durango,Servicios diversos,74546,60313,583,80.9
+2019T3,Durango,Servicios profesionales y financieros,42616,11973,384,28.1
+2019T3,Durango,Servicios sociales,63747,8704,564,13.7
+2019T3,Durango,Transportes y comunicaciones,34464,17551,303,50.9
+2019T3,Nacional,Agropecuario,6867445,6011411,14984,87.5
+2019T3,Nacional,Comercio,10572287,6288688,34219,59.5
+2019T3,Nacional,Construcción,4340269,3351355,14097,77.2
+2019T3,Nacional,Gobierno,2347915,427809,9222,18.2
+2019T3,Nacional,Manufacturas,9172571,3393932,30681,37.0
+2019T3,Nacional,Minería y electricidad,385526,43387,1453,11.3
+2019T3,Nacional,No especificado,319198,295059,1180,92.4
+2019T3,Nacional,Restaurantes y alojamiento,4392836,3056887,15463,69.6
+2019T3,Nacional,Servicios diversos,5597513,4641142,18675,82.9
+2019T3,Nacional,Servicios profesionales y financieros,3913252,1202364,12993,30.7
+2019T3,Nacional,Servicios sociales,4176241,795311,15877,19.0
+2019T3,Nacional,Transportes y comunicaciones,2763354,1409276,8972,51.0
+2023T3,Durango,Agropecuario,113880,96924,473,85.1
+2023T3,Durango,Comercio,150575,78994,1143,52.5
+2023T3,Durango,Construcción,56724,47578,384,83.9
+2023T3,Durango,Gobierno,38590,5254,349,13.6
+2023T3,Durango,Manufacturas,141162,36060,1009,25.5
+2023T3,Durango,Minería y electricidad,17182,1876,89,10.9
+2023T3,Durango,No especificado,6601,6258,41,94.8
+2023T3,Durango,Restaurantes y alojamiento,56365,40676,439,72.2
+2023T3,Durango,Servicios diversos,77297,63459,594,82.1
+2023T3,Durango,Servicios profesionales y financieros,44661,14575,362,32.6
+2023T3,Durango,Servicios sociales,80627,14780,660,18.3
+2023T3,Durango,Transportes y comunicaciones,35435,15404,297,43.5
+2023T3,Nacional,Agropecuario,6712568,5716859,16022,85.2
+2023T3,Nacional,Comercio,11549430,6804692,38087,58.9
+2023T3,Nacional,Construcción,4664232,3601402,15722,77.2
+2023T3,Nacional,Gobierno,2302334,372520,8988,16.2
+2023T3,Nacional,Manufacturas,9625080,3619694,32422,37.6
+2023T3,Nacional,Minería y electricidad,423519,54847,1743,13.0
+2023T3,Nacional,No especificado,383079,324540,1387,84.7
+2023T3,Nacional,Restaurantes y alojamiento,4604578,3263907,16956,70.9
+2023T3,Nacional,Servicios diversos,6258006,5046745,21106,80.6
+2023T3,Nacional,Servicios profesionales y financieros,4748405,1424607,15298,30.0
+2023T3,Nacional,Servicios sociales,4766932,931707,17763,19.5
+2023T3,Nacional,Transportes y comunicaciones,3129309,1452343,10287,46.4
+2024T3,Durango,Agropecuario,107242,78980,470,73.6
+2024T3,Durango,Comercio,163731,84742,1204,51.8
+2024T3,Durango,Construcción,57508,42977,410,74.7
+2024T3,Durango,Gobierno,36869,6840,308,18.6
+2024T3,Durango,Manufacturas,147936,41136,1047,27.8
+2024T3,Durango,Minería y electricidad,15134,1683,82,11.1
+2024T3,Durango,No especificado,4823,3954,34,82.0
+2024T3,Durango,Restaurantes y alojamiento,59725,44821,463,75.0
+2024T3,Durango,Servicios diversos,77958,62199,575,79.8
+2024T3,Durango,Servicios profesionales y financieros,45271,17423,369,38.5
+2024T3,Durango,Servicios sociales,87847,17512,700,19.9
+2024T3,Durango,Transportes y comunicaciones,41564,17579,335,42.3
+2024T3,Nacional,Agropecuario,6841472,5872017,16182,85.8
+2024T3,Nacional,Comercio,11543891,6718263,37517,58.2
+2024T3,Nacional,Construcción,4733827,3717004,15769,78.5
+2024T3,Nacional,Gobierno,2317452,380646,8820,16.4
+2024T3,Nacional,Manufacturas,9530061,3445372,31659,36.2
+2024T3,Nacional,Minería y electricidad,425834,65524,1907,15.4
+2024T3,Nacional,No especificado,366363,296625,1296,81.0
+2024T3,Nacional,Restaurantes y alojamiento,4799049,3355028,16953,69.9
+2024T3,Nacional,Servicios diversos,6039292,4849022,20394,80.3
+2024T3,Nacional,Servicios profesionales y financieros,4762687,1422989,15114,29.9
+2024T3,Nacional,Servicios sociales,4890572,869944,17717,17.8
+2024T3,Nacional,Transportes y comunicaciones,3277749,1531917,10295,46.7
+2025T3,Durango,Agropecuario,112319,91560,452,81.5
+2025T3,Durango,Comercio,161265,89889,1175,55.7
+2025T3,Durango,Construcción,69693,54148,480,77.7
+2025T3,Durango,Gobierno,34613,5076,315,14.7
+2025T3,Durango,Manufacturas,156685,49172,1051,31.4
+2025T3,Durango,Minería y electricidad,18030,5693,106,31.6
+2025T3,Durango,No especificado,6687,6195,43,92.6
+2025T3,Durango,Restaurantes y alojamiento,60931,48821,460,80.1
+2025T3,Durango,Servicios diversos,71431,57273,579,80.2
+2025T3,Durango,Servicios profesionales y financieros,50319,13708,382,27.2
+2025T3,Durango,Servicios sociales,84311,15924,654,18.9
+2025T3,Durango,Transportes y comunicaciones,42613,17461,348,41.0
+2025T3,Nacional,Agropecuario,6469941,5559014,15948,85.9
+2025T3,Nacional,Comercio,11821127,7046496,37049,59.6
+2025T3,Nacional,Construcción,4650354,3708117,15446,79.7
+2025T3,Nacional,Gobierno,2192596,393147,8497,17.9
+2025T3,Nacional,Manufacturas,9632641,3574148,30926,37.1
+2025T3,Nacional,Minería y electricidad,393113,65162,1726,16.6
+2025T3,Nacional,No especificado,396368,324583,1406,81.9
+2025T3,Nacional,Restaurantes y alojamiento,4963283,3523467,17321,71.0
+2025T3,Nacional,Servicios diversos,5954796,4806453,19968,80.7
+2025T3,Nacional,Servicios profesionales y financieros,4728594,1405517,14845,29.7
+2025T3,Nacional,Servicios sociales,4826080,928076,16985,19.2
+2025T3,Nacional,Transportes y comunicaciones,3504556,1656058,10821,47.3
+2026T3,Durango,Agropecuario,115566,97265,446,84.2
+2026T3,Durango,Comercio,156998,94712,1132,60.3
+2026T3,Durango,Construcción,68703,57035,451,83.0
+2026T3,Durango,Gobierno,41906,8059,325,19.2
+2026T3,Durango,Manufacturas,141897,47949,1002,33.8
+2026T3,Durango,Minería y electricidad,17949,4418,111,24.6
+2026T3,Durango,No especificado,6647,6478,29,97.5
+2026T3,Durango,Restaurantes y alojamiento,65787,51809,467,78.8
+2026T3,Durango,Servicios diversos,70423,56969,533,80.9
+2026T3,Durango,Servicios profesionales y financieros,43590,15068,356,34.6
+2026T3,Durango,Servicios sociales,82910,17520,633,21.1
+2026T3,Durango,Transportes y comunicaciones,42328,20881,333,49.3
+2026T3,Nacional,Agropecuario,6199308,5295821,14988,85.4
+2026T3,Nacional,Comercio,11735487,6907377,35866,58.9
+2026T3,Nacional,Construcción,4816738,3873299,15125,80.4
+2026T3,Nacional,Gobierno,2345346,406025,8476,17.3
+2026T3,Nacional,Manufacturas,9653440,3537296,30175,36.6
+2026T3,Nacional,Minería y electricidad,385227,56760,1771,14.7
+2026T3,Nacional,No especificado,394131,327586,1340,83.1
+2026T3,Nacional,Restaurantes y alojamiento,5075758,3655213,16920,72.0
+2026T3,Nacional,Servicios diversos,6292236,5147358,19923,81.8
+2026T3,Nacional,Servicios profesionales y financieros,4879025,1410002,14701,28.9
+2026T3,Nacional,Servicios sociales,4881679,942964,16856,19.3
+2026T3,Nacional,Transportes y comunicaciones,3504067,1550928,10380,44.3

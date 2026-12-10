@@ -216,3 +216,15 @@ Esta información alimenta la nota metodológica en `paper/`.
   rama), `mdp_2018`. Ojo: "333-336" junta maquinaria, electrónicos, equipo eléctrico y equipo de transporte (autopartes)
 - `actividad_industrial_mensual.csv`: `mes`, `area`, `id`, `actividad`, `indice`. Serie original: comparar contra el
   mismo mes del año anterior, no mes contra mes
+
+## enoe_indicadores.csv, enoe_sectores.csv
+
+- Fuente: INEGI, Encuesta Nacional de Ocupación y Empleo (ENOE), microdatos, tabla sociodemográfica (SDEM). `make enoe`
+  baja el tercer trimestre de 2019 y de 2023 a 2026 a `data/raw/enoe/`; `src/durango/clean/enoe.py` calcula
+- Población: 15 a 98 años, residentes habituales, entrevista completa; factor `fac_tri` (`fac` en 2019)
+- Indicadores: población ocupada, tasa de desocupación (% de la PEA), tasa de informalidad laboral TIL1 (`emp_ppal` = 1,
+  % de ocupados), mediana del ingreso mensual (pesos corrientes, ocupados con ingreso > 0), horas promedio. Control: la
+  desocupación de Durango en 3T-2026 da 3.8%, igual a la del BIE de INEGI
+- Sectores: `rama_est2` (12 grandes sectores), ocupados, informales, tasa de informalidad y `n_muestra`
+- Cuidado: muestra estatal de ~5,800 ocupados por trimestre; un sector con menos de 300 casos (minería y electricidad,
+  gobierno) es poco confiable, y cambios de 1 a 2 puntos de un año a otro pueden ser ruido
