@@ -121,3 +121,11 @@ Esta información alimenta la nota metodológica en `paper/`.
   (capítulo 6000), `deuda_publica`, `amortizacion`, `intereses`. Porcentajes: `pct_propios` y `pct_federal` (sobre ingresos sin
   financiamiento), `pct_inversion` y `pct_intereses` (sobre egresos totales)
 - Ojo: el capítulo 6000 no incluye obra pagada con transferencias a organismos públicos o municipios
+
+## sequia_municipal.csv
+
+- Fuente: Conagua, SMN, Monitor de Sequía de México por municipio (`make conagua`, `src/durango/clean/sequia.py`)
+- Corte: quincenal (mensual al inicio), de 2003-01 al último monitor (2026-11-30 al 10 dic. 2026)
+- Variables: `cvegeo`, `municipio`, `fecha`, `categoria` (`sin_sequia`, D0 anormalmente seco, D1 moderada, D2 severa, D3 extrema,
+  D4 excepcional), `nivel` (0 sin sequía … 5 = D4). D0 no es sequía: es un aviso
+- Pendiente: almacenamiento de presas (el SINA de Conagua bloquea descargas automatizadas) y disponibilidad por acuífero (DOF)
