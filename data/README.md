@@ -129,3 +129,9 @@ Esta información alimenta la nota metodológica en `paper/`.
 - Variables: `cvegeo`, `municipio`, `fecha`, `categoria` (`sin_sequia`, D0 anormalmente seco, D1 moderada, D2 severa, D3 extrema,
   D4 excepcional), `nivel` (0 sin sequía … 5 = D4). D0 no es sequía: es un aviso
 - Pendiente: almacenamiento de presas (el SINA de Conagua bloquea descargas automatizadas) y disponibilidad por acuífero (DOF)
+
+## cifras_clave.csv
+
+- Fuente: las tablas de `data/processed/`; se genera con `make analisis` (`src/durango/analisis/cifras.py`)
+- Una fila por cifra del reporte: `eje`, `cifra` (texto listo), `valor`, `unidad`, `corte`, `tabla` (de dónde sale)
+- Regla: ninguna cifra entra al reporte si no está aquí o en otra tabla procesada

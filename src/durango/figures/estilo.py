@@ -64,6 +64,8 @@ def aplicar() -> None:
             "legend.frameon": False,
             # Texto convertido a trazos: se ve idéntico en Canva aunque no tenga la fuente.
             "svg.fonttype": "path",
+            # SVG idénticos si los datos no cambian: ids fijos y sin fecha (ver guardar).
+            "svg.hashsalt": "durango-en-numeros",
             "savefig.dpi": 300,
             "savefig.facecolor": FONDO,
         }
@@ -143,6 +145,7 @@ def guardar(fig, nombre: str) -> list[Path]:
     FIGURES.mkdir(parents=True, exist_ok=True)
     rutas = [FIGURES / f"{nombre}.svg", FIGURES / f"{nombre}.png"]
     for ruta in rutas:
-        fig.savefig(ruta, bbox_inches="tight", pad_inches=0.15)
+        meta = {"Date": None} if ruta.suffix == ".svg" else {}
+        fig.savefig(ruta, bbox_inches="tight", pad_inches=0.15, metadata=meta)
     plt.close(fig)
     return rutas

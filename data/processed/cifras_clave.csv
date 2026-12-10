@@ -1,0 +1,14 @@
+eje,cifra,valor,unidad,corte,tabla
+Empleo,"29,913 puestos formales más de dic. 2025 a 2026-11",29913.0,puestos,2026-11,imss_durango_mensual.parquet
+Empleo,"48% de ese aumento es agricultura de Gómez Palacio (14,380 puestos, casi todos en un mes)",48.07,%,2026-11,imss_durango_mensual.parquet
+Empleo,"Sin ese renglón, el empleo crece 4.5% anual contra una tendencia de 1.7%",4.52,%,2026-11,empleo_tendencia_estado.csv
+Empleo,"7 municipios pierden empleo o crecen muy debajo de su tendencia: Tlahualilo, Nombre de Dios, Pueblo Nuevo, Vicente Guerrero, Canatlán, Cuencamé, Lerdo",7.0,municipios,2026-11,empleo_tendencia_municipio.csv
+Inversiones,"16,373 empleos anunciados con 28 proyectos; la manufactura suma +3,787 puestos desde 2025-08",3787.0,puestos,2026-11,inversiones_vs_imss.csv
+Inversiones,IED nueva registrada en Durango: 0 mdd en 2024 y 0 en 2025,0.0,mdd,2025,ied_entidad_tipo.csv
+Inversiones,La reinversión de utilidades cayó de 323 a 61 mdd entre 2023 y 2025,60.8,mdd,2025,ied_entidad_tipo.csv
+Remesas,"1,302 mdd de remesas en los últimos 4 trimestres (−1.7% anual)",1301.98,mdd,2026Q3,remesas_entidad.csv
+Finanzas,Inversión pública del estado: 1.2% del gasto en 2025 (13.2% en 2010),1.2,%,2025 (preliminar),finanzas_indicadores.csv
+Finanzas,"Intereses de la deuda: 1,084 mdp, más que la inversión pública (717 mdp)",1084.28,mdp,2025 (preliminar),finanzas_indicadores.csv
+Finanzas,88 de cada 100 pesos del gobierno estatal vienen de la federación,87.98,%,2025 (preliminar),finanzas_indicadores.csv
+Finanzas,"En 9 de 39 municipios, menos de 5% del ingreso es recaudación propia",9.0,municipios,2024,finanzas_indicadores.csv
+Agua,"En 2023–2024, en promedio 35 de 39 municipios estuvieron en sequía; al 30/11/2026, 0",34.51,municipios,2026-11-30,sequia_municipal.csv

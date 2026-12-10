@@ -1,0 +1,126 @@
+"""Durango en cifras: las cifras clave del reporte, calculadas desde data/processed/.
+
+Cada cifra sale de una tabla procesada y se recalcula con `make analisis`, así que el
+reporte nunca lleva un número que no se pueda reproducir. Correr después de `make clean`
+y de los otros análisis (empleo, inversiones).
+
+Salida: data/processed/cifras_clave.csv con eje, cifra (texto listo para el reporte),
+valor, unidad, corte y tabla de origen.
+"""
+
+from __future__ import annotations
+
+import pandas as pd
+
+from durango.config import CVE_ENT_INEGI, PROCESSED
+
+GOMEZ, AGRO = "10007", "0"
+
+
+def _imss(filas: list[dict]) -> None:
+    d = pd.read_parquet(PROCESSED / "imss_durango_mensual.parquet",
+                        columns=["fecha", "cvegeo", "sector_economico_1", "ta"])
+    agro = (d["cvegeo"] == GOMEZ) & (d["sector_economico_1"] == AGRO)
+    tot = d.groupby("fecha")["ta"].sum()
+    gom = d[agro].groupby("fecha")["ta"].sum()
+    u = tot.index.max()
+    base = pd.Timestamp(u.year - 1, 12, 31)
+    gan, gan_agro = tot[u] - tot[base], gom[u] - gom[base]
+    corte = f"{u:%Y-%m}"
+    filas += [
+        dict(eje="Empleo", cifra=f"{gan:,.0f} puestos formales más de dic. {base.year} a {corte}",
+             valor=gan, unidad="puestos", corte=corte, tabla="imss_durango_mensual.parquet"),
+        dict(eje="Empleo", cifra=f"{gan_agro / gan:.0%} de ese aumento es agricultura de Gómez Palacio "
+                                 f"({gan_agro:,.0f} puestos, casi todos en un mes)",
+             valor=gan_agro / gan * 100, unidad="%", corte=corte, tabla="imss_durango_mensual.parquet"),
+    ]
+    e = pd.read_csv(PROCESSED / "empleo_tendencia_estado.csv").set_index("grupo")
+    r = e.loc["total_sin_agro_gomez"]
+    filas.append(dict(eje="Empleo", cifra=f"Sin ese renglón, el empleo crece {r['crec_anual_pct']:.1f}% anual "
+                                          f"contra una tendencia de {r['tendencia_pct']:.1f}%",
+                      valor=r["crec_anual_pct"], unidad="%", corte=corte, tabla="empleo_tendencia_estado.csv"))
+    m = pd.read_csv(PROCESSED / "empleo_tendencia_municipio.csv", dtype={"cvegeo": str})
+    vig = m[m["vigilar"]]
+    filas.append(dict(eje="Empleo", cifra=f"{len(vig)} municipios pierden empleo o crecen muy debajo de su "
+                                          f"tendencia: {', '.join(vig['municipio'])}",
+                      valor=len(vig), unidad="municipios", corte=corte, tabla="empleo_tendencia_municipio.csv"))
+
+
+def _inversiones(filas: list[dict]) -> None:
+    t = pd.read_csv(PROCESSED / "inversiones_vs_imss.csv").iloc[0]
+    filas.append(dict(eje="Inversiones",
+                      cifra=f"{t['empleos_prometidos']:,.0f} empleos anunciados con 28 proyectos; la manufactura "
+                            f"suma {t['cambio_manufactura']:+,.0f} puestos desde {t['base']}",
+                      valor=t["cambio_manufactura"], unidad="puestos", corte=t["corte"],
+                      tabla="inversiones_vs_imss.csv"))
+    i = pd.read_csv(PROCESSED / "ied_entidad_tipo.csv")
+    d = i[(i["serie"] == "actualizada") & (i["entidad"] == "Durango")]
+    ult = d.groupby("anio")["trimestre"].transform("max")
+    d = d[(d["trimestre"] == ult) & (d["trimestre"] == 4)].pivot(index="anio", columns="tipo", values="acumulado_mdd")
+    a = d.index.max()
+    filas += [
+        dict(eje="Inversiones", cifra=f"IED nueva registrada en Durango: {d.loc[a - 1, 'nuevas']:,.0f} mdd en {a - 1} "
+                                      f"y {d.loc[a, 'nuevas']:,.0f} en {a}",
+             valor=d.loc[a, "nuevas"], unidad="mdd", corte=str(a), tabla="ied_entidad_tipo.csv"),
+        dict(eje="Inversiones", cifra=f"La reinversión de utilidades cayó de {d.loc[a - 2, 'reinversion']:,.0f} a "
+                                      f"{d.loc[a, 'reinversion']:,.0f} mdd entre {a - 2} y {a}",
+             valor=d.loc[a, "reinversion"], unidad="mdd", corte=str(a), tabla="ied_entidad_tipo.csv"),
+    ]
+
+
+def _remesas(filas: list[dict]) -> None:
+    r = pd.read_csv(PROCESSED / "remesas_entidad.csv")
+    r = r[r["entidad"] == "Durango"].set_index("trimestre")["mdd"]
+    ult4, prev4 = r.iloc[-4:].sum(), r.iloc[-8:-4].sum()
+    filas.append(dict(eje="Remesas", cifra=f"{ult4:,.0f} mdd de remesas en los últimos 4 trimestres "
+                                           f"({ult4 / prev4 - 1:+.1%} anual)".replace("-", "−"),
+                      valor=ult4, unidad="mdd", corte=r.index[-1], tabla="remesas_entidad.csv"))
+
+
+def _finanzas(filas: list[dict]) -> None:
+    i = pd.read_csv(PROCESSED / "finanzas_indicadores.csv", dtype={"cvegeo": str})
+    e = i[(i["ambito"] == "estatal") & (i["cvegeo"] == CVE_ENT_INEGI)].set_index("anio")
+    a = e.index.max()
+    r = e.loc[a]
+    filas += [
+        dict(eje="Finanzas", cifra=f"Inversión pública del estado: {r['pct_inversion']:.1f}% del gasto en {a} "
+                                   f"({e.loc[e.index.min(), 'pct_inversion']:.1f}% en {e.index.min()})",
+             valor=r["pct_inversion"], unidad="%", corte=f"{a} (preliminar)", tabla="finanzas_indicadores.csv"),
+        dict(eje="Finanzas", cifra=f"Intereses de la deuda: {r['intereses'] / 1e6:,.0f} mdp, más que la inversión "
+                                   f"pública ({r['inversion_publica'] / 1e6:,.0f} mdp)",
+             valor=r["intereses"] / 1e6, unidad="mdp", corte=f"{a} (preliminar)", tabla="finanzas_indicadores.csv"),
+        dict(eje="Finanzas", cifra=f"{r['pct_federal']:.0f} de cada 100 pesos del gobierno estatal vienen de la federación",
+             valor=r["pct_federal"], unidad="%", corte=f"{a} (preliminar)", tabla="finanzas_indicadores.csv"),
+    ]
+    fin = pd.read_csv(PROCESSED / "finanzas_municipal_durango.csv", usecols=["anio", "estatus"])
+    am = fin.loc[fin["estatus"] == "Cifras Definitivas", "anio"].max()
+    m = i[(i["ambito"] == "municipal") & (i["anio"] == am)]
+    n = int((m["pct_propios"].round(1) < 5).sum())
+    filas.append(dict(eje="Finanzas", cifra=f"En {n} de 39 municipios, menos de 5% del ingreso es recaudación propia",
+                      valor=n, unidad="municipios", corte=str(am), tabla="finanzas_indicadores.csv"))
+
+
+def _agua(filas: list[dict]) -> None:
+    s = pd.read_csv(PROCESSED / "sequia_municipal.csv", parse_dates=["fecha"])
+    c = (s["nivel"] >= 2).groupby(s["fecha"]).sum()
+    prom = c["2023-01-01":"2024-12-31"].mean()
+    u = c.index.max()
+    filas.append(dict(eje="Agua", cifra=f"En 2023–2024, en promedio {prom:.0f} de 39 municipios estuvieron en sequía; "
+                                        f"al {u:%d/%m/%Y}, {int(c[u])}",
+                      valor=prom, unidad="municipios", corte=f"{u:%Y-%m-%d}", tabla="sequia_municipal.csv"))
+
+
+def main() -> None:
+    filas: list[dict] = []
+    for f in (_imss, _inversiones, _remesas, _finanzas, _agua):
+        f(filas)
+    t = pd.DataFrame(filas)
+    t["valor"] = t["valor"].astype(float).round(2)
+    destino = PROCESSED / "cifras_clave.csv"
+    t.to_csv(destino, index=False)
+    for _, r in t.iterrows():
+        print(f"[cifras] {r['eje']:<12} {r['cifra']}")
+
+
+if __name__ == "__main__":
+    main()
