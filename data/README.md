@@ -204,3 +204,15 @@ Esta información alimenta la nota metodológica en `paper/`.
   `verificacion` (oficial, secundaria o prensa local) y `fuente_url`
 - Regla: antes de citar un evento en el reporte, pasar su `verificacion` a "oficial" con la proclamación o el
   comunicado original
+
+## pib_actividad.csv, actividad_industrial_mensual.csv
+
+- Fuente: INEGI, BIE vía API de indicadores (`make inegi_actividad`, `src/durango/extract/inegi_actividad.py`).
+  PIB por entidad federativa, base 2018, valores a precios constantes de 2018 (ids 756261 a 756302); actividad
+  industrial por entidad federativa, base 2018, series originales, índice 2018 = 100 (ids 739271 a 739280). El mismo
+  id da Durango con el área "10" y el nacional con "00"
+- Corte: PIB anual 2003–2025 (2025 preliminar, publicado el 7 dic. 2026); actividad industrial mensual hasta 2026-08
+- `pib_actividad.csv`: `anio`, `area` (Durango, Nacional), `id`, `actividad`, `nivel` (total, gran_actividad, sector,
+  rama), `mdp_2018`. Ojo: "333-336" junta maquinaria, electrónicos, equipo eléctrico y equipo de transporte (autopartes)
+- `actividad_industrial_mensual.csv`: `mes`, `area`, `id`, `actividad`, `indice`. Serie original: comparar contra el
+  mismo mes del año anterior, no mes contra mes
