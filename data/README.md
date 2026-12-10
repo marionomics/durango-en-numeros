@@ -135,3 +135,15 @@ Esta información alimenta la nota metodológica en `paper/`.
 - Fuente: las tablas de `data/processed/`; se genera con `make analisis` (`src/durango/analisis/cifras.py`)
 - Una fila por cifra del reporte: `eje`, `cifra` (texto listo), `valor`, `unidad`, `corte`, `tabla` (de dónde sale)
 - Regla: ninguna cifra entra al reporte si no está aquí o en otra tabla procesada
+
+## ganaderia_municipal.csv
+
+- Fuente: SIAP (Agricultura), cierre de la producción pecuaria por municipio, datos abiertos (`make siap`, `src/durango/clean/ganaderia.py`).
+  El dominio cambió a nube.agricultura.gob.mx
+- Corte: anual, 2015-2025 (cierre 2025 publicado el 12 ago. 2026)
+- Variables: `anio`, `cvegeo`, `municipio`, `especie`, `producto` (Carne, Ganado en pie, Leche, Miel, Huevo…), `volumen_ton`,
+  `precio_mxn_kg`, `valor_miles_mxn`, `animales_sacrificados`
+- Cuidado: no mide exportaciones ni inventario de cabezas, así que no sirve para el cierre fronterizo por gusano barrenador.
+  Los crecimientos estatales previos a 2025 son casi constantes (1.5-2% anual en casi todos los estados) y 2025 trae saltos
+  atípicos (Durango leche +34%, ganado en pie +16%), que parecen un ajuste de serie. El ganado en pie de La Laguna (Tlahualilo,
+  ~50% del estado) es de lechería y engorda, no becerro de exportación

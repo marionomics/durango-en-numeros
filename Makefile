@@ -1,8 +1,8 @@
-.PHONY: extract clean analisis figures all catalogos imss imss-lote imss-lento imss-local efipem conagua banxico inegi denue semarnat se_ied
+.PHONY: extract clean analisis figures all catalogos imss imss-lote imss-lento imss-local efipem conagua siap banxico inegi denue semarnat se_ied
 
 all: extract clean analisis figures
 
-extract: catalogos imss banxico inegi denue semarnat se_ied efipem conagua
+extract: catalogos imss banxico inegi denue semarnat se_ied efipem conagua siap
 
 catalogos:
 	uv run python -m durango.extract.catalogos
@@ -37,6 +37,9 @@ denue:
 semarnat:
 	uv run python -m durango.extract.semarnat
 
+siap:
+	uv run python -m durango.extract.siap
+
 conagua:
 	uv run python -m durango.extract.conagua
 
@@ -55,6 +58,7 @@ clean:
 	uv run python -m durango.clean.ied
 	uv run python -m durango.clean.finanzas
 	uv run python -m durango.clean.sequia
+	uv run python -m durango.clean.ganaderia
 
 analisis:
 	uv run python -m durango.analisis.empleo
