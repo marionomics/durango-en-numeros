@@ -1,4 +1,4 @@
-.PHONY: extract clean analisis figures all catalogos imss imss-lote imss-lento imss-local efipem conagua siap banxico inegi denue semarnat se_ied
+.PHONY: ams-local extract clean analisis figures all catalogos imss imss-lote imss-lento imss-local efipem conagua siap banxico inegi denue semarnat se_ied
 
 all: extract clean analisis figures
 
@@ -37,6 +37,10 @@ denue:
 semarnat:
 	uv run python -m durango.extract.semarnat
 
+AMS_CSV ?= $(HOME)/Downloads/ams_3486_volumen_2023-05_2026-12.csv
+ams-local:
+	uv run python -m durango.extract.ams --csv $(AMS_CSV)
+
 siap:
 	uv run python -m durango.extract.siap
 
@@ -59,6 +63,7 @@ clean:
 	uv run python -m durango.clean.finanzas
 	uv run python -m durango.clean.sequia
 	uv run python -m durango.clean.ganaderia
+	uv run python -m durango.clean.becerros
 
 analisis:
 	uv run python -m durango.analisis.empleo
@@ -73,3 +78,4 @@ figures:
 	uv run python -m durango.figures.inversiones
 	uv run python -m durango.figures.finanzas
 	uv run python -m durango.figures.agua
+	uv run python -m durango.figures.ganaderia

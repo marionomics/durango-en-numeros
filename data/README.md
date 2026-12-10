@@ -147,3 +147,14 @@ Esta información alimenta la nota metodológica en `paper/`.
   Los crecimientos estatales previos a 2025 son casi constantes (1.5-2% anual en casi todos los estados) y 2025 trae saltos
   atípicos (Durango leche +34%, ganado en pie +16%), que parecen un ajuste de serie. El ganado en pie de La Laguna (Tlahualilo,
   ~50% del estado) es de lechería y engorda, no becerro de exportación
+
+## becerros_cruces_mensual.csv
+
+- Fuente: USDA AMS, Mexico to United States Feeder Cattle Import Summary (reporte 3486, sección Report Volume). MyMarketNews
+  rechaza clientes que no son navegador: el CSV diario se baja una vez desde el navegador (ver `src/durango/extract/ams.py`)
+  y se copia con `make ams-local`; `src/durango/clean/becerros.py` lo agrega por mes
+- Corte: diario desde mayo de 2023 (cuando empezó el reporte en PDF) hasta 2026-12-09
+- Variables: `mes`, `puerto` (Douglas, Nogales, Columbus, Santa Teresa, Presidio… y `Total`), `cabezas`, `ultimo_dia`.
+  Meses sin reporte (frontera cerrada) = 0
+- Cuidado: no distingue el estado de origen. Durango cruza junto con Chihuahua, sobre todo por Santa Teresa y Presidio.
+  Referencia estatal: Durango exportó 161,363 becerros y vaquillas en 2023 (SENASICA, citado por el gobierno de Nuevo León)

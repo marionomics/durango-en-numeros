@@ -110,9 +110,20 @@ def _agua(filas: list[dict]) -> None:
                       valor=prom, unidad="municipios", corte=f"{u:%Y-%m-%d}", tabla="sequia_municipal.csv"))
 
 
+def _ganaderia(filas: list[dict]) -> None:
+    b = pd.read_csv(PROCESSED / "becerros_cruces_mensual.csv", parse_dates=["mes"])
+    corte = b["ultimo_dia"].iloc[0]
+    t = b[b["puerto"] == "Total"]
+    anual = t.groupby(t["mes"].dt.year)["cabezas"].sum()
+    a = anual.index.max()
+    filas.append(dict(eje="Ganadería", cifra=f"En {a} han cruzado {anual[a] / 1e3:,.0f} mil cabezas de becerro mexicano "
+                                             f"a EE. UU. (al {corte}), contra {anual[a - 2] / 1e6:,.2f} millones en {a - 2}",
+                      valor=anual[a], unidad="cabezas", corte=corte, tabla="becerros_cruces_mensual.csv"))
+
+
 def main() -> None:
     filas: list[dict] = []
-    for f in (_imss, _inversiones, _remesas, _finanzas, _agua):
+    for f in (_imss, _inversiones, _remesas, _finanzas, _agua, _ganaderia):
         f(filas)
     t = pd.DataFrame(filas)
     t["valor"] = t["valor"].astype(float).round(2)
