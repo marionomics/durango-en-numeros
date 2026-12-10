@@ -1,8 +1,8 @@
-.PHONY: ams-local extract clean analisis figures all catalogos imss imss-lote imss-lento imss-local efipem conagua siap banxico inegi denue semarnat se_ied
+.PHONY: contexto ams-local extract clean analisis figures all catalogos imss imss-lote imss-lento imss-local efipem conagua siap banxico inegi denue semarnat se_ied
 
 all: extract clean analisis figures
 
-extract: catalogos imss banxico inegi denue semarnat se_ied efipem conagua siap
+extract: catalogos imss contexto banxico inegi denue semarnat se_ied efipem conagua siap
 
 catalogos:
 	uv run python -m durango.extract.catalogos
@@ -24,6 +24,9 @@ imss-lento:
 IMSS_CSV ?= $(HOME)/Downloads
 imss-local:
 	uv run python -m durango.extract.imss --locales "$(IMSS_CSV)"
+
+contexto:
+	uv run python -m durango.extract.contexto
 
 banxico:
 	uv run python -m durango.extract.banxico
@@ -56,6 +59,8 @@ se_ied:
 clean:
 	uv run python -m durango.clean.municipios
 	uv run python -m durango.clean.imss
+	uv run python -m durango.clean.imss_ramas
+	uv run python -m durango.clean.contexto
 	uv run python -m durango.clean.remesas
 	uv run python -m durango.clean.conapo
 	uv run python -m durango.clean.inegi
@@ -80,3 +85,4 @@ figures:
 	uv run python -m durango.figures.finanzas
 	uv run python -m durango.figures.agua
 	uv run python -m durango.figures.ganaderia
+	uv run python -m durango.figures.contexto

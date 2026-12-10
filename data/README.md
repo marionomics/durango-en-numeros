@@ -177,3 +177,30 @@ Esta información alimenta la nota metodológica en `paper/`.
 - Control: en 2020 cada municipio queda entre 0% y 2.4% arriba del Censo (mediana 1.1%), por la fecha (julio
   contra marzo) y la corrección por omisión censal
 - Uso: denominador de los indicadores por habitante (remesas per cápita de 2025)
+
+## imss_ramas_mensual.parquet
+
+- Fuente: IMSS, datos abiertos de asegurados (los mismos archivos de `imss_durango_mensual.parquet`), con la rama de
+  actividad a 2 dígitos (`sector_economico_2`) y su nombre del diccionario del IMSS (hoja "sector 2"). Se genera con
+  `make clean` (`src/durango/clean/imss_ramas.py`)
+- Corte: igual que `imss_durango_mensual.parquet` (2015-01 a 2026-11)
+- Llaves: `fecha`, `cvegeo`, `rama` (2 dígitos, con cero a la izquierda: `01` agricultura, `38` autopartes y equipo de
+  transporte, `24` confección, `26` madera, `27` muebles, `03` silvicultura)
+- Variables: `ta` (puestos de trabajo afiliados) y `ta_ajustada`, que quita el salto de nov. 2026 en Gómez Palacio
+  (rama 01, patrones de más de 1,000 trabajadores; 13,750 puestos). Usar `ta_ajustada` para comparar contra años previos
+
+## contexto_mensual.csv
+
+- Fuente: Banxico, SIE (tipo de cambio FIX SF43718, tasa objetivo SF61745, inflación anual del INPC SP30578) y Reserva
+  Federal vía FRED (producción industrial de vehículos y autopartes de EE. UU., IPG3361T3S, índice 2017 = 100,
+  desestacionalizado). Se genera con `make contexto` y `make clean`
+- Corte: mensual desde 2015-01; último dato al 10 dic. 2026 (FRED a 2026-10, INPC a 2026-11)
+- Llaves: `mes`, `serie`. Tipo de cambio = promedio del mes; tasa = último dato del mes
+
+## cronologia_externa.csv
+
+- Captura manual (no la genera ningún script). Eventos externos que tocan a ramas de Durango: aranceles de EE. UU.,
+  huelgas, cierres de plantas. Columnas: `fecha`, `tipo`, `evento`, `etiqueta`, `ramas_imss` (separadas por `;`),
+  `verificacion` (oficial, secundaria o prensa local) y `fuente_url`
+- Regla: antes de citar un evento en el reporte, pasar su `verificacion` a "oficial" con la proclamación o el
+  comunicado original
