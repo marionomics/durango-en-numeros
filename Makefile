@@ -50,9 +50,11 @@ clean:
 
 analisis:
 	uv run python -m durango.analisis.empleo
+	uv run python -m durango.analisis.inversiones
 
 figures:
 	uv run python -m durango.figures.remesas
 	uv run python -m durango.figures.empleo
 	uv run python -m durango.figures.energia
 	uv run python -m durango.figures.ied
+	uv run python -m durango.figures.inversiones

@@ -99,3 +99,12 @@ Esta información alimenta la nota metodológica en `paper/`.
 - Estado: `total`, `total_sin_agro_gomez` y `agro_gomez` (agricultura de Gómez Palacio, aislada por el salto de nov. 2026)
 - Municipio: `vigilar` = al menos 1,000 puestos en 2025 y (crecimiento anual negativo o 2 pp o más debajo de su tendencia).
   Ojo con tendencias de bases muy chicas (Nombre de Dios: 293 puestos en 2015 dan 22.6% anual)
+
+## inversiones_vs_imss.csv
+
+- Fuente: `tracker_inversiones.csv` e `imss_durango_mensual.parquet`; se genera con `make analisis` (`src/durango/analisis/inversiones.py`)
+- Corte: de 2025-08 (mes previo al anuncio de los 28 proyectos) al último mes del IMSS
+- Una fila por municipio con proyectos que dieron cifra de empleo, más una fila del estado con la cifra oficial de los 28 (16,373)
+- Variables: `proyectos_con_cifra`, `empleos_prometidos` (suma de proyecciones), `proyectos`, `manufactura_base`, `manufactura_ultimo`,
+  `cambio_manufactura` (puestos `ta` en `sector_economico_1` = 3), `base`, `corte`
+- No mide causalidad: lo anunciado son proyecciones a varios años y el IMSS registra altas y bajas de todas las empresas
