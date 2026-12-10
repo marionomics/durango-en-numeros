@@ -108,3 +108,16 @@ Esta información alimenta la nota metodológica en `paper/`.
 - Variables: `proyectos_con_cifra`, `empleos_prometidos` (suma de proyecciones), `proyectos`, `manufactura_base`, `manufactura_ultimo`,
   `cambio_manufactura` (puestos `ta` en `sector_economico_1` = 3), `base`, `corte`
 - No mide causalidad: lo anunciado son proyecciones a varios años y el IMSS registra altas y bajas de todas las empresas
+
+## finanzas_estatal.csv, finanzas_municipal_durango.csv, finanzas_indicadores.csv
+
+- Fuente: INEGI, Estadística de finanzas públicas estatales y municipales (EFIPEM), datos abiertos (`make efipem`, `src/durango/clean/finanzas.py`)
+- Corte: anual, 2010–2025. Estados: definitivas hasta 2024, 2025 preliminar. Municipios: 2025 preliminar y sin un municipio
+- `finanzas_estatal.csv` (32 entidades) y `finanzas_municipal_durango.csv` (39 municipios): `anio`, `cvegeo`, `tema` (Ingresos/Egresos),
+  `categoria` (Tema, Capítulo, Concepto), `descripcion_categoria`, `valor` (pesos corrientes), `estatus`
+- `finanzas_indicadores.csv`: una fila por gobierno y año (`ambito` estatal o municipal). Montos en pesos: `ingresos_total`, `financiamiento`,
+  `disponibilidad_inicial`, `ingresos_sin_financiamiento`, `ingresos_propios` (impuestos, contribuciones de mejoras, derechos, productos,
+  aprovechamientos), `participaciones`, `aportaciones`, `empréstitos`, `egresos_total`, `servicios_personales`, `inversion_publica`
+  (capítulo 6000), `deuda_publica`, `amortizacion`, `intereses`. Porcentajes: `pct_propios` y `pct_federal` (sobre ingresos sin
+  financiamiento), `pct_inversion` y `pct_intereses` (sobre egresos totales)
+- Ojo: el capítulo 6000 no incluye obra pagada con transferencias a organismos públicos o municipios
