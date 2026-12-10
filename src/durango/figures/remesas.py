@@ -1,7 +1,7 @@
 """Gráficas de remesas (Eje 3) para el brief y el reporte.
 
 Entradas: data/processed/remesas_entidad.csv, remesas_municipio.csv y
-equivalencias_municipios.csv (población del Censo 2020).
+poblacion_municipal_durango.csv (CONAPO, población a mitad de 2025).
 Salidas en figures/ (SVG y PNG):
 - remesas_indice_entidades: suma móvil de 4 trimestres, índice 4T-2023 = 100.
 - remesas_per_capita_municipios: dólares por habitante en 2025, 15 municipios más altos.
@@ -20,6 +20,7 @@ FUENTE_MUN = "Banxico, SIE, cuadro CE166 (ingresos por remesas por municipio). C
 
 BASE = "2023Q4"
 VECINOS = ["Zacatecas", "Chihuahua", "Coahuila", "Sinaloa"]
+ANIO_PC = 2025  # año de las remesas y de la población por habitante
 UMBRAL_MDD = 5.0  # mínimo ene–sep 2025 para entrar a la gráfica de variación
 
 
@@ -100,20 +101,23 @@ def _municipios(con_no_identificado: bool = False) -> pd.DataFrame:
 
 def per_capita_municipios(n: int = 15) -> None:
     mun = _municipios()
-    eq = pd.read_csv(PROCESSED / "equivalencias_municipios.csv", dtype={"cvegeo": str})
-    anual = (mun[mun["anio"] == 2025].groupby(["cvegeo", "municipio"])["mdd"].sum()
-             .reset_index().merge(eq[["cvegeo", "pob_total_2020"]], on="cvegeo"))
-    anual["usd_hab"] = anual["mdd"] * 1e6 / anual["pob_total_2020"]
-    estatal = anual["mdd"].sum() * 1e6 / anual["pob_total_2020"].sum()
+    pob = pd.read_csv(PROCESSED / "poblacion_municipal_durango.csv", dtype={"cvegeo": str})
+    pob = pob[(pob["anio"] == ANIO_PC) & (pob["sexo"] == "Total")][["cvegeo", "pob_total"]]
+    anual = (mun[mun["anio"] == ANIO_PC].groupby(["cvegeo", "municipio"])["mdd"].sum()
+             .reset_index().merge(pob, on="cvegeo", validate="1:1"))
+    if len(anual) != 39:
+        raise ValueError(f"Remesas y población cruzan {len(anual)} de 39 municipios")
+    anual["usd_hab"] = anual["mdd"] * 1e6 / anual["pob_total"]
+    estatal = anual["mdd"].sum() * 1e6 / anual["pob_total"].sum()
     top = anual.nlargest(n, "usd_hab").sort_values("usd_hab")
 
     primero = top.iloc[-1]
     fig, ax = e.lienzo(
         titulo=f"En {primero['municipio']} las remesas equivalen a {primero['usd_hab']:,.0f} dólares\n"
                f"por habitante, {primero['usd_hab'] / estatal:.0f} veces el promedio del estado",
-        unidad=f"Dólares por habitante, 2025; {n} municipios con el valor más alto",
-        fuente=FUENTE_MUN + " INEGI, Censo de Población 2020.",
-        nota="Población de 2020. Banxico asigna las remesas al municipio donde se cobran.",
+        unidad=f"Dólares por habitante, {ANIO_PC}; {n} municipios con el valor más alto",
+        fuente=FUENTE_MUN + f" CONAPO, población a mitad de {ANIO_PC} (proyecciones 2020–2040).",
+        nota="Banxico asigna las remesas al municipio donde se cobran, no al de residencia de quien las recibe.",
         alto_in=5.0, izq_in=1.45, der_in=0.55,
     )
     ax.barh(top["municipio"], top["usd_hab"], color=e.PRINCIPAL, height=0.62, zorder=2)

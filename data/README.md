@@ -13,6 +13,11 @@ Esta información alimenta la nota metodológica en `paper/`.
 - Ojo, nov. 2026: `ta` pasa de 271,420 a 287,204. Casi todo (+13,772) son permanentes del campo (`tpc`) en agricultura
   (`sector_economico_4` = 101) de Gómez Palacio, que pasan de 3,524 a 17,296. Ningún noviembre previo se parece. Sin
   explicar todavía (¿un patrón grande o un programa de jornaleros?); no usar ese mes como empleo nuevo sin aclararlo.
+  Perfil (revisado 10 dic. 2026): 13,750 de esos puestos están en patrones de más de 1,000 trabajadores (`tamaño_patron`
+  = S7), que en oct. no tenían ningún puesto agrícola en Gómez Palacio. Mitad hombres y mitad mujeres (6,787 / 6,963),
+  todas las edades (616 de 60 o más) y casi todos en un mismo rango de UMA (W5), con salario medio de 480 pesos diarios.
+  No hay salto parecido en el país: según el boletín IMSS 628/2026, el agropecuario nacional cae 0.8% anual en nov.
+  Apunta a un alta masiva de un solo registro patronal (o a un traslado de registro), no a contratación de temporada.
 - `ptpd` vale siempre "0" para Durango (2026-05 en adelante): los datos abiertos no muestran trabajadores de plataforma
   en el estado. Pendiente revisar en el archivo nacional dónde quedan los `ptpd` = 1.
 - Pendiente: patrones registrados (no están en los datos abiertos)
@@ -158,3 +163,17 @@ Esta información alimenta la nota metodológica en `paper/`.
   Meses sin reporte (frontera cerrada) = 0
 - Cuidado: no distingue el estado de origen. Durango cruza junto con Chihuahua, sobre todo por Santa Teresa y Presidio.
   Referencia estatal: Durango exportó 161,363 becerros y vaquillas en 2023 (SENASICA, citado por el gobierno de Nuevo León)
+
+## poblacion_municipal_durango.csv, poblacion_entidad.csv
+
+- Fuente: CONAPO, reconstrucción (1990–2019) y proyecciones (2020–2040) de población a mitad de año por municipio,
+  sexo y grupo quinquenal de edad. datos.gob.mx, conjunto `proyecciones-de-poblacion`, archivo `pobproy_quinq1.csv`
+  (actualizado el 12 nov. 2026). La descarga automática da 403: se baja a mano a `data/raw/conapo/`. Se genera con
+  `make clean` (`src/durango/clean/conapo.py`)
+- Corte: 1 de julio de cada año, 1990–2040. Para 2021 en adelante son proyecciones, no conteos
+- Municipal: una fila por `cvegeo` × `anio` × `sexo` (`Total`, `Hombres`, `Mujeres`); `pob_total` y 18 grupos
+  (`pob_00_04` … `pob_80_84`, `pob_85_mas`). Durango 2025: 1,927,128
+- Entidad: `entidad` (32 más `Nacional`), `anio`, `pob_total`; suma de los municipios de cada entidad
+- Control: en 2020 cada municipio queda entre 0% y 2.4% arriba del Censo (mediana 1.1%), por la fecha (julio
+  contra marzo) y la corrección por omisión censal
+- Uso: denominador de los indicadores por habitante (remesas per cápita de 2025)

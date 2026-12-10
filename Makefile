@@ -57,6 +57,7 @@ clean:
 	uv run python -m durango.clean.municipios
 	uv run python -m durango.clean.imss
 	uv run python -m durango.clean.remesas
+	uv run python -m durango.clean.conapo
 	uv run python -m durango.clean.inegi
 	uv run python -m durango.clean.semarnat
 	uv run python -m durango.clean.ied
