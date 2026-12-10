@@ -6,10 +6,15 @@ Esta información alimenta la nota metodológica en `paper/`.
 ## imss_durango_mensual.parquet
 
 - Fuente: IMSS, datos abiertos de asegurados (datos.imss.gob.mx, conjuntos `asg-AAAA`)
-- Corte: último día de cada mes, de 2015-01 al último mes publicado (2026-10 al 7 dic. 2026)
+- Corte: último día de cada mes, de 2015-01 al último mes publicado (2026-11 al 10 dic. 2026; 143 meses, sin huecos)
 - Llaves: `fecha`, `cvegeo` (clave INEGI), `sector_economico_1` (`sin_empleo` = asegurados sin empleo asociado), `sexo` (1 hombre, 2 mujer), `ptpd` (1 trabajador de plataforma digital, 0 no, `sd` mes sin esa columna)
 - Variables: `asegurados`, `ta` (puestos de trabajo afiliados), `teu`/`tec` (eventuales urbanos/del campo), `tpu`/`tpc` (permanentes urbanos/del campo), `ta_sal` (puestos con salario), `masa_sal_ta` (masa salarial diaria). Salario diario promedio = `masa_sal_ta / ta_sal`
 - Control: dic. 2025 da 257,291 puestos (`ta`), igual a la cifra publicada
+- Ojo, nov. 2026: `ta` pasa de 271,420 a 287,204. Casi todo (+13,772) son permanentes del campo (`tpc`) en agricultura
+  (`sector_economico_4` = 101) de Gómez Palacio, que pasan de 3,524 a 17,296. Ningún noviembre previo se parece. Sin
+  explicar todavía (¿un patrón grande o un programa de jornaleros?); no usar ese mes como empleo nuevo sin aclararlo.
+- `ptpd` vale siempre "0" para Durango (2026-05 en adelante): los datos abiertos no muestran trabajadores de plataforma
+  en el estado. Pendiente revisar en el archivo nacional dónde quedan los `ptpd` = 1.
 - Pendiente: patrones registrados (no están en los datos abiertos)
 
 ## equivalencias_municipios.csv
