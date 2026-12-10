@@ -5,6 +5,9 @@
   parcial) en gris claro con etiqueta. Se anota cuánto fue inversión nueva en los años
   recientes, que es la parte que corresponde a plantas o proyectos nuevos.
 
+- ied_durango_tipo: el mismo flujo desde 2015, apilado por tipo (nuevas, reinversión de
+  utilidades, cuentas entre compañías, que puede ser negativa) con el total como punto.
+
 Entrada: data/processed/ied_entidad_tipo.csv (make se_ied && make clean).
 """
 
@@ -82,9 +85,73 @@ def anual() -> None:
           f"{anio_ult}-{trim_ult}T = {total[anio_ult]:.1f}")
 
 
+TIPOS = [  # (columna, etiqueta, color)
+    ("nuevas", "Nuevas inversiones", e.PRINCIPAL),
+    ("reinversion", "Reinversión de utilidades", e.COMPARACION),
+    ("cuentas_entre_companias", "Cuentas entre compañías", e.CONTEXTO),
+]
+DESDE_TIPO = 2015
+
+
+def por_tipo() -> None:
+    d, anio_ult, trim_ult = _serie()
+    d = d.loc[DESDE_TIPO:]
+    parcial = trim_ult < 4
+    completo = anio_ult - 1 if parcial else anio_ult
+    x = d.index.to_numpy()
+
+    fig, ax = e.lienzo(
+        titulo=f"En {completo} no hubo inversión extranjera nueva en Durango, y la reinversión\n"
+               f"de las empresas ya instaladas cayó de {d.loc[completo - 2, 'reinversion']:,.0f} a "
+               f"{d.loc[completo, 'reinversion']:,.0f} mdd en dos años",
+        unidad="Flujo anual de inversión extranjera directa por tipo, millones de dólares corrientes",
+        fuente=FUENTE,
+        nota=(f"{anio_ult}: enero a {MESES[trim_ult]}. " if parcial else "")
+             + "Cuentas entre compañías: préstamos netos de la matriz; es negativa cuando la filial le paga.\n"
+               "Montos confidenciales cuentan como cero. El punto es el total.",
+        alto_in=4.9,
+    )
+    caja = ax.get_position()  # espacio arriba para la leyenda y la fila de totales
+    ax.set_position([caja.x0, caja.y0, caja.width, caja.height - 0.07])
+    arriba = pd.Series(0.0, index=d.index)
+    abajo = pd.Series(0.0, index=d.index)
+    for col, _, color in TIPOS:
+        v = d[col].fillna(0)
+        pos, neg = v.clip(lower=0), v.clip(upper=0)
+        ax.bar(x, pos, bottom=arriba, width=0.7, color=color, edgecolor=e.FONDO, linewidth=0.8, zorder=2)
+        ax.bar(x, neg, bottom=abajo, width=0.7, color=color, edgecolor=e.FONDO, linewidth=0.8, zorder=2)
+        arriba += pos
+        abajo += neg
+    tot = d["total"]
+    ax.scatter(x, tot, s=26, color=e.FONDO, edgecolor=e.PRINCIPAL, linewidth=1.4, zorder=4)
+    # Fila de totales arriba de la gráfica, en lugar de etiquetas sobre barras que no los representan.
+    ax.text(x.min() - 0.6, 1.0, "Total", transform=ax.get_xaxis_transform(), ha="right",
+            va="top", fontsize=8.5, fontweight="semibold", color=e.TEXTO)
+    for a in x:
+        ax.text(a, 1.0, f"{tot[a]:,.0f}", transform=ax.get_xaxis_transform(), ha="center",
+                va="top", fontsize=8.5, fontweight="semibold" if a == completo else "normal",
+                color=e.TEXTO if a == completo else e.TEXTO_SECUNDARIO)
+
+    e.rejilla_y(ax, cero=0)
+    ax.yaxis.set_major_formatter(e.con_signo())
+    ax.set_xlim(x.min() - 0.6, x.max() + 0.6)
+    ax.set_ylim(abajo.min() * 1.25, arriba.max() * 1.12)
+    ax.set_xticks(x)
+    ax.set_xticklabels([f"{a}\nene–{MESES[trim_ult][:3]}" if parcial and a == anio_ult else str(a)
+                        for a in x], fontsize=8.5)
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(color=c, label=l) for _, l, c in TIPOS], loc="upper left",
+              ncol=3, fontsize=8.5, handlelength=1, handleheight=1, borderaxespad=0,
+              bbox_to_anchor=(0, 1.13))
+    e.guardar(fig, "ied_durango_tipo")
+    print(f"[fig] ied_durango_tipo: {completo} nuevas={d.loc[completo, 'nuevas']}, "
+          f"reinv={d.loc[completo, 'reinversion']:.0f}, cuentas={d.loc[completo, 'cuentas_entre_companias']:.0f}")
+
+
 def main() -> None:
     e.aplicar()
     anual()
+    por_tipo()
 
 
 if __name__ == "__main__":
