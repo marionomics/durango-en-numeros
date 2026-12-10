@@ -25,6 +25,7 @@ import argparse
 import calendar
 import sys
 import time
+from pathlib import Path
 
 import pandas as pd
 import requests
@@ -122,21 +123,20 @@ def descargar_mes(anio: int, mes: int, sobrescribir: bool = False) -> bool:
     temporal = destino.with_suffix(".csv.part")
     try:
         bajar_con_reintentos(url, temporal, fecha)
-
-        partes = []
-        lector = pd.read_csv(
-            temporal,
-            sep=SEP,
-            encoding=ENCODING,
-            dtype=str,
-            chunksize=CHUNK,
-        )
-        for bloque in lector:
-            bloque.columns = [c.strip().lower() for c in bloque.columns]
-            ent = bloque[COL_ENTIDAD].str.strip().str.zfill(2)
-            partes.append(bloque[ent == CVE_ENT_INEGI])
+        filtrar_csv(temporal, fecha, destino)
     finally:
         temporal.unlink(missing_ok=True)
+    return True
+
+
+def filtrar_csv(csv: Path, fecha: str, destino: Path) -> None:
+    """Lee un CSV nacional por bloques y guarda solo Durango en destino."""
+    partes = []
+    lector = pd.read_csv(csv, sep=SEP, encoding=ENCODING, dtype=str, chunksize=CHUNK)
+    for bloque in lector:
+        bloque.columns = [c.strip().lower() for c in bloque.columns]
+        ent = bloque[COL_ENTIDAD].str.strip().str.zfill(2)
+        partes.append(bloque[ent == CVE_ENT_INEGI])
 
     df = pd.concat(partes, ignore_index=True)
     if df.empty:
@@ -144,7 +144,25 @@ def descargar_mes(anio: int, mes: int, sobrescribir: bool = False) -> bool:
     df["fecha"] = fecha
     df.to_parquet(destino, index=False)
     print(f"[imss] {fecha}: {len(df):,} filas de Durango", flush=True)
-    return True
+
+
+def procesar_locales(carpeta: Path, sobrescribir: bool = False) -> None:
+    """Procesa CSV bajados a mano desde el navegador (asg-AAAA-MM-DD.csv).
+
+    Para cuando el portal bloquea al script: los archivos se bajan en el navegador y
+    aquí solo se filtran. No se borran ni se mueven los CSV originales.
+    """
+    archivos = sorted(carpeta.glob("asg-[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]*.csv"))
+    if not archivos:
+        sys.exit(f"[imss] no hay archivos asg-AAAA-MM-DD.csv en {carpeta}")
+    for csv in archivos:
+        fecha = csv.name[4:14]  # tolera "asg-2026-01-31 (1).csv"
+        destino = RAW / "imss" / f"asg_durango_{fecha}.parquet"
+        if destino.exists() and not sobrescribir:
+            print(f"[imss] {fecha}: ya existe, se omite")
+            continue
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        filtrar_csv(csv, fecha, destino)
 
 
 def main() -> None:
@@ -160,7 +178,12 @@ def main() -> None:
                    help="si el portal da 403, espera estas horas y reintenta en vez de terminar")
     p.add_argument("--max-bloqueos", type=int, default=12,
                    help="con --esperar-bloqueo-h: se rinde tras N bloqueos seguidos")
+    p.add_argument("--locales", type=Path, default=None,
+                   help="carpeta con CSV bajados a mano; no se conecta al portal")
     args = p.parse_args()
+    if args.locales:
+        procesar_locales(args.locales.expanduser(), args.sobrescribir)
+        return
     fallidos = []
     bajados = 0
     bloqueos_seguidos = 0

@@ -1,4 +1,4 @@
-.PHONY: extract clean figures all catalogos imss imss-lote imss-lento banxico inegi denue semarnat se_ied
+.PHONY: extract clean figures all catalogos imss imss-lote imss-lento imss-local banxico inegi denue semarnat se_ied
 
 all: extract clean figures
 
@@ -19,6 +19,11 @@ imss-lento:
 	nohup caffeinate -i uv run python -m durango.extract.imss --desde 2015-01 --hasta 2026-12 \
 		--pausa-min 60 --esperar-bloqueo-h 3 >> data/raw/imss/descarga.log 2>&1 &
 	@echo "IMSS en segundo plano; avance: tail -f data/raw/imss/descarga.log"
+
+# CSV bajados a mano desde datos.imss.gob.mx (cuando el portal bloquea al script).
+IMSS_CSV ?= $(HOME)/Downloads
+imss-local:
+	uv run python -m durango.extract.imss --locales "$(IMSS_CSV)"
 
 banxico:
 	uv run python -m durango.extract.banxico
