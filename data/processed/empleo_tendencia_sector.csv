@@ -1,10 +1,10 @@
-sector_economico_1,sector,puestos_2015,puestos_2025,tendencia_pct,ta_2025_11,ta_2026_11,crec_anual_pct,diferencia_pp,brecha_ultimo_mes,brecha_promedio_anio
-7,Transportes y comunicaciones,11297,18229,4.9,18077,18083,0.03,-4.87,-880,-1181
-5,Electricidad y agua,3236,3486,0.75,3474,3518,1.27,0.52,18,-17
-6,Comercio,39826,54061,3.1,55078,56833,3.19,0.08,46,-372
-9,Servicios sociales y comunales,19942,24308,2.0,24591,25174,2.37,0.37,91,142
-1,Industrias extractivas,10926,10946,0.02,11127,12771,14.77,14.76,1642,1528
-8,"Servicios para empresas, personas y hogar",32686,29803,-0.92,29924,31375,4.85,5.77,1726,1335
-3,Industrias de transformación,70499,87016,2.13,86286,89966,4.26,2.14,1844,-858
-4,Construcción,18792,17825,-0.53,18854,21404,13.52,14.05,2649,1997
-0,"Agricultura, ganadería, silvicultura, pesca y caza",16033,13704,-1.56,13979,28080,100.87,102.43,14319,1657
+sector_economico_1,sector,puestos_2015,puestos_2025,tendencia_pct,ta_2025_11,ta_2026_11,crec_anual_pct,diferencia_pp,brecha_ultimo_mes,brecha_promedio_anio,crec_prom_anio_pct,diferencia_prom_pp
+7,Transportes y comunicaciones,11297,18229,4.9,18077,18083,0.03,-4.87,-880,-1181,-1.55,-6.45
+5,Electricidad y agua,3236,3486,0.75,3474,3518,1.27,0.52,18,-17,0.26,-0.48
+6,Comercio,39826,54061,3.1,55078,56833,3.19,0.08,46,-372,2.41,-0.69
+9,Servicios sociales y comunales,19942,24308,2.0,24591,25174,2.37,0.37,91,142,2.59,0.59
+1,Industrias extractivas,10926,10946,0.02,11127,12771,14.77,14.76,1642,1528,14.03,14.01
+8,"Servicios para empresas, personas y hogar",32686,29803,-0.92,29924,31375,4.85,5.77,1726,1335,3.57,4.48
+3,Industrias de transformación,70499,87016,2.13,86286,89966,4.26,2.14,1844,-858,1.16,-0.97
+4,Construcción,18792,17825,-0.53,18854,21404,13.52,14.05,2649,1997,10.69,11.22
+0,"Agricultura, ganadería, silvicultura, pesca y caza",16033,13704,-1.56,13979,28080,100.87,102.43,14319,1657,10.36,11.91

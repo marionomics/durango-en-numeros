@@ -15,7 +15,8 @@ lectura del resto. Ver data/README.md.
 Salidas en data/processed/:
 - empleo_tendencia_estado.csv: total, total sin agro de Gómez Palacio, y ese agro.
 - empleo_tendencia_sector.csv: por sector_economico_1.
-- empleo_tendencia_municipio.csv: por municipio, con la marca `vigilar`.
+- empleo_tendencia_municipio.csv: por municipio, con la marca `vigilar` (promedio del año,
+  no un solo mes), más una fila de Gómez Palacio sin agricultura (cvegeo "10007-sa").
 """
 
 from __future__ import annotations
@@ -74,6 +75,8 @@ def _compara(serie: pd.Series, ultimo: pd.Timestamp) -> dict:
         "diferencia_pp": round((obs[u] / prev[u] - 1 - tend) * 100, 2),
         "brecha_ultimo_mes": int(round(obs[u] - esp[u])),
         "brecha_promedio_anio": int(round((obs - esp).mean())),
+        "crec_prom_anio_pct": round(((obs / prev - 1).mean()) * 100, 2),
+        "diferencia_prom_pp": round(((obs / prev - 1).mean() - tend) * 100, 2),
     }
 
 
@@ -101,9 +104,13 @@ def main() -> None:
 
     eq = pd.read_csv(PROCESSED / "equivalencias_municipios.csv", dtype=str)[["cvegeo", "municipio"]]
     mun = _por_grupo(d, "cvegeo", ultimo).merge(eq, on="cvegeo", how="left")
+    sin_agro = d[(d["cvegeo"] == GOMEZ) & ~d["agro_gomez"]].groupby("fecha")["ta"].sum()
+    mun = pd.concat([mun, pd.DataFrame([{"cvegeo": f"{GOMEZ}-sa",
+                                         "municipio": "Gómez Palacio (sin agricultura)",
+                                         **_compara(sin_agro, ultimo)}])], ignore_index=True)
     mun = mun[["cvegeo", "municipio"] + [c for c in mun.columns if c not in ("cvegeo", "municipio")]]
     mun["vigilar"] = (mun["puestos_2025"] >= MIN_PUESTOS) & (
-        (mun["diferencia_pp"] <= -UMBRAL_PP) | (mun["crec_anual_pct"] < 0)
+        (mun["diferencia_prom_pp"] <= -UMBRAL_PP) | (mun["crec_prom_anio_pct"] < 0)
     )
 
     for nombre, t, orden in [("estado", estado, None), ("sector", sector, "brecha_ultimo_mes"),

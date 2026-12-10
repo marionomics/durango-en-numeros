@@ -1,4 +1,4 @@
-grupo,puestos_2015,puestos_2025,tendencia_pct,ta_2025_11,ta_2026_11,crec_anual_pct,diferencia_pp,brecha_ultimo_mes,brecha_promedio_anio
-total,223237,259379,1.51,261390,287204,9.88,8.36,21862,4663
-total_sin_agro_gomez,212936,252307,1.71,254236,265737,4.52,2.81,7151,2844
-agro_gomez,10301,7072,-3.69,7154,21467,200.07,203.76,14577,1684
+grupo,puestos_2015,puestos_2025,tendencia_pct,ta_2025_11,ta_2026_11,crec_anual_pct,diferencia_pp,brecha_ultimo_mes,brecha_promedio_anio,crec_prom_anio_pct,diferencia_prom_pp
+total,223237,259379,1.51,261390,287204,9.88,8.36,21862,4663,3.3,1.79
+total_sin_agro_gomez,212936,252307,1.71,254236,265737,4.52,2.81,7151,2844,2.84,1.13
+agro_gomez,10301,7072,-3.69,7154,21467,200.07,203.76,14577,1684,19.94,23.63
