@@ -86,3 +86,16 @@ Esta información alimenta la nota metodológica en `paper/`.
 ## ied_entidad_origen.csv
 
 - Igual que `ied_entidad_sector.csv` pero por país de origen (hoja "EF por Origen"). `pais` = `Total` es el total de la entidad. Se quitan los países que nunca registran IED en esa entidad
+
+## empleo_tendencia_estado.csv, empleo_tendencia_sector.csv, empleo_tendencia_municipio.csv
+
+- Fuente: `imss_durango_mensual.parquet`; se generan con `make analisis` (`src/durango/analisis/empleo.py`)
+- Corte: último mes del IMSS (2026-11)
+- Método: tendencia = crecimiento anual compuesto del promedio anual de puestos (`ta`) 2015→2025. Esperado de un mes
+  de 2026 = mismo mes de 2025 × (1 + tendencia). Brecha = observado − esperado
+- Variables: `puestos_2015`, `puestos_2025` (promedios anuales), `tendencia_pct`, `ta_2025_MM`, `ta_2026_MM`,
+  `crec_anual_pct`, `diferencia_pp` (crecimiento anual − tendencia), `brecha_ultimo_mes`, `brecha_promedio_anio`
+  (promedio ene.–último mes de 2026)
+- Estado: `total`, `total_sin_agro_gomez` y `agro_gomez` (agricultura de Gómez Palacio, aislada por el salto de nov. 2026)
+- Municipio: `vigilar` = al menos 1,000 puestos en 2025 y (crecimiento anual negativo o 2 pp o más debajo de su tendencia).
+  Ojo con tendencias de bases muy chicas (Nombre de Dios: 293 puestos en 2015 dan 22.6% anual)
