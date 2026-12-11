@@ -287,3 +287,26 @@ Esta información alimenta la nota metodológica en `paper/`.
 - Método de la SE (síntesis metodológica): desde 2015 la IED se asigna a la entidad por la presencia operativa de la
   empresa (reporte de la empresa o análisis de la SE), no por su domicilio. Las cifras se revisan en cada informe
   trimestral desde 1999
+
+## censos_economicos.csv
+
+- Fuente: INEGI, Censos Económicos 2024 y 2019, conjuntos de datos abiertos homologados a SCIAN 2023
+  (https://www.inegi.org.mx/programas/ce/2024/#datos_abiertos). `make censos` y `make clean`.
+- Corte: censo 2024 (año de referencia 2023) y censo 2019 (2018). Durango y sus 39 municipios, y el país.
+- Variables: `censo`, `cvegeo` ("00" país, "10" estado, 5 dígitos municipio), `area`, `nivel` (total, sector,
+  subsector, rama; los municipios llegan a subsector), `codigo` SCIAN, `actividad`, `ue`, `personal_ocupado`,
+  `personal_remunerado`, y en millones de pesos corrientes `remuneraciones`, `produccion_bruta`, `valor_agregado`
+  (valor agregado censal bruto), `formacion_capital`, `activos_fijos`. Solo la suma de estratos de tamaño.
+- Ojo: las celdas vacías son confidenciales (pocas empresas), no ceros. El sector 11 del censo solo cubre pesca y
+  acuicultura. La reforma de subcontratación de 2021 movió personal del sector 56 a los sectores que contratan.
+
+## censos_resumen.csv, censos_sectores.csv, censos_municipios.csv
+
+- Fuente: `src/durango/analisis/censos.py` (`make analisis`). Montos en millones de pesos de 2023 (INPC promedio anual).
+- `censos_resumen`: Durango, Nacional y Nacional sin petróleo (sin SCIAN 211), 2018 contra 2023: unidades, personal
+  ocupado, valor agregado, formación de capital, valor agregado por ocupado y remuneración media (miles de pesos).
+- `censos_sectores`: por sector, peso en Durango, coeficiente de localización (`cl_va`, `cl_po`) y cambio real.
+- `censos_municipios`: por municipio, empleo y valor agregado 2018 y 2023, productividad, remuneración media,
+  sector principal (o "no publicado" si lo confidencial pesa más), `vigilar` y `motivo`.
+- Ojo con la formación de capital: en 2018 un solo renglón (comercio al por mayor de materias primas para la
+  industria, SCIAN 4342) registró 7,349 mdp corrientes en Durango; sin él, la caída de 2018 a 2023 es de 14%, no de 71%.

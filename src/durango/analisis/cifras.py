@@ -17,6 +17,28 @@ from durango.config import CVE_ENT_INEGI, PROCESSED
 GOMEZ, AGRO = "10007", "0"
 
 
+def _censos(filas: list[dict]) -> None:
+    r = pd.read_csv(PROCESSED / "censos_resumen.csv").set_index(["area", "indicador"])
+    s = pd.read_csv(PROCESSED / "censos_sectores.csv", dtype={"codigo": str}).set_index("codigo")
+    m = pd.read_csv(PROCESSED / "censos_municipios.csv")
+    va = lambda a: r.loc[(a, "valor_agregado_mdp"), "cambio_pct"]  # noqa: E731
+    filas.append(dict(eje="Censos", cifra=f"Valor agregado real 2018–2023: Durango {va('Durango'):+.1f}%, país sin "
+                                         f"petróleo {va('Nacional sin petróleo'):+.1f}%",
+                      valor=va("Durango"), unidad="%", corte="2023", tabla="censos_resumen.csv"))
+    pd_, pn = (r.loc[(a, "va_por_ocupado_miles"), "v2023"] for a in ("Durango", "Nacional sin petróleo"))
+    filas.append(dict(eje="Censos", cifra=f"Valor agregado por ocupado: {pd_:.0f} mil pesos, {pd_ / pn:.0%} del país sin petróleo",
+                      valor=pd_ / pn * 100, unidad="%", corte="2023", tabla="censos_resumen.csv"))
+    rd, rn = (r.loc[(a, "remuneracion_media_miles"), "v2023"] for a in ("Durango", "Nacional"))
+    filas.append(dict(eje="Censos", cifra=f"Remuneración media anual: {rd:.0f} mil pesos, {rd / rn:.0%} de la del país "
+                                         f"(real 2018–2023: {r.loc[('Durango', 'remuneracion_media_miles'), 'cambio_pct']:+.0f}%)",
+                      valor=rd / rn * 100, unidad="%", corte="2023", tabla="censos_resumen.csv"))
+    filas.append(dict(eje="Censos", cifra=f"Manufactura {s.loc['31-33', 'cambio_va_dgo']:+.0f}% y minería "
+                                         f"{s.loc['21', 'cambio_va_dgo']:+.0f}% en valor agregado real 2018–2023",
+                      valor=s.loc["21", "cambio_va_dgo"], unidad="%", corte="2023", tabla="censos_sectores.csv"))
+    filas.append(dict(eje="Censos", cifra=f"{int(m['vigilar'].sum())} municipios a vigilar en los Censos Económicos",
+                      valor=int(m["vigilar"].sum()), unidad="municipios", corte="2023", tabla="censos_municipios.csv"))
+
+
 def _imss(filas: list[dict]) -> None:
     d = pd.read_parquet(PROCESSED / "imss_durango_mensual.parquet",
                         columns=["fecha", "cvegeo", "sector_economico_1", "ta"])
@@ -174,7 +196,7 @@ def _enoe(filas: list[dict]) -> None:
 
 def main() -> None:
     filas: list[dict] = []
-    for f in (_actividad, _imss, _enoe, _inversiones, _remesas, _finanzas, _agua, _ganaderia):
+    for f in (_actividad, _censos, _imss, _enoe, _inversiones, _remesas, _finanzas, _agua, _ganaderia):
         f(filas)
     t = pd.DataFrame(filas)
     t["valor"] = t["valor"].astype(float).round(2)

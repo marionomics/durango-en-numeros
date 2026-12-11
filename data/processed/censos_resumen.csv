@@ -1,0 +1,19 @@
+area,indicador,v2018,v2023,cambio_pct
+Durango,formacion_capital_mdp,14831.78,4300.61,-71.0
+Durango,personal_ocupado,329975.0,351860.0,6.63
+Durango,remuneracion_media_miles,126.75,139.51,10.06
+Durango,unidades,56236.0,64760.0,15.16
+Durango,va_por_ocupado_miles,362.85,383.69,5.74
+Durango,valor_agregado_mdp,119732.34,135003.74,12.75
+Nacional,formacion_capital_mdp,962551.85,653655.38,-32.09
+Nacional,personal_ocupado,27132927.0,27965433.0,3.07
+Nacional,remuneracion_media_miles,165.39,168.67,1.99
+Nacional,unidades,4800157.0,5468180.0,13.92
+Nacional,va_por_ocupado_miles,474.48,560.26,18.08
+Nacional,valor_agregado_mdp,12874139.92,15667989.99,21.7
+Nacional sin petróleo,formacion_capital_mdp,827932.27,552431.01,-33.28
+Nacional sin petróleo,personal_ocupado,27084004.0,27930270.0,3.12
+Nacional sin petróleo,remuneracion_media_miles,161.45,167.84,3.95
+Nacional sin petróleo,unidades,4800131.0,5468146.0,13.92
+Nacional sin petróleo,va_por_ocupado_miles,438.34,527.82,20.41
+Nacional sin petróleo,valor_agregado_mdp,11871929.49,14742187.62,24.18

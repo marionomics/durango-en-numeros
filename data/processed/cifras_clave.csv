@@ -5,6 +5,11 @@ Actividad,"2026 estimado: Durango +0.8% (rango +0.1 a +1.4), país +2.0%",0.85,%
 Actividad,"Obra privada en Durango: -48% real contra 2018 (país -12%), ene–09",-48.23,%,2026-09,construccion_enec_mensual.csv
 Actividad,"Del aumento de la construcción en 2024, 74% fue obra de agua, riego y saneamiento",73.59,%,2024,construccion_enec_mensual.csv
 Actividad,"Producción de Durango contra 2022 (ene–09): oro -66%, plata -39%",-65.61,%,2026-09,mineria_mensual.csv
+Censos,"Valor agregado real 2018–2023: Durango +12.8%, país sin petróleo +24.2%",12.75,%,2023,censos_resumen.csv
+Censos,"Valor agregado por ocupado: 384 mil pesos, 73% del país sin petróleo",72.69,%,2023,censos_resumen.csv
+Censos,"Remuneración media anual: 140 mil pesos, 83% de la del país (real 2018–2023: +10%)",82.71,%,2023,censos_resumen.csv
+Censos,Manufactura +44% y minería -65% en valor agregado real 2018–2023,-65.19,%,2023,censos_sectores.csv
+Censos,14 municipios a vigilar en los Censos Económicos,14.0,municipios,2023,censos_municipios.csv
 Empleo,"29,913 puestos formales más de dic. 2025 a 2026-11",29913.0,puestos,2026-11,imss_durango_mensual.parquet
 Empleo,"48% de ese aumento es agricultura de Gómez Palacio (14,380 puestos, casi todos en un mes)",48.07,%,2026-11,imss_durango_mensual.parquet
 Empleo,"Sin ese renglón, el empleo crece 4.5% anual contra una tendencia de 1.7%",4.52,%,2026-11,empleo_tendencia_estado.csv

@@ -1,8 +1,8 @@
-.PHONY: enec inegi_mineria enoe inegi_actividad contexto ams-local extract clean analisis figures all catalogos imss imss-lote imss-lento imss-local efipem conagua siap banxico inegi denue semarnat se_ied
+.PHONY: censos enec inegi_mineria enoe inegi_actividad contexto ams-local extract clean analisis figures all catalogos imss imss-lote imss-lento imss-local efipem conagua siap banxico inegi denue semarnat se_ied
 
 all: extract clean analisis figures
 
-extract: catalogos imss contexto inegi_actividad enoe enec inegi_mineria banxico inegi denue semarnat se_ied efipem conagua siap
+extract: catalogos imss contexto inegi_actividad enoe enec inegi_mineria censos banxico inegi denue semarnat se_ied efipem conagua siap
 
 catalogos:
 	uv run python -m durango.extract.catalogos
@@ -77,6 +77,7 @@ clean:
 	uv run python -m durango.clean.enoe
 	uv run python -m durango.clean.construccion
 	uv run python -m durango.clean.mineria
+	uv run python -m durango.clean.censos
 	uv run python -m durango.clean.remesas
 	uv run python -m durango.clean.conapo
 	uv run python -m durango.clean.inegi
@@ -92,6 +93,7 @@ analisis:
 	uv run python -m durango.analisis.inversiones
 	uv run python -m durango.analisis.pib2026
 	uv run python -m durango.analisis.ied_revision
+	uv run python -m durango.analisis.censos
 	uv run python -m durango.analisis.cifras
 
 figures:
@@ -109,3 +111,7 @@ figures:
 	uv run python -m durango.figures.construccion
 	uv run python -m durango.figures.mineria
 	uv run python -m durango.figures.pib2026
+	uv run python -m durango.figures.censos
+
+censos:
+	uv run python -m durango.extract.censos
