@@ -1,4 +1,4 @@
-"""Gráfica de informalidad laboral (ENOE), Durango contra el país, tercer trimestre de cada año."""
+"""Gráfica de informalidad laboral (ENOE), Durango contra el país, por trimestre."""
 
 from __future__ import annotations
 
@@ -11,43 +11,50 @@ from durango.figures import estilo as e
 def informalidad() -> None:
     i = pd.read_csv(PROCESSED / "enoe_indicadores.csv")
     t = i[i["indicador"] == "tasa_informalidad"].pivot(index="trimestre", columns="area", values="valor")
+    base = t[t.index.str.startswith("2019")].mean()
+    t = t[~t.index.str.startswith("2019")]
     s = pd.read_csv(PROCESSED / "enoe_sectores.csv")
-    man = s[(s["area"] == "Durango") & (s["sector"] == "Manufacturas")].set_index("trimestre")["tasa_informalidad"]
-    n = i[(i["indicador"] == "tasa_informalidad") & (i["area"] == "Durango")]["n_muestra"].min()
+    man = s[(s["area"] == "Durango") & (s["sector"] == "Manufacturas")].set_index("trimestre")
+    man = man["informales"] / man["ocupados"] * 100
+    u = t.index[-1]
+    piso = t["Durango"].idxmin()
+    seguidos = 0
+    for a, b in zip(t["Durango"][::-1][1:], t["Durango"][::-1]):
+        if b > a:
+            seguidos += 1
+        else:
+            break
     x = list(range(len(t)))
-    p, u = t.index[0], t.index[-1]
-    brecha_p = t.loc[p, "Durango"] - t.loc[p, "Nacional"]
-    brecha_u = t.loc[u, "Durango"] - t.loc[u, "Nacional"]
+    etiq = [k[:4] if k.endswith("T1") else "" for k in t.index]
 
     fig, ax = e.lienzo(
-        titulo=f"Durango tenía seis puntos menos de informalidad laboral que el país;\n"
-               f"desde {t['Durango'].idxmin()[:4]} subió {t.loc[u, 'Durango'] - t['Durango'].min():.0f} puntos y ya está a su nivel",
-        unidad="Tasa de informalidad laboral (TIL1), % de la población ocupada, tercer trimestre",
-        fuente=f"INEGI, ENOE, microdatos del tercer trimestre de cada año. Cálculo propio. Corte: {u}.",
-        nota=f"Diferencia contra el país: {brecha_p:+.1f} puntos en {p[:4]} y {brecha_u:+.1f} en {u[:4]}. Informalidad en "
-             f"manufacturas de Durango: {man[p]:.0f}% ({p[:4]}) y {man[u]:.0f}% ({u[:4]}).\nMuestra estatal: al menos "
-             f"{n:,} personas ocupadas por trimestre; diferencias de un año de 1 a 2 puntos pueden ser ruido."
-             .replace("-", "−"),
+        titulo=f"La informalidad en Durango sube desde {piso[:4]} y ya supera a la del país;\n"
+               f"subió {seguidos} trimestres seguidos",
+        unidad="Tasa de informalidad laboral (TIL1), % de la población ocupada, por trimestre",
+        fuente=f"INEGI, ENOE, microdatos trimestrales. Cálculo propio. Corte: {u}.",
+        nota=f"Promedio de 2019: Durango {base['Durango']:.1f}, país {base['Nacional']:.1f}. Informalidad en manufacturas "
+             f"de Durango: {man[piso]:.0f}% en {piso} y {man[u]:.0f}% en {u}.\nMuestra estatal de unas 5,800 personas "
+             "ocupadas por trimestre; un trimestre aislado puede moverse 1 a 2 puntos por azar.",
         der_in=0.9,
     )
-    ax.plot(x, t["Nacional"], color=e.COMPARACION, linewidth=2, marker="o", markersize=4, zorder=2)
-    ax.plot(x, t["Durango"], color=e.PRINCIPAL, linewidth=2.6, marker="o", markersize=5, zorder=3)
-    for col, kw in [("Durango", dict(color=e.PRINCIPAL, fontweight="semibold")),
-                    ("Nacional", dict(color=e.COMPARACION))]:
+    ax.plot(x, t["Nacional"], color=e.COMPARACION, linewidth=2, zorder=2)
+    ax.plot(x, t["Durango"], color=e.PRINCIPAL, linewidth=2.6, marker="o", markersize=3.5, zorder=3)
+    for col, dy, kw in [("Durango", 7, dict(color=e.PRINCIPAL, fontweight="semibold")),
+                        ("Nacional", -7, dict(color=e.COMPARACION))]:
         ax.annotate(f"{'País' if col == 'Nacional' else col} {t.loc[u, col]:.1f}", xy=(x[-1], t.loc[u, col]),
-                    xytext=(8, 7 if col == "Durango" else -7), textcoords="offset points", va="center",
-                    fontsize=9, annotation_clip=False, **kw)
-    ax.annotate(f"{t.loc[p, 'Durango']:.1f}", xy=(0, t.loc[p, "Durango"]), xytext=(0, -12),
+                    xytext=(8, dy), textcoords="offset points", va="center", fontsize=9, annotation_clip=False, **kw)
+    ip = list(t.index).index(piso)
+    ax.annotate(f"{t.loc[piso, 'Durango']:.1f}", xy=(ip, t.loc[piso, "Durango"]), xytext=(0, -12),
                 textcoords="offset points", ha="center", fontsize=8.5, color=e.PRINCIPAL)
-    ax.annotate(f"{t.loc[p, 'Nacional']:.1f}", xy=(0, t.loc[p, "Nacional"]), xytext=(0, 8),
-                textcoords="offset points", ha="center", fontsize=8.5, color=e.COMPARACION)
     e.rejilla_y(ax)
-    ax.set_ylim(45, 60)
-    ax.set_xlim(-0.3, x[-1] + 0.2)
+    ax.set_ylim(46, 58)
+    ax.set_xlim(-0.5, x[-1] + 0.3)
     ax.set_xticks(x)
-    ax.set_xticklabels([f"{k[:4]}" for k in t.index])
+    ax.set_xticklabels(etiq)
+    ax.tick_params(axis="x", length=0)
     e.guardar(fig, "enoe_informalidad")
-    print(f"[fig] enoe_informalidad: Durango {t.loc[u, 'Durango']:.1f} vs país {t.loc[u, 'Nacional']:.1f}")
+    print(f"[fig] enoe_informalidad: piso {piso} {t.loc[piso, 'Durango']:.1f}; {u} Durango {t.loc[u, 'Durango']:.1f} "
+          f"vs país {t.loc[u, 'Nacional']:.1f}; {seguidos} trimestres al alza")
 
 
 def main() -> None:

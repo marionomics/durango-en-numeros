@@ -1,6 +1,6 @@
 """Indicadores de la ENOE (INEGI) para Durango y el país, a partir de los microdatos.
 
-Entrada: data/raw/enoe/*trim3*_csv.zip (tercer trimestre de 2019 y de 2023 en adelante; se bajan con
+Entrada: data/raw/enoe/*trim*_csv.zip (los cuatro trimestres de 2019 y de 2023 en adelante; se bajan con
 `make enoe`). Se usa la tabla sociodemográfica (SDEM).
 
 Criterios de INEGI para la población de 15 años y más: residentes habituales (c_res 1 o 3), entrevista
@@ -73,7 +73,7 @@ def _indicadores(d: pd.DataFrame) -> list[tuple[str, float, int]]:
 
 
 def main() -> None:
-    archivos = sorted((RAW / "enoe").glob("*trim3*_csv.zip"))
+    archivos = sorted((RAW / "enoe").glob("*trim*_csv.zip"))
     if not archivos:
         raise SystemExit("No hay microdatos en data/raw/enoe. Corre: make enoe")
     ind, sec = [], []

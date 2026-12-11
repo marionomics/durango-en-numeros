@@ -19,7 +19,7 @@ import requests
 from durango.config import BANXICO_TOKEN, RAW
 
 DESDE = "2015-01-01"
-BANXICO = {"SF43718": "tipo_cambio_fix", "SF61745": "tasa_objetivo", "SP30578": "inflacion_anual"}
+BANXICO = {"SF43718": "tipo_cambio_fix", "SF61745": "tasa_objetivo", "SP30578": "inflacion_anual", "SP1": "inpc"}
 FRED = {"IPG3361T3S": "eeuu_produccion_autos"}
 API_BMX = "https://www.banxico.org.mx/SieAPIRest/service/v1/series/{ids}/datos/{ini}/{fin}"
 API_FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={id}&cosd={ini}"

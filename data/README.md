@@ -220,7 +220,8 @@ Esta información alimenta la nota metodológica en `paper/`.
 ## enoe_indicadores.csv, enoe_sectores.csv
 
 - Fuente: INEGI, Encuesta Nacional de Ocupación y Empleo (ENOE), microdatos, tabla sociodemográfica (SDEM). `make enoe`
-  baja el tercer trimestre de 2019 y de 2023 a 2026 a `data/raw/enoe/`; `src/durango/clean/enoe.py` calcula
+  baja los cuatro trimestres de 2019 y de 2023 en adelante (último: 2026T3) a `data/raw/enoe/`;
+  `src/durango/clean/enoe.py` calcula por trimestre (columna `trimestre`, p. ej. 2026T3)
 - Población: 15 a 98 años, residentes habituales, entrevista completa; factor `fac_tri` (`fac` en 2019)
 - Indicadores: población ocupada, tasa de desocupación (% de la PEA), tasa de informalidad laboral TIL1 (`emp_ppal` = 1,
   % de ocupados), mediana del ingreso mensual (pesos corrientes, ocupados con ingreso > 0), horas promedio. Control: la
@@ -228,3 +229,31 @@ Esta información alimenta la nota metodológica en `paper/`.
 - Sectores: `rama_est2` (12 grandes sectores), ocupados, informales, tasa de informalidad y `n_muestra`
 - Cuidado: muestra estatal de ~5,800 ocupados por trimestre; un sector con menos de 300 casos (minería y electricidad,
   gobierno) es poco confiable, y cambios de 1 a 2 puntos de un año a otro pueden ser ruido
+
+## construccion_enec_mensual.csv
+
+- Fuente: INEGI, Encuesta Nacional de Empresas Constructoras (ENEC), serie 2018, datos abiertos mensuales
+  (`make enec`; `src/durango/clean/construccion.py`). Deflactor: INPC general de Banxico (SP1, en `contexto_mensual.csv`)
+- Corte: ene. 2018 a sep. 2026. Definitivas hasta dic. 2025, revisadas ene–jul 2026, preliminares desde ago. 2026
+- Variables: `mes`, `area` (Durango, Nacional), `variable`, `valor_mdp` (millones de pesos corrientes), `valor_mdp_real`
+  (millones de pesos de la 2a. quincena de jul. 2018). `variable`: total; tipo de obra (edificacion,
+  agua_riego_saneamiento, electricidad_telecom, transporte_urbanizacion, petroleo_petroquimica, otras); sector
+  contratante (publico, privado); personal_ocupado (personas, sin valor real). El script verifica que las partes sumen
+  el total
+- Cuidado: solo empresas constructoras formales (no autoconstrucción); la obra se asigna a la entidad donde se ejecuta
+
+## mineria_mensual.csv
+
+- Fuente: INEGI, Estadística de la industria minerometalúrgica, BIE (`make inegi_mineria`; `src/durango/clean/mineria.py`).
+  Ids: 1367 oro, 1418 plata, 1470 plomo, 1512 cobre, 1536 zinc (volumen de producción minera por principales entidades
+  federativas y municipios)
+- Corte: mensual, 1986 a sep. 2026
+- Variables: `mes`, `area` (Nacional, Durango o municipio), `cvegeo` (00, 10 o 10XXX), `metal`, `unidad` (kg para oro y
+  plata, t para el resto), `volumen`
+- Cuidado: INEGI solo publica a los principales municipios productores de cada metal; la suma municipal es menor que el
+  total estatal. El extractor también guarda en raw el valor nacional en pesos (ids 1335–1340), pero no sirve como precio
+  porque mide otra cobertura (minerometalúrgica)
+
+## contexto_mensual.csv (adición)
+
+- Se agregó `inpc` (INPC general, Banxico SP1, base 2a. quincena de jul. 2018 = 100) para deflactar

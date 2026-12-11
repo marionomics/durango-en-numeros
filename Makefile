@@ -1,8 +1,8 @@
-.PHONY: enoe inegi_actividad contexto ams-local extract clean analisis figures all catalogos imss imss-lote imss-lento imss-local efipem conagua siap banxico inegi denue semarnat se_ied
+.PHONY: enec inegi_mineria enoe inegi_actividad contexto ams-local extract clean analisis figures all catalogos imss imss-lote imss-lento imss-local efipem conagua siap banxico inegi denue semarnat se_ied
 
 all: extract clean analisis figures
 
-extract: catalogos imss contexto inegi_actividad enoe banxico inegi denue semarnat se_ied efipem conagua siap
+extract: catalogos imss contexto inegi_actividad enoe enec inegi_mineria banxico inegi denue semarnat se_ied efipem conagua siap
 
 catalogos:
 	uv run python -m durango.extract.catalogos
@@ -24,6 +24,12 @@ imss-lento:
 IMSS_CSV ?= $(HOME)/Downloads
 imss-local:
 	uv run python -m durango.extract.imss --locales "$(IMSS_CSV)"
+
+enec:
+	uv run python -m durango.extract.enec
+
+inegi_mineria:
+	uv run python -m durango.extract.inegi_mineria
 
 enoe:
 	uv run python -m durango.extract.enoe
@@ -69,6 +75,8 @@ clean:
 	uv run python -m durango.clean.contexto
 	uv run python -m durango.clean.actividad
 	uv run python -m durango.clean.enoe
+	uv run python -m durango.clean.construccion
+	uv run python -m durango.clean.mineria
 	uv run python -m durango.clean.remesas
 	uv run python -m durango.clean.conapo
 	uv run python -m durango.clean.inegi
@@ -96,3 +104,5 @@ figures:
 	uv run python -m durango.figures.contexto
 	uv run python -m durango.figures.actividad
 	uv run python -m durango.figures.enoe
+	uv run python -m durango.figures.construccion
+	uv run python -m durango.figures.mineria

@@ -3,6 +3,7 @@
 Entrada: data/raw/contexto/series.parquet (make contexto).
 Salida: data/processed/contexto_mensual.csv (mes, serie, valor).
 - tipo_cambio_fix: promedio mensual, pesos por dólar.
+- inpc: INPC general (SP1, base 2a. quincena de julio 2018 = 100), sirve para deflactar.
 - tasa_objetivo: último dato del mes, por ciento.
 - inflacion_anual: INPC, variación anual, por ciento.
 - eeuu_produccion_autos: índice 2017 = 100, desestacionalizado.
@@ -15,7 +16,8 @@ import pandas as pd
 from durango.config import PROCESSED, RAW
 
 AGREGACION = {"tipo_cambio_fix": "mean", "tasa_objetivo": "last",
-              "inflacion_anual": "last", "eeuu_produccion_autos": "last"}
+              "inflacion_anual": "last", "eeuu_produccion_autos": "last",
+              "inpc": "last"}
 
 
 def main() -> None:
