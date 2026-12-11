@@ -34,7 +34,7 @@ def matriz() -> None:
     fig, ax = e.lienzo(
         titulo="Durango gana empleo en lo que ya sabe hacer: equipo de transporte creció\n"
                f"{c.set_index('codigo').loc['336', 'crec_po_dgo']:.0f}% contra "
-               f"{c.set_index('codigo').loc['336', 'crec_po_nac']:.0f}% en el país; ropa, madera y carga se quedan atrás",
+               f"{c.set_index('codigo').loc['336', 'crec_po_nac']:.0f}% en el país; ropa y madera se quedan atrás",
         unidad="Especialización (eje horizontal) contra crecimiento del empleo de 2018 a 2023 frente al mismo "
                "subsector del país",
         fuente=FUENTE,
@@ -42,7 +42,7 @@ def matriz() -> None:
              "Tamaño del punto: ocupados en 2023.\nEn negro, lo que se vende fuera del estado (minería, "
              "manufactura, carga y hoteles); en gris, comercio y servicios locales. Puntos cortados en ±"
              f"{TOPE} pp.\nDe {ss['cambio']:+,.0f} ocupados, {ss['efecto_competitivo']:+,.0f} se explican porque "
-             "Durango creció más que el país en los mismos subsectores.",
+             "Durango creció más que el país en los mismos subsectores. Carga: el IMSS no confirma el rezago (ver bitácora).",
         alto_in=5.6, izq_in=0.55, der_in=0.3,
     )
     for d, color, z in [(m[~m["comerciable"]], e.CONTEXTO, 2), (c, e.PRINCIPAL, 3)]:

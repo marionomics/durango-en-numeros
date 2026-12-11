@@ -321,3 +321,15 @@ Esta información alimenta la nota metodológica en `paper/`.
   Durango (la medida que se cita; `cobertura_rama` = % del empleo en ramas publicadas); `comerciable`.
 - `censos_shift_share`: cambio del empleo 2018–2023 por sector y total = efecto nacional + estructura + competitivo.
   Suma solo subsectores publicados (cobertura en `cobertura_pct`).
+
+## fichas_municipales.csv
+
+- Fuente: `src/durango/analisis/fichas.py` (`make analisis`). Junta, para los 39 municipios, CONAPO (población 2025,
+  cambio 2020–2025, % de 65 y más), IMSS (puestos del último mes, cambio anual, tendencia, salario diario y puestos
+  por cada 100 personas de 15 a 64), Censos Económicos (`censo_*`), remesas (últimos 4 trimestres y por habitante),
+  finanzas municipales (% de ingresos propios, % de inversión), sequía (meses en sequía en 24 meses; contexto) y
+  ganadería (valor de producción).
+- `alertas` y `n_alertas`: empleo formal debajo de su tendencia; motivos de los censos; remesas −10% o peor en un
+  año (solo con 1 mdd o más); menos de 5% de ingresos propios; CONAPO proyecta que pierde población.
+- Las láminas están en `figures/fichas/ficha_{cvegeo}_{municipio}.{svg,png}` (`make figures`). Con menos de 50
+  puestos IMSS no se dibuja la serie ni se reporta el cambio anual.
