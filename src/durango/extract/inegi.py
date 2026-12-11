@@ -32,7 +32,12 @@ INDICADORES: dict[str, tuple[str, str]] = {
     "enoe_tasa_desocupacion": ("303259", "BIE-BISE"),
     # Población total (BISE); el último dato es 2025.
     "poblacion_total": ("1002000001", "BISE"),
+    # PIB nacional trimestral, base 2018, serie desestacionalizada, millones de pesos de 2018
+    # (verificado 10 dic. 2026; 735879 es la serie original). Es el equivalente nacional del ITAEE.
+    "pib_nacional_desest": ("736181", "BIE-BISE"),
 }
+# Indicadores que se piden para el país y no para Durango.
+AREA_POR_INDICADOR = {"pib_nacional_desest": "00"}
 # Pendientes: la informalidad laboral (TIL1) y la subocupación del BIE solo existen a
 # nivel nacional (303309 y 380713 dan error con area "10"); buscar la versión estatal
 # en el Banco de Indicadores (BISE) o en los tabulados de la ENOE.
@@ -50,7 +55,8 @@ def descargar() -> pd.DataFrame:
 
     filas = []
     for nombre, (ind, fuente) in INDICADORES.items():
-        url = API.format(ind=ind, area=AREA, fuente=fuente, token=INEGI_TOKEN)
+        area = AREA_POR_INDICADOR.get(nombre, AREA)
+        url = API.format(ind=ind, area=area, fuente=fuente, token=INEGI_TOKEN)
         resp = requests.get(url, timeout=120)
         resp.raise_for_status()
         for serie in resp.json()["Series"]:

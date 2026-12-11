@@ -257,3 +257,15 @@ Esta información alimenta la nota metodológica en `paper/`.
 ## contexto_mensual.csv (adición)
 
 - Se agregó `inpc` (INPC general, Banxico SP1, base 2a. quincena de jul. 2018 = 100) para deflactar
+
+## pib_estimacion_2026.csv
+
+- Fuente: `src/durango/analisis/pib2026.py` (`make analisis`), con `itaee_indice_desest` (Durango) y
+  `pib_nacional_desest` (país, id 736181, PIB trimestral desestacionalizado, agregado a `inegi_durango.csv`)
+- Método: crecimiento del promedio anual de la serie desestacionalizada de 2026 contra 2025. Los trimestres que faltan se
+  completan con tres supuestos de variación trimestral: baja (−1%), plano (0%, escenario central) y tendencia (promedio
+  trimestral observado desde el 4T del año anterior)
+- Variables: `area`, `escenario`, `supuesto_trimestral` (%), `crec_2026` (%), `trimestres_observados`, `ultimo_trimestre`,
+  `crec_2025` (%, misma fuente)
+- Cuidado: es una estimación con supuestos, no un pronóstico. El ITAEE no incorpora todavía la revisión del PIB estatal del
+  7 dic. 2026 (2025: −2.8% con el ITAEE contra −2.0% con el PIB estatal). El ITAEE del 3T sale a fines de enero de 2027

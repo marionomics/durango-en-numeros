@@ -90,6 +90,7 @@ clean:
 analisis:
 	uv run python -m durango.analisis.empleo
 	uv run python -m durango.analisis.inversiones
+	uv run python -m durango.analisis.pib2026
 	uv run python -m durango.analisis.cifras
 
 figures:
@@ -106,3 +107,4 @@ figures:
 	uv run python -m durango.figures.enoe
 	uv run python -m durango.figures.construccion
 	uv run python -m durango.figures.mineria
+	uv run python -m durango.figures.pib2026

@@ -24,6 +24,7 @@ UNIDADES = {
     "itaee_var_anual_desest": "%",
     "enoe_tasa_desocupacion": "% de la PEA",
     "poblacion_total": "personas",
+    "pib_nacional_desest": "millones de pesos de 2018",
 }
 
 
