@@ -35,6 +35,16 @@ def _censos(filas: list[dict]) -> None:
     filas.append(dict(eje="Censos", cifra=f"Manufactura {s.loc['31-33', 'cambio_va_dgo']:+.0f}% y minería "
                                          f"{s.loc['21', 'cambio_va_dgo']:+.0f}% en valor agregado real 2018–2023",
                       valor=s.loc["21", "cambio_va_dgo"], unidad="%", corte="2023", tabla="censos_sectores.csv"))
+    o = pd.read_csv(PROCESSED / "oportunidades_subsector.csv", dtype={"codigo": str}).set_index("codigo")
+    ss = pd.read_csv(PROCESSED / "censos_shift_share.csv").set_index("sector").loc["total"]
+    filas.append(dict(eje="Censos", cifra=f"Empleo 2018–2023 {ss['cambio']:+,.0f}: {ss['efecto_competitivo']:+,.0f} porque "
+                                         "Durango creció más que el país en los mismos subsectores",
+                      valor=ss["efecto_competitivo"], unidad="ocupados", corte="2023", tabla="censos_shift_share.csv"))
+    filas.append(dict(eje="Censos", cifra=f"Equipo de transporte: {o.loc['336', 'po_2023']:,.0f} ocupados, "
+                                         f"{o.loc['336', 'productividad_rel_rama']:.0f}% del valor agregado por persona y "
+                                         f"{o.loc['336', 'remuneracion_rel_rama']:.0f}% de la remuneración del país (rama contra rama)",
+                      valor=o.loc["336", "productividad_rel_rama"], unidad="%", corte="2023",
+                      tabla="oportunidades_subsector.csv"))
     filas.append(dict(eje="Censos", cifra=f"{int(m['vigilar'].sum())} municipios a vigilar en los Censos Económicos",
                       valor=int(m["vigilar"].sum()), unidad="municipios", corte="2023", tabla="censos_municipios.csv"))
 

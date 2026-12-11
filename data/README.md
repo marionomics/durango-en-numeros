@@ -310,3 +310,14 @@ Esta información alimenta la nota metodológica en `paper/`.
   sector principal (o "no publicado" si lo confidencial pesa más), `vigilar` y `motivo`.
 - Ojo con la formación de capital: en 2018 un solo renglón (comercio al por mayor de materias primas para la
   industria, SCIAN 4342) registró 7,349 mdp corrientes en Durango; sin él, la caída de 2018 a 2023 es de 14%, no de 71%.
+
+## oportunidades_subsector.csv y censos_shift_share.csv
+
+- Fuente: `src/durango/analisis/oportunidades.py` (`make analisis`), con `censos_economicos.csv`.
+- `oportunidades_subsector`: subsectores con 1,000 ocupados o más en Durango. `cl` = coeficiente de localización del
+  empleo (>1 = especializado); `ventaja_pp` = crecimiento del empleo 2018–2023 en Durango menos el del país en el mismo
+  subsector; `cuadrante` (motor, en_riesgo, emergente, rezagado); `productividad_rel` y `remuneracion_rel` contra el
+  subsector nacional; `productividad_rel_rama` y `remuneracion_rel_rama` rama contra rama, ponderadas por el empleo de
+  Durango (la medida que se cita; `cobertura_rama` = % del empleo en ramas publicadas); `comerciable`.
+- `censos_shift_share`: cambio del empleo 2018–2023 por sector y total = efecto nacional + estructura + competitivo.
+  Suma solo subsectores publicados (cobertura en `cobertura_pct`).
