@@ -1,8 +1,15 @@
 eje,cifra,valor,unidad,corte,tabla
+Actividad,"PIB de 2019 a 2025: Durango +3.5%, país +6.3%",3.53,%,2025,pib_actividad.csv
+Actividad,"2025: Durango -2.0%, país +0.6%",-1.98,%,2025,pib_actividad.csv
+Actividad,"2026 estimado: Durango +0.8% (rango +0.1 a +1.4), país +2.0%",0.85,%,2026T2,pib_estimacion_2026.csv
+Actividad,"Obra privada en Durango: -48% real contra 2018 (país -12%), ene–09",-48.23,%,2026-09,construccion_enec_mensual.csv
+Actividad,"Del aumento de la construcción en 2024, 74% fue obra de agua, riego y saneamiento",73.59,%,2024,construccion_enec_mensual.csv
+Actividad,"Producción de Durango contra 2022 (ene–09): oro -66%, plata -39%",-65.61,%,2026-09,mineria_mensual.csv
 Empleo,"29,913 puestos formales más de dic. 2025 a 2026-11",29913.0,puestos,2026-11,imss_durango_mensual.parquet
 Empleo,"48% de ese aumento es agricultura de Gómez Palacio (14,380 puestos, casi todos en un mes)",48.07,%,2026-11,imss_durango_mensual.parquet
 Empleo,"Sin ese renglón, el empleo crece 4.5% anual contra una tendencia de 1.7%",4.52,%,2026-11,empleo_tendencia_estado.csv
 Empleo,"7 municipios pierden empleo o crecen muy debajo de su tendencia: Tlahualilo, Nombre de Dios, Pueblo Nuevo, Vicente Guerrero, Canatlán, Cuencamé, Lerdo",7.0,municipios,2026-11,empleo_tendencia_municipio.csv
+Empleo,Informalidad laboral: 48.9% (2024T2) a 55.9% (2026T3); país 55.0%,55.94,%,2026T3,enoe_indicadores.csv
 Inversiones,"16,373 empleos anunciados con 28 proyectos; la manufactura suma +3,787 puestos desde 2025-08",3787.0,puestos,2026-11,inversiones_vs_imss.csv
 Inversiones,IED nueva registrada en Durango: 0 mdd en 2024 y 0 en 2025,0.0,mdd,2025,ied_entidad_tipo.csv
 Inversiones,La reinversión de utilidades cayó de 323 a 61 mdd entre 2023 y 2025,60.8,mdd,2025,ied_entidad_tipo.csv

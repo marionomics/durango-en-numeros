@@ -2,7 +2,7 @@
 
 Cada cifra sale de una tabla procesada y se recalcula con `make analisis`, así que el
 reporte nunca lleva un número que no se pueda reproducir. Correr después de `make clean`
-y de los otros análisis (empleo, inversiones).
+y de los otros análisis (empleo, inversiones, pib2026).
 
 Salida: data/processed/cifras_clave.csv con eje, cifra (texto listo para el reporte),
 valor, unidad, corte y tabla de origen.
@@ -121,9 +121,60 @@ def _ganaderia(filas: list[dict]) -> None:
                       valor=anual[a], unidad="cabezas", corte=corte, tabla="becerros_cruces_mensual.csv"))
 
 
+def _actividad(filas: list[dict]) -> None:
+    p = pd.read_csv(PROCESSED / "pib_actividad.csv")
+    t = p[p["nivel"] == "total"].pivot(index="anio", columns="area", values="mdp_2018")
+    u = int(t.index.max())
+    d, n = [(t.loc[u, a] / t.loc[2019, a] - 1) * 100 for a in ("Durango", "Nacional")]
+    filas.append(dict(eje="Actividad", cifra=f"PIB de 2019 a {u}: Durango {d:+.1f}%, país {n:+.1f}%",
+                      valor=d, unidad="%", corte=str(u), tabla="pib_actividad.csv"))
+    g = (t.loc[u] / t.loc[u - 1] - 1) * 100
+    filas.append(dict(eje="Actividad", cifra=f"{u}: Durango {g['Durango']:+.1f}%, país {g['Nacional']:+.1f}%",
+                      valor=g["Durango"], unidad="%", corte=str(u), tabla="pib_actividad.csv"))
+    e = pd.read_csv(PROCESSED / "pib_estimacion_2026.csv").set_index(["area", "escenario"])
+    dc, nc = e.loc[("Durango", "plano"), "crec_2026"], e.loc[("Nacional", "plano"), "crec_2026"]
+    filas.append(dict(eje="Actividad", cifra=f"2026 estimado: Durango {dc:+.1f}% (rango {e.loc[('Durango', 'baja'), 'crec_2026']:+.1f} a "
+                                            f"{e.loc[('Durango', 'tendencia'), 'crec_2026']:+.1f}), país {nc:+.1f}%",
+                      valor=dc, unidad="%", corte=e.loc[("Durango", "plano"), "ultimo_trimestre"],
+                      tabla="pib_estimacion_2026.csv"))
+    c = pd.read_csv(PROCESSED / "construccion_enec_mensual.csv")
+    c = c.assign(anio=c["mes"].str[:4].astype(int), m=c["mes"].str[5:7].astype(int))
+    um = c.loc[c["anio"] == c["anio"].max(), "m"].max()
+    c = c[c["m"] <= um].pivot_table(index="anio", columns=["area", "variable"], values="valor_mdp_real", aggfunc="sum")
+    ua = int(c.index.max())
+    priv = (c.loc[ua, ("Durango", "privado")] / c.loc[2018, ("Durango", "privado")] - 1) * 100
+    privn = (c.loc[ua, ("Nacional", "privado")] / c.loc[2018, ("Nacional", "privado")] - 1) * 100
+    filas.append(dict(eje="Actividad", cifra=f"Obra privada en Durango: {priv:.0f}% real contra 2018 (país {privn:.0f}%), ene–{um:02d}",
+                      valor=priv, unidad="%", corte=f"{ua}-{um:02d}", tabla="construccion_enec_mensual.csv"))
+    agua = (c.loc[2024, ("Durango", "agua_riego_saneamiento")] - c.loc[2023, ("Durango", "agua_riego_saneamiento")])
+    tot = (c.loc[2024, ("Durango", "total")] - c.loc[2023, ("Durango", "total")])
+    filas.append(dict(eje="Actividad", cifra=f"Del aumento de la construcción en 2024, {agua / tot:.0%} fue obra de agua, "
+                                            "riego y saneamiento",
+                      valor=agua / tot * 100, unidad="%", corte="2024", tabla="construccion_enec_mensual.csv"))
+    m = pd.read_csv(PROCESSED / "mineria_mensual.csv", dtype={"cvegeo": str})
+    m = m.assign(anio=m["mes"].str[:4].astype(int), mm=m["mes"].str[5:7].astype(int))
+    um = m.loc[m["anio"] == m["anio"].max(), "mm"].max()
+    m = m[(m["mm"] <= um) & (m["cvegeo"] == CVE_ENT_INEGI)].pivot_table(index="anio", columns="metal",
+                                                                         values="volumen", aggfunc="sum")
+    ua = int(m.index.max())
+    oro, plata = [(m.loc[ua, x] / m.loc[2022, x] - 1) * 100 for x in ("oro", "plata")]
+    filas.append(dict(eje="Actividad", cifra=f"Producción de Durango contra 2022 (ene–{um:02d}): oro {oro:.0f}%, plata {plata:.0f}%",
+                      valor=oro, unidad="%", corte=f"{ua}-{um:02d}", tabla="mineria_mensual.csv"))
+
+
+def _enoe(filas: list[dict]) -> None:
+    i = pd.read_csv(PROCESSED / "enoe_indicadores.csv")
+    t = i[i["indicador"] == "tasa_informalidad"].pivot(index="trimestre", columns="area", values="valor")
+    t = t[~t.index.str.startswith("2019")]
+    u, piso = t.index[-1], t["Durango"].idxmin()
+    filas.append(dict(eje="Empleo", cifra=f"Informalidad laboral: {t.loc[piso, 'Durango']:.1f}% ({piso}) a "
+                                          f"{t.loc[u, 'Durango']:.1f}% ({u}); país {t.loc[u, 'Nacional']:.1f}%",
+                      valor=t.loc[u, "Durango"], unidad="%", corte=u, tabla="enoe_indicadores.csv"))
+
+
 def main() -> None:
     filas: list[dict] = []
-    for f in (_imss, _inversiones, _remesas, _finanzas, _agua, _ganaderia):
+    for f in (_actividad, _imss, _enoe, _inversiones, _remesas, _finanzas, _agua, _ganaderia):
         f(filas)
     t = pd.DataFrame(filas)
     t["valor"] = t["valor"].astype(float).round(2)

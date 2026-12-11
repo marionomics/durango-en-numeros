@@ -48,29 +48,42 @@ def pib_indice() -> None:
     n25 = (t.loc[u, "Nacional"] / t.loc[u - 1, "Nacional"] - 1) * 100
     cons = p[(p["id"] == "756273") & (p["area"] == "Durango")].set_index("anio")["mdp_2018"]
     aporte24 = (cons[2024] - cons[2023]) / t.loc[2023, "Durango"] * 100
+    est = pd.read_csv(PROCESSED / "pib_estimacion_2026.csv").set_index(["area", "escenario"])["crec_2026"]
+    ue = u + 1
+    rango = {a: {k: idx.loc[u, a] * (1 + est[(a, k)] / 100) for k in ("baja", "plano", "tendencia")}
+             for a in ("Durango", "Nacional")}
 
     fig, ax = e.lienzo(
         titulo=f"Desde {BASE}, la economía de Durango creció la mitad que la del país;\n"
-               f"el salto de 2024 fue construcción y se revirtió en {u}",
+               f"el salto de 2024 fue obra pública de agua y se revirtió en {u}",
         unidad=f"PIB a precios constantes, índice {BASE} = 100",
         fuente=FUENTE,
-        nota=f"Durango: {d24:+.1f}% en 2024 ({aporte24:+.1f} puntos por construcción) y {d25:+.1f}% en {u}; "
-             f"país: {n25:+.1f}% en {u}.".replace("-", "−"),
+        nota=(f"Durango: {d24:+.1f}% en 2024 ({aporte24:+.1f} puntos por construcción) y {d25:+.1f}% en {u}; "
+              f"país: {n25:+.1f}% en {u}.\n{ue} es estimación propia con el ITAEE y el PIB trimestral (línea punteada: "
+              f"escenario central; barra: rango de escenarios).").replace("-", "−"),
         der_in=1.0,
     )
     ax.plot(idx.index, idx["Nacional"], color=e.COMPARACION, linewidth=2, zorder=2)
     ax.plot(idx.index, idx["Durango"], color=e.PRINCIPAL, linewidth=2.6, zorder=3)
+    for col, color, lw in [("Nacional", e.COMPARACION, 2), ("Durango", e.PRINCIPAL, 2.6)]:
+        r = rango[col]
+        ax.plot([u, ue], [idx.loc[u, col], r["plano"]], color=color, linewidth=lw, linestyle=(0, (2, 1.5)), zorder=3)
+        ax.plot([ue, ue], [r["baja"], r["tendencia"]], color=color, linewidth=9, alpha=0.35,
+                solid_capstyle="butt", zorder=2)
     for col, kw in [("Durango", dict(color=e.PRINCIPAL, fontweight="semibold")),
                     ("Nacional", dict(color=e.COMPARACION))]:
-        ax.annotate(f"{'País' if col == 'Nacional' else col} {idx.loc[u, col]:.1f}", xy=(u, idx.loc[u, col]),
-                    xytext=(6, 0), textcoords="offset points", va="center", fontsize=9,
+        ax.annotate(f"{'País' if col == 'Nacional' else col} {rango[col]['plano']:.1f}",
+                    xy=(ue, rango[col]["plano"]),
+                    xytext=(12, 0), textcoords="offset points", va="center", fontsize=9,
                     annotation_clip=False, **kw)
     e.rejilla_y(ax, cero=100)
-    ax.set_xlim(2015, u)
-    ax.set_xticks(range(2015, u + 1, 2))
+    ax.set_xlim(2015, ue + 0.3)
+    ax.set_xticks(list(range(2015, u + 1, 2)) + [ue])
+    ax.set_xticklabels([str(a) for a in range(2015, u + 1, 2)] + [f"{ue}e"])
     ax.set_ylim(90, 110)
     e.guardar(fig, "actividad_pib_indice")
-    print(f"[fig] actividad_pib_indice: Durango {idx.loc[u, 'Durango']:.1f}, país {idx.loc[u, 'Nacional']:.1f}")
+    print(f"[fig] actividad_pib_indice: Durango {idx.loc[u, 'Durango']:.1f}, país {idx.loc[u, 'Nacional']:.1f}; "
+          f"{ue}e Durango {rango['Durango']['plano']:.1f}, país {rango['Nacional']['plano']:.1f}")
 
 
 def sectores() -> None:
