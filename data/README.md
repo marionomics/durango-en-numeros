@@ -269,3 +269,21 @@ Esta información alimenta la nota metodológica en `paper/`.
   `crec_2025` (%, misma fuente)
 - Cuidado: es una estimación con supuestos, no un pronóstico. El ITAEE no incorpora todavía la revisión del PIB estatal del
   7 dic. 2026 (2025: −2.8% con el ITAEE contra −2.0% con el PIB estatal). El ITAEE del 3T sale a fines de enero de 2027
+
+## agua_saludable_ejercido.csv (captura manual)
+
+- Fuente: informes individuales de la ASF sobre "Agua Saludable para La Laguna" (Conagua), Cuentas Públicas 2021–2024; la
+  URL va en cada fila. Gasto ejercido en el año, miles de pesos corrientes, Coahuila y Durango juntos (2021: solo Durango)
+- Uso: contrastar con la obra pública de agua, riego y saneamiento de la ENEC. La planta potabilizadora está en
+  25.4736, −103.7750 (municipio de Lerdo, Durango), según la ASF. La ENEC no nombra obras: la relación es por coincidencia
+  de tiempo, lugar y monto, no un cruce directo
+- Para actualizar: la auditoría de la Cuenta Pública 2025 (se publica en 2026)
+
+## ied_revision_durango.csv
+
+- Fuente: `src/durango/analisis/ied_revision.py` (`make analisis`), con `ied_entidad_tipo.csv` e `ied_entidad_sector.csv`
+- Variables: `entidad` (Durango, vecinos y Nacional), `anio`, `original_mdd` (IED publicada al cierre del 4T de ese año),
+  `actualizada_mdd` (último corte), `revision_mdd`, `pct_nacional`, `mineria_mdd` (SCIAN 21, actualizada)
+- Método de la SE (síntesis metodológica): desde 2015 la IED se asigna a la entidad por la presencia operativa de la
+  empresa (reporte de la empresa o análisis de la SE), no por su domicilio. Las cifras se revisan en cada informe
+  trimestral desde 1999

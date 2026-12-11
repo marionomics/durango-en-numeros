@@ -91,6 +91,7 @@ analisis:
 	uv run python -m durango.analisis.empleo
 	uv run python -m durango.analisis.inversiones
 	uv run python -m durango.analisis.pib2026
+	uv run python -m durango.analisis.ied_revision
 	uv run python -m durango.analisis.cifras
 
 figures:
