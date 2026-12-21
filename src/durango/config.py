@@ -1,5 +1,6 @@
 """Rutas y constantes compartidas."""
 
+from functools import lru_cache
 from pathlib import Path
 import os
 
@@ -37,10 +38,15 @@ REGIONES = {
 }
 
 
-def region_de(cvegeo: str) -> str:
-    """Región del municipio con esa clave INEGI de 5 dígitos."""
+@lru_cache(maxsize=1)
+def _nombres_municipio() -> dict[str, str]:
     import pandas as pd
 
     eq = pd.read_csv(PROCESSED / "equivalencias_municipios.csv", dtype={"cvegeo": str})
-    nombre = eq.loc[eq["cvegeo"] == cvegeo, "municipio"].item()
+    return dict(zip(eq["cvegeo"], eq["municipio"]))
+
+
+def region_de(cvegeo: str) -> str:
+    """Región del municipio con esa clave INEGI de 5 dígitos."""
+    nombre = _nombres_municipio()[cvegeo]
     return next(r for r, lista in REGIONES.items() if nombre in lista)

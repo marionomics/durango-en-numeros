@@ -4,7 +4,7 @@
 	import BarrasComparables from '#lib/graficas/BarrasComparables.svelte';
 	import SerieEmpleo from '#lib/graficas/SerieEmpleo.svelte';
 	import Matriz from '#lib/graficas/Matriz.svelte';
-	import { frase } from '#lib/textos.js';
+	import { frase, fuentesDeIndicadores } from '#lib/textos.js';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -37,6 +37,7 @@
 		<ul class="frases">
 			{#each f.indicadores as ind (ind.clave)}<li>{frase(ind, f.nombre)}</li>{/each}
 		</ul>
+		<p class="fuente">{fuentesDeIndicadores(f.indicadores)}</p>
 		<BarrasComparables ficha={f} />
 	</section>
 

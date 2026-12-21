@@ -12,7 +12,7 @@
 	const pasos = $derived([
 		{
 			titulo: 'Cómo se lee la matriz',
-			texto: `Cada círculo es un subsector con mil personas ocupadas o más en Durango; su tamaño indica el empleo. Hacia la derecha, Durango está más especializado que el país en ese subsector. Hacia arriba, su empleo creció más que en el país entre 2018 y 2023.`
+			texto: `Cada círculo es un subsector con ${data.op.min_po.toLocaleString('es-MX')} personas ocupadas o más en Durango; su tamaño indica el empleo. Hacia la derecha, Durango está más especializado que el país en ese subsector. Hacia arriba, su empleo creció más que en el país entre 2018 y 2023.`
 		},
 		{
 			titulo: `Motores: ${c.motor} subsectores`,

@@ -15,6 +15,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from durango.analisis.oportunidades import MIN_PO
 from durango.config import PROCESSED, ROOT, region_de
 
 DESTINO = ROOT / "web" / "static" / "datos"
@@ -22,7 +23,6 @@ MIN_PUESTOS = 50
 
 # Cifra titular de la portada: fila de cifras_clave.csv. Mario confirma la final (debe abrir también el PDF).
 CIFRA_PORTADA = "2025: Durango -2.0%, país +0.6%"
-TEXTO_PORTADA = "Se contrajo la economía de Durango en 2025, mientras la del país creció 0.6%."
 FUENTE_PORTADA = "INEGI, Producto Interno Bruto por Entidad Federativa"
 
 NOTA_ALTA = "Sin el alta agrícola de noviembre de 2026, un registro único que no refleja la tendencia."
@@ -50,20 +50,41 @@ def slug(nombre: str) -> str:
     return "-".join(s.split())
 
 
+MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre",
+         "noviembre", "diciembre"]
+TRIMESTRES = ["primer", "segundo", "tercer", "cuarto"]
+
+
+def corte_texto(corte) -> str:
+    """'2026-11' → 'noviembre de 2026'; '2026Q3' → 'tercer trimestre de 2026'; cualquier otro, sin cambio."""
+    c = str(corte)
+    if len(c) == 7 and c[4] == "-":
+        return f"{MESES[int(c[5:]) - 1]} de {c[:4]}"
+    if len(c) == 6 and c[4] == "Q":
+        return f"{TRIMESTRES[int(c[5]) - 1]} trimestre de {c[:4]}"
+    return c
+
+
 CENSOS = {
-    "perdió empleo": "Perdió personal ocupado entre 2018 y 2023 (Censos Económicos).",
-    "valor agregado real −20% o más": "Su valor agregado real cayó 20% o más entre 2018 y 2023 (Censos Económicos).",
-    "concentrado en un sector": "Más de 60% del personal ocupado se concentra en un solo sector (Censos Económicos).",
+    "perdió empleo": "Perdió personal ocupado entre 2018 y 2023 (INEGI, Censos Económicos).",
+    "valor agregado real −20% o más":
+        "Su valor agregado real cayó 20% o más entre 2018 y 2023 (INEGI, Censos Económicos).",
+    "concentrado en un sector":
+        "Más de 60% del personal ocupado se concentra en un solo sector (INEGI, Censos Económicos).",
 }
 OTRAS = {
-    "empleo formal debajo de su tendencia": "El empleo formal está por debajo de su tendencia.",
-    "menos de 5% de ingresos propios": "Menos de 5% de sus ingresos son propios.",
-    "CONAPO proyecta que pierde población": "El CONAPO proyecta que pierde población.",
+    "empleo formal debajo de su tendencia": "El empleo formal está por debajo de su tendencia (IMSS, {imss}).",
+    "menos de 5% de ingresos propios":
+        "Menos de 5% de sus ingresos son propios (INEGI, finanzas públicas municipales, {finanzas}).",
+    "CONAPO proyecta que pierde población": "El CONAPO proyecta que pierde población (CONAPO, proyecciones de población).",
 }
 
 
-def alertas_formales(texto) -> list[str]:
-    """Convierte la columna `alertas` de fichas_municipales.csv en oraciones formales para la web."""
+def alertas_formales(texto, cortes: dict[str, str]) -> list[str]:
+    """Convierte la columna `alertas` de fichas_municipales.csv en oraciones formales con su fuente y corte.
+
+    `cortes` trae los textos de corte `imss`, `remesas` y `finanzas`.
+    """
     if not isinstance(texto, str) or not texto:
         return []
     salida = []
@@ -72,10 +93,22 @@ def alertas_formales(texto) -> list[str]:
             salida += [CENSOS[m] for m in a.removeprefix("censos: ").split(", ")]
         elif a.startswith("remesas "):
             caida = a.removeprefix("remesas ").split("%")[0].lstrip("−-")
-            salida.append(f"Las remesas cayeron {caida}% en el último año.")
+            salida.append(f"Las remesas cayeron {caida}% en el último año (Banxico, {cortes['remesas']}).")
         else:
-            salida.append(OTRAS[a])
+            salida.append(OTRAS[a].format(**cortes))
     return salida
+
+
+def conteo_cuadrantes(cuadrantes: pd.Series) -> dict[str, int]:
+    """Subsectores por cuadrante, con los cuatro cuadrantes aunque alguno quede vacío."""
+    orden = ["motor", "en_riesgo", "emergente", "rezagado"]
+    return {k: int(v) for k, v in cuadrantes.value_counts().reindex(orden, fill_value=0).items()}
+
+
+def _crecimiento_pais(anio: int) -> float:
+    p = pd.read_csv(PROCESSED / "pib_actividad.csv")
+    t = p[(p["nivel"] == "total") & (p["area"] == "Nacional")].set_index("anio")["mdp_2018"]
+    return round((t[anio] / t[anio - 1] - 1) * 100, 1)
 
 
 def _limpio(x):
@@ -124,7 +157,7 @@ def _indicadores(r: pd.Series, estado: dict | None) -> list[dict]:
                 valor = r["crec_imss_anual_sin_agro_pct"]
                 nota = NOTA_ALTA
         d = {"clave": clave, "etiqueta": etiqueta, "valor": valor, "unidad": unidad, "fuente": fuente,
-             "corte": r[corte] if corte in r.index else corte}
+             "corte": corte_texto(r[corte] if corte in r.index else corte)}
         if clave == "crec_imss_anual_pct":
             d["nota"] = nota if nota else NOTA_ESTADO
         if estado is not None:
@@ -140,7 +173,7 @@ def _series_imss() -> dict[str, list[dict]]:
             for c, d in g.groupby("cvegeo")}
 
 
-def exportar() -> None:
+def exportar(destino: Path = DESTINO) -> None:
     f = pd.read_csv(PROCESSED / "fichas_municipales.csv", dtype={"cvegeo": str})
     f["slug"] = f["municipio"].map(slug)
     f["region"] = f["cvegeo"].map(region_de)
@@ -148,13 +181,14 @@ def exportar() -> None:
     mat = pd.read_csv(PROCESSED / "oportunidades_municipio.csv", dtype={"cvegeo": str, "codigo": str})
     estado = _valores_estado(f)
     series = _series_imss()
-    corte = f"IMSS {f['corte_imss'].iloc[0]}; remesas {f['corte_remesas'].iloc[0]}; Censos 2023"
+    c_imss, c_rem = corte_texto(f["corte_imss"].iloc[0]), corte_texto(f["corte_remesas"].iloc[0])
+    corte = f"IMSS, {c_imss}; remesas, {c_rem}; Censos Económicos, 2023"
     por_clave = f.set_index("cvegeo")
 
-    if DESTINO.exists():
-        shutil.rmtree(DESTINO)
+    if destino.exists():
+        shutil.rmtree(destino)
 
-    _escribir(DESTINO / "municipios.json", {"corte": corte, "municipios": [
+    _escribir(destino / "municipios.json", {"corte": corte, "municipios": [
         {"cvegeo": r.cvegeo, "slug": r.slug, "nombre": r.municipio, "region": r.region,
          "poblacion": int(r.poblacion_2025)} for r in f.itertuples()]})
 
@@ -171,8 +205,10 @@ def exportar() -> None:
                 {"codigo": p.codigo, "actividad": p.actividad, "empleo": p.empleo, "cl": p.cl,
                  "ventaja_pp": p.ventaja_pp, "cuadrante": p.cuadrante} for p in m.itertuples()]}
         serie = series.get(r["cvegeo"], []) if r["puestos_imss"] >= MIN_PUESTOS else []
-        alertas = alertas_formales(r["alertas"])
-        _escribir(DESTINO / "municipio" / f"{r['slug']}.json", {
+        fin = r["finanzas_anio"]
+        alertas = alertas_formales(r["alertas"], {"imss": c_imss, "remesas": c_rem,
+                                                  "finanzas": str(int(fin)) if pd.notna(fin) else "último año"})
+        _escribir(destino / "municipio" / f"{r['slug']}.json", {
             "cvegeo": r["cvegeo"], "slug": r["slug"], "nombre": r["municipio"], "region": r["region"],
             "poblacion": int(r["poblacion_2025"]), "indicadores": _indicadores(r, estado),
             "comparables": comparables, "serie_imss": serie, "alertas": alertas,
@@ -180,20 +216,26 @@ def exportar() -> None:
             "sector_principal": r["censo_sector_principal"], "matriz": matriz, "corte": corte})
 
     op = pd.read_csv(PROCESSED / "oportunidades_subsector.csv", dtype={"codigo": str})
-    _escribir(DESTINO / "estado" / "oportunidades.json", {
+    _escribir(destino / "estado" / "oportunidades.json", {
         "corte": "Censos Económicos 2019 y 2024 (2018–2023)",
-        "conteo": op["cuadrante"].value_counts().to_dict(),
+        "conteo": conteo_cuadrantes(op["cuadrante"]),
+        "min_po": MIN_PO,
         "puntos": [{"codigo": p.codigo, "actividad": p.actividad, "empleo": p.po_2023, "cl": p.cl,
                     "ventaja_pp": p.ventaja_pp, "cuadrante": p.cuadrante} for p in op.itertuples()]})
 
     cc = pd.read_csv(PROCESSED / "cifras_clave.csv")
     fila = cc[cc["cifra"] == CIFRA_PORTADA].iloc[0]
-    _escribir(DESTINO / "portada.json", {
-        "cifra": f"{fila['valor']:+.1f}%".replace("-", "−"), "texto": TEXTO_PORTADA,
+    anio = int(fila["corte"])
+    pais = _crecimiento_pais(anio)
+    verbo_dgo = "Se contrajo" if fila["valor"] < 0 else "Creció"
+    verbo_pais = "creció" if pais >= 0 else "se contrajo"
+    texto = f"{verbo_dgo} la economía de Durango en {anio}, mientras la del país {verbo_pais} {abs(pais):.1f}%."
+    _escribir(destino / "portada.json", {
+        "cifra": f"{fila['valor']:+.1f}%".replace("-", "−"), "texto": texto, "valor_pais": pais,
         "fuente": FUENTE_PORTADA, "corte": str(fila["corte"])})
 
-    shutil.copy(PROCESSED / "durango_municipios.topo.json", DESTINO / "mapa.topo.json")
-    print(f"[web] {len(list(DESTINO.rglob('*.json')))} archivos en {DESTINO.relative_to(ROOT)}")
+    shutil.copy(PROCESSED / "durango_municipios.topo.json", destino / "mapa.topo.json")
+    print(f"[web] {len(list(destino.rglob('*.json')))} archivos en {destino}")
 
 
 if __name__ == "__main__":

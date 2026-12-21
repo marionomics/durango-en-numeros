@@ -47,3 +47,14 @@ export function notasDeComparables(
 		.filter((c) => c.nota && c.nota !== propia)
 		.map((c) => `${c.nombre}: ${c.nota}`);
 }
+
+/** Número con signo: + en positivos y − tipográfico en negativos. */
+export function conSigno(v: number, dec: number): string {
+	return (v > 0 ? '+' : '') + fmt(v, dec).replace('-', '−');
+}
+
+/** Línea de fuentes de una lista de indicadores, sin repetir fuente y corte. */
+export function fuentesDeIndicadores(inds: Indicador[]): string {
+	const vistas = [...new Set(inds.map((i) => `${i.fuente}, ${i.corte}`))];
+	return `Fuentes: ${vistas.join('; ')}.`;
+}

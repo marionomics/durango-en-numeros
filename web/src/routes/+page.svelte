@@ -29,7 +29,7 @@
 
 	<div class="mapa">
 		<MapaDurango topo={data.topo} municipios={data.municipios} enlaces />
-		<p class="fuente">Seleccione un municipio en el mapa. Fuente: INEGI, Marco Geoestadístico.</p>
+		<p class="fuente">Seleccione un municipio en el mapa. Fuente: INEGI, Marco Geoestadístico, diciembre de 2025.</p>
 	</div>
 
 	<h2>Ejes del diagnóstico</h2>

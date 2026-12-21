@@ -2,6 +2,7 @@
 	import { extent, max } from 'd3-array';
 	import { scaleLog, scaleLinear, scaleSqrt } from 'd3-scale';
 	import { duracion } from '../movimiento';
+	import { conSigno } from '../textos';
 	import type { Punto } from '../datos';
 
 	interface Props {
@@ -49,7 +50,12 @@
 				tabindex="0"
 				aria-label={p.actividad}
 				onclick={() => (elegido = p)}
-				onkeydown={(e) => e.key === 'Enter' && (elegido = p)}
+				onkeydown={(e) => {
+					if (e.key === 'Enter' || e.key === ' ') {
+						e.preventDefault();
+						elegido = p;
+					}
+				}}
 			/>
 		{/each}
 	</svg>
@@ -57,7 +63,7 @@
 		{#if elegido}
 			<strong>{elegido.actividad}</strong>: {NOMBRES[elegido.cuadrante].toLowerCase()};
 			especialización {elegido.cl.toLocaleString('es-MX', { maximumFractionDigits: 2 })};
-			crecimiento {elegido.ventaja_pp > 0 ? '+' : ''}{elegido.ventaja_pp.toLocaleString('es-MX', { maximumFractionDigits: 1 })}
+			crecimiento {conSigno(elegido.ventaja_pp, 1)}
 			puntos frente a la referencia.
 		{:else}
 			Toque un círculo para ver la actividad. Derecha: más especializado que la referencia. Arriba: crece más que la referencia.

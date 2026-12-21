@@ -59,7 +59,7 @@
 	</svg>
 </div>
 <p class="fuente">
-	Fuente: {ind.fuente}. Corte: {ind.corte}. Se compara con municipios de su región y tamaño de población similar.
+	Fuente: {ind.fuente}. Corte: {ind.corte}. Se compara con municipios de su región y tamaño de población similar; si son menos de tres, se completa con los de tamaño más cercano.
 	{#if ind.nota}{ind.nota}{/if}
 	{#each notasDeComparables(ficha, indice) as n (n)}{' '}{n}{/each}
 </p>

@@ -38,3 +38,21 @@ describe('notasDeComparables', () => {
 		expect(notasDeComparables(ficha, 0)).toEqual(['Gómez Palacio: ajustado']);
 	});
 });
+
+describe('fuentesDeIndicadores', () => {
+	it('junta fuente y corte sin repetir', async () => {
+		const { fuentesDeIndicadores } = await import('./textos');
+		const i = (fuente: string, corte: string): Indicador => ({ ...base, fuente, corte });
+		expect(
+			fuentesDeIndicadores([i('IMSS', 'noviembre de 2026'), i('IMSS', 'noviembre de 2026'), i('CONAPO', '2025')])
+		).toBe('Fuentes: IMSS, noviembre de 2026; CONAPO, 2025.');
+	});
+});
+
+describe('conSigno', () => {
+	it('usa el signo menos tipográfico y + en positivos', async () => {
+		const { conSigno } = await import('./textos');
+		expect(conSigno(-3.25, 1)).toBe('−3.3');
+		expect(conSigno(2, 1)).toBe('+2.0');
+	});
+});

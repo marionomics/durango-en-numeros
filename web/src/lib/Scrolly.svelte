@@ -45,7 +45,7 @@
 	.pasos { position: relative; z-index: 1; }
 	.paso {
 		margin: 0 0.5rem 70vh; padding: 0.9rem 1rem; background: var(--fondo);
-		border: 1px solid var(--contexto); border-radius: 6px; box-shadow: 0 2px 8px rgb(0 0 0 / 0.12); color: var(--texto-2);
+		border: 1px solid var(--contexto); border-radius: 6px; box-shadow: var(--sombra); color: var(--texto-2);
 	}
 	.paso:last-child { margin-bottom: 40vh; }
 	.paso.activo { border-color: var(--principal); color: var(--texto); }

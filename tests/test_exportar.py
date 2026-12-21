@@ -4,14 +4,18 @@ import math
 import pytest
 
 from durango.config import ROOT
-from durango.web.exportar import exportar, slug
+from durango.web.exportar import conteo_cuadrantes, corte_texto, exportar, slug
 
-DATOS = ROOT / "web" / "static" / "datos"
+CONGELADOS = ROOT / "web" / "static" / "datos"
+DATOS = None
 
 
 @pytest.fixture(scope="module", autouse=True)
-def _exportado():
-    exportar()
+def _exportado(tmp_path_factory):
+    # Se exporta a una carpeta temporal: las pruebas no tocan la edición congelada de web/static/datos.
+    global DATOS
+    DATOS = tmp_path_factory.mktemp("datos")
+    exportar(DATOS)
 
 
 def _sin_constantes(c):
@@ -84,17 +88,50 @@ def test_empleo_sin_alta_de_gomez():
 def test_alertas_formales():
     from durango.web.exportar import alertas_formales
 
-    assert alertas_formales("censos: perdió empleo, concentrado en un sector; remesas −42% en un año") == [
-        "Perdió personal ocupado entre 2018 y 2023 (Censos Económicos).",
-        "Más de 60% del personal ocupado se concentra en un solo sector (Censos Económicos).",
-        "Las remesas cayeron 42% en el último año.",
+    cortes = {"imss": "noviembre de 2026", "remesas": "tercer trimestre de 2026", "finanzas": "2025"}
+    assert alertas_formales("censos: perdió empleo, concentrado en un sector; remesas −42% en un año", cortes) == [
+        "Perdió personal ocupado entre 2018 y 2023 (INEGI, Censos Económicos).",
+        "Más de 60% del personal ocupado se concentra en un solo sector (INEGI, Censos Económicos).",
+        "Las remesas cayeron 42% en el último año (Banxico, tercer trimestre de 2026).",
     ]
-    assert alertas_formales("menos de 5% de ingresos propios") == [
-        "Menos de 5% de sus ingresos son propios."]
-    assert alertas_formales(float("nan")) == []
+    assert alertas_formales("menos de 5% de ingresos propios", cortes) == [
+        "Menos de 5% de sus ingresos son propios (INEGI, finanzas públicas municipales, 2025)."]
+    assert alertas_formales(float("nan"), cortes) == []
 
 
 def test_serie_de_gomez_trae_nota():
     g = _leer(DATOS / "municipio" / "gomez-palacio.json")
     assert "alta agrícola" in g["nota_serie"]
     assert _leer(DATOS / "municipio" / "lerdo.json")["nota_serie"] is None
+
+
+def test_exportar_no_toca_la_edicion_congelada():
+    assert DATOS != CONGELADOS and (DATOS / "portada.json").exists()
+
+
+def test_corte_texto():
+    assert corte_texto("2026-11") == "noviembre de 2026"
+    assert corte_texto("2026Q3") == "tercer trimestre de 2026"
+    assert corte_texto("2025") == "2025"
+
+
+def test_cortes_formales_en_json():
+    m = _leer(DATOS / "municipio" / "lerdo.json")
+    assert m["indicadores"][0]["corte"] == "noviembre de 2026"
+    sin_serie = json.dumps({k: v for k, v in m.items() if k != "serie_imss"}, ensure_ascii=False)
+    assert "2026-11" not in sin_serie and "2026Q3" not in sin_serie
+
+
+def test_conteo_con_los_cuatro_cuadrantes():
+    import pandas as pd
+    c = conteo_cuadrantes(pd.Series(["motor", "motor", "rezagado"]))
+    assert c == {"motor": 2, "en_riesgo": 0, "emergente": 0, "rezagado": 1}
+
+
+def test_oportunidades_trae_umbral():
+    assert _leer(DATOS / "estado" / "oportunidades.json")["min_po"] == 1000
+
+
+def test_portada_toma_el_pais_de_los_datos():
+    p = _leer(DATOS / "portada.json")
+    assert "0.6%" in p["texto"] and p["valor_pais"] == 0.6
