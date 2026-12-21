@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { extent, max } from 'd3-array';
 	import { scaleLog, scaleLinear, scaleSqrt } from 'd3-scale';
+	import { duracion } from '../movimiento';
 	import type { Punto } from '../datos';
 
 	interface Props {
@@ -24,6 +25,7 @@
 		const lim = Math.max(...puntos.map((p) => Math.abs(p.ventaja_pp)), 5);
 		return scaleLinear().domain([-lim, lim]).nice().range([alto - m.abajo, m.arriba]);
 	});
+	const t = duracion(400);
 	const r = $derived(scaleSqrt().domain([0, max(puntos, (p) => p.empleo) ?? 1]).range([2.5, 14]));
 </script>
 
@@ -42,6 +44,7 @@
 				r={r(p.empleo)}
 				class:activo={resaltar === null || resaltar === p.cuadrante}
 				class:elegido={elegido?.codigo === p.codigo}
+				style="transition: fill {t}ms, opacity {t}ms"
 				role="button"
 				tabindex="0"
 				aria-label={p.actividad}

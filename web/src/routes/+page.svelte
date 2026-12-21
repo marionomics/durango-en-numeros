@@ -1,15 +1,16 @@
 <script lang="ts">
 	import Buscador from '#lib/Buscador.svelte';
 	import MapaDurango from '#lib/MapaDurango.svelte';
+	import { resolve } from '$app/paths';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 	const ejes = [
-		{ titulo: 'Desempeño de la economía', ruta: null },
+		{ titulo: 'Desempeño de la economía', ruta: null as string | null },
 		{ titulo: 'Empleo y salarios', ruta: null },
 		{ titulo: 'Inversión', ruta: null },
 		{ titulo: 'Construcción y minería', ruta: null },
-		{ titulo: 'Oportunidades de crecimiento', ruta: null }
+		{ titulo: 'Oportunidades de crecimiento', ruta: resolve('/ejes/oportunidades') }
 	];
 </script>
 
@@ -35,7 +36,7 @@
 	<ul class="ejes">
 		{#each ejes as eje (eje.titulo)}
 			<li class:pendiente={!eje.ruta}>
-				<span>{eje.titulo}</span>
+				{#if eje.ruta}<a href={eje.ruta}>{eje.titulo} →</a>{:else}<span>{eje.titulo}</span>{/if}
 				{#if !eje.ruta}<span class="etiqueta">Próximamente</span>{/if}
 			</li>
 		{/each}
