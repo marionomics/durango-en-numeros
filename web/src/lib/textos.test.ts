@@ -23,3 +23,18 @@ describe('frase', () => {
 		expect(cifra(383.71, 'miles de pesos')).toBe('383.7 miles de pesos');
 	});
 });
+
+describe('notasDeComparables', () => {
+	it('devuelve las notas de los comparables distintas a la del municipio', async () => {
+		const { notasDeComparables } = await import('./textos');
+		const ind = (nota: string | null): Indicador => ({ ...base, nota });
+		const ficha = {
+			indicadores: [ind('estado')],
+			comparables: [
+				{ nombre: 'Gómez Palacio', indicadores: [ind('ajustado')] },
+				{ nombre: 'Mezquital', indicadores: [ind('estado')] }
+			]
+		};
+		expect(notasDeComparables(ficha, 0)).toEqual(['Gómez Palacio: ajustado']);
+	});
+});

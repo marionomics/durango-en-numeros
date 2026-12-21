@@ -26,6 +26,8 @@ TEXTO_PORTADA = "Se contrajo la economía de Durango en 2025, mientras la del pa
 FUENTE_PORTADA = "INEGI, Producto Interno Bruto por Entidad Federativa"
 
 NOTA_ALTA = "Sin el alta agrícola de noviembre de 2026, un registro único que no refleja la tendencia."
+NOTA_SERIE = ("El salto de noviembre de 2026 corresponde a un alta agrícola única; sin ella, el cambio anual del "
+              "empleo formal es el que se reporta en el texto.")
 NOTA_ESTADO = "El total estatal excluye el alta agrícola de noviembre de 2026 en Gómez Palacio."
 
 INDICADORES = [
@@ -174,6 +176,7 @@ def exportar() -> None:
             "cvegeo": r["cvegeo"], "slug": r["slug"], "nombre": r["municipio"], "region": r["region"],
             "poblacion": int(r["poblacion_2025"]), "indicadores": _indicadores(r, estado),
             "comparables": comparables, "serie_imss": serie, "alertas": alertas,
+            "nota_serie": NOTA_SERIE if pd.notna(r.get("crec_imss_anual_sin_agro_pct")) else None,
             "sector_principal": r["censo_sector_principal"], "matriz": matriz, "corte": corte})
 
     op = pd.read_csv(PROCESSED / "oportunidades_subsector.csv", dtype={"codigo": str})

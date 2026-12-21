@@ -35,3 +35,15 @@ export function frase(ind: Indicador, nombre: string): string {
 			return `${ind.etiqueta}: ${cifra(v, ind.unidad)}.`;
 	}
 }
+
+/** Notas de los comparables (p. ej. un valor ajustado) que no coinciden con la del municipio, para el pie. */
+export function notasDeComparables(
+	ficha: { indicadores: Indicador[]; comparables: { nombre: string; indicadores: Indicador[] }[] },
+	indice: number
+): string[] {
+	const propia = ficha.indicadores[indice].nota ?? null;
+	return ficha.comparables
+		.map((c) => ({ nombre: c.nombre, nota: c.indicadores[indice].nota ?? null }))
+		.filter((c) => c.nota && c.nota !== propia)
+		.map((c) => `${c.nombre}: ${c.nota}`);
+}

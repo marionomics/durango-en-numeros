@@ -40,6 +40,7 @@ export interface FichaMunicipal extends Municipio {
 	indicadores: Indicador[];
 	comparables: (Municipio & { indicadores: Indicador[] })[];
 	serie_imss: { fecha: string; puestos: number }[];
+	nota_serie: string | null;
 	alertas: string[];
 	sector_principal: string | null;
 	matriz: { fuente: 'censos' | 'imss'; periodo: string; puntos: Punto[] } | null;

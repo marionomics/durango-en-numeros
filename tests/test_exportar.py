@@ -92,3 +92,9 @@ def test_alertas_formales():
     assert alertas_formales("menos de 5% de ingresos propios") == [
         "Menos de 5% de sus ingresos son propios."]
     assert alertas_formales(float("nan")) == []
+
+
+def test_serie_de_gomez_trae_nota():
+    g = _leer(DATOS / "municipio" / "gomez-palacio.json")
+    assert "alta agrícola" in g["nota_serie"]
+    assert _leer(DATOS / "municipio" / "lerdo.json")["nota_serie"] is None

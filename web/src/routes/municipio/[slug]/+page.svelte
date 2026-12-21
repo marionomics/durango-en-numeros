@@ -45,7 +45,7 @@
 		{#if f.serie_imss.length}
 			<h3>Puestos de trabajo afiliados al IMSS</h3>
 			<SerieEmpleo serie={f.serie_imss} />
-			<p class="fuente">Fuente: IMSS, puestos de trabajo afiliados por mes. Corte: {f.indicadores[0].corte}.</p>
+			<p class="fuente">Fuente: IMSS, puestos de trabajo afiliados por mes. Corte: {f.indicadores[0].corte}.{#if f.nota_serie}{' '}{f.nota_serie}{/if}</p>
 		{:else}
 			<p>Sin dato suficiente: el municipio tiene menos de 50 puestos afiliados al IMSS.</p>
 		{/if}

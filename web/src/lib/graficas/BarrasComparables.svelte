@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { scaleLinear } from 'd3-scale';
-	import { cifra } from '../textos';
+	import { cifra, notasDeComparables } from '../textos';
 	import type { FichaMunicipal } from '../datos';
 
 	let { ficha }: { ficha: FichaMunicipal } = $props();
@@ -61,6 +61,7 @@
 <p class="fuente">
 	Fuente: {ind.fuente}. Corte: {ind.corte}. Se compara con municipios de su región y tamaño de población similar.
 	{#if ind.nota}{ind.nota}{/if}
+	{#each notasDeComparables(ficha, indice) as n (n)}{' '}{n}{/each}
 </p>
 
 <style>
