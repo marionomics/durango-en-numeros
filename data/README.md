@@ -345,3 +345,12 @@ Esta información alimenta la nota metodológica en `paper/`.
   menos en parte, en la Sierra, y aquí se cuentan en ella. Durango, Ocampo y San Bernardo tienen parte en la Sierra,
   pero el INAFED los lista completos en los Valles.
 - Uso: municipios comparables de la web (`comparables_municipios.csv`).
+
+## comparables_municipios.csv
+
+- Fuente: `src/durango/analisis/comparables.py` (`make analisis`), con la población CONAPO 2025 de
+  `fichas_municipales.csv` y las regiones de `REGIONES`.
+- Regla: municipios de la misma región con población entre la mitad y el doble; si son menos de tres, se completa
+  con los más cercanos en tamaño (|log(pob_j / pob_i)|) de cualquier región. Máximo cinco.
+- Variables: `cvegeo`, `comparable_cvegeo`, `orden` (1 = el más parecido), `misma_region`.
+- Uso: sección "Desempeño reciente" de las páginas municipales de la web.
