@@ -378,3 +378,15 @@ Esta información alimenta la nota metodológica en `paper/`.
   `make mapa` lo simplifica con mapshaper (8% de los vértices, sin perder municipios) a TopoJSON.
 - Objeto `municipios`, 39 geometrías con `cvegeo` (5 dígitos) y `nombre`. Coordenadas geográficas (WGS84).
 - Uso: mapas de la web. No sirve para medir áreas (está simplificado).
+
+## web/static/datos/ (datos de la web)
+
+- Fuente: `src/durango/web/exportar.py` (`make web-datos`). Edición congelada: solo se regenera a propósito; la
+  construcción de la web no lo llama.
+- `municipios.json` (lista de los 39 con `slug`, región y población), `municipio/{slug}.json` (seis indicadores con
+  valor estatal, comparables, serie mensual IMSS, alertas, sector principal y matriz), `estado/oportunidades.json`
+  (matriz estatal), `portada.json` (cifra titular, elegida en `CIFRA_PORTADA`) y `mapa.topo.json`.
+- Empleo formal: el total estatal y Gómez Palacio se muestran sin el alta agrícola de nov. 2026 (registro único).
+  Municipios con menos de 50 puestos IMSS: sin cambio anual ni serie.
+- Valores estatales: puestos por cada 100 y remesas por habitante son la suma de los municipios; valor agregado por
+  persona ocupada sale del total estatal de los Censos 2024 (383.7 miles de pesos).

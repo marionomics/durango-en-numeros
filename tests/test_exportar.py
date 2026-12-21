@@ -1,0 +1,81 @@
+import json
+import math
+
+import pytest
+
+from durango.config import ROOT
+from durango.web.exportar import exportar, slug
+
+DATOS = ROOT / "web" / "static" / "datos"
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _exportado():
+    exportar()
+
+
+def _sin_constantes(c):
+    raise ValueError(f"constante no válida en JSON: {c}")
+
+
+def _leer(p):
+    return json.loads(p.read_text(), parse_constant=_sin_constantes)
+
+
+def test_slug():
+    assert slug("Gómez Palacio") == "gomez-palacio"
+    assert slug("Peñón Blanco") == "penon-blanco"
+    assert slug("San Juan del Río") == "san-juan-del-rio"
+    slugs = [m["slug"] for m in _leer(DATOS / "municipios.json")["municipios"]]
+    assert len(slugs) == 39 and len(set(slugs)) == 39
+
+
+def test_sin_nan():
+    archivos = list(DATOS.rglob("*.json"))
+    assert len(archivos) >= 43
+    for p in archivos:
+        _leer(p)  # falla con NaN o Infinity
+
+
+def test_39_paginas():
+    assert len(list((DATOS / "municipio").glob("*.json"))) == 39
+
+
+def test_todos_tienen_corte():
+    for p in DATOS.rglob("*.json"):
+        if p.name == "mapa.topo.json":
+            continue
+        assert _leer(p).get("corte"), p.name
+
+
+def test_municipio_sin_imss():
+    m = _leer(DATOS / "municipio" / "san-bernardo.json")
+    assert m["serie_imss"] == []
+    empleo = next(i for i in m["indicadores"] if i["clave"] == "crec_imss_anual_pct")
+    assert empleo["valor"] is None
+
+
+def test_indicadores_y_estado():
+    m = _leer(DATOS / "municipio" / "durango.json")
+    assert [i["clave"] for i in m["indicadores"]] == [
+        "crec_imss_anual_pct", "puestos_imss_por_100_15a64", "salario_pct_estatal",
+        "crec_pob_2020_2025_pct", "remesas_usd_por_habitante", "censo_va_por_ocupado_miles"]
+    va = m["indicadores"][-1]
+    assert math.isclose(va["valor_estado"], 383.7, abs_tol=0.5)
+    assert 3 <= len(m["comparables"]) <= 5
+    assert m["matriz"]["fuente"] == "censos"
+
+
+def test_portada():
+    p = _leer(DATOS / "portada.json")
+    assert p["cifra"] == "−2.0%"
+    assert p["fuente"] and p["corte"]
+
+
+def test_empleo_sin_alta_de_gomez():
+    d = _leer(DATOS / "municipio" / "lerdo.json")
+    e = d["indicadores"][0]
+    assert math.isclose(e["valor_estado"], 4.52, abs_tol=0.01)
+    g = _leer(DATOS / "municipio" / "gomez-palacio.json")["indicadores"][0]
+    assert math.isclose(g["valor"], 4.16, abs_tol=0.01)
+    assert "alta agrícola" in g["nota"]

@@ -130,3 +130,7 @@ mapa:
 	npx -y mapshaper@0.8.25 data/raw/marco_geo/mgem_10.json -filter-fields cvegeo,nomgeo -rename-fields nombre=nomgeo \
 		-simplify 8% keep-shapes -rename-layers municipios -o format=topojson quantization=1e5 \
 		data/processed/durango_municipios.topo.json
+
+# Datos de la web (edición congelada: solo se regeneran a propósito).
+web-datos:
+	uv run python -m durango.web.exportar
