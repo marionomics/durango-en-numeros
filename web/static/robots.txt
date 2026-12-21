@@ -1,0 +1,3 @@
+# Versión preliminar: no indexar.
+User-agent: *
+Disallow: /

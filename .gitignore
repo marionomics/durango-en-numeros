@@ -25,3 +25,8 @@ docs/interno/
 
 # Maquetas y espacio de trabajo de Claude (locales)
 .superpowers/
+
+# Web
+web/node_modules/
+web/.svelte-kit/
+web/build/
