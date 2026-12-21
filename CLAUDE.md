@@ -12,6 +12,19 @@ Diagnóstico económico de Durango y sus 39 municipios con datos públicos. El p
 - Los tokens van en `.env` (BANXICO_TOKEN, INEGI_TOKEN) y nunca se versionan.
 - Las cifras que vayan al reporte deben poder reproducirse con `make`.
 
+## Web
+
+- Publicada en https://marionomics.github.io/durango-en-numeros/ (GitHub Pages; cada push a `main` que toque `web/`
+  la vuelve a publicar con `.github/workflows/web.yml`). Diseño en `docs/interno/diseno_web.md`; dónde quedamos, en
+  la bitácora.
+- `web/` es SvelteKit 3 estático: la configuración vive en `vite.config.ts` (no hay `svelte.config.js`), el alias es
+  `#lib/...` (con `.js` en los imports de TypeScript) y las rutas se arman con `resolve()` y `asset()` de
+  `$app/paths`, nunca a mano, porque el sitio vive bajo `/durango-en-numeros`.
+- La web no calcula nada: lee los JSON de `web/static/datos/`, que genera `make web-datos`
+  (`src/durango/web/exportar.py`). Es una edición congelada: se regenera solo a propósito y se commitea.
+- Pruebas: `uv run pytest -q` (Python) y, dentro de `web/`, `npx vitest run`, `npm run check` y `npm run build`.
+- Todo texto visible va en registro formal, con fuente y corte, en escala de grises e IBM Plex Sans.
+
 ## Estado
 
 Los extractores de IMSS, Banxico e INEGI son esqueletos sin probar. Hay que verificar la URL y las columnas del IMSS, y llenar los ids de series de Banxico e INEGI.
