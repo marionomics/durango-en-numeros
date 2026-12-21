@@ -354,3 +354,19 @@ Esta información alimenta la nota metodológica en `paper/`.
   con los más cercanos en tamaño (|log(pob_j / pob_i)|) de cualquier región. Máximo cinco.
 - Variables: `cvegeo`, `comparable_cvegeo`, `orden` (1 = el más parecido), `misma_region`.
 - Uso: sección "Desempeño reciente" de las páginas municipales de la web.
+
+## oportunidades_municipio.csv
+
+- Fuente: `src/durango/analisis/oportunidades_municipal.py` (`make analisis`), con `censos_economicos.csv` e
+  `imss_ramas_mensual.parquet`.
+- Mismo método que `oportunidades_subsector`, con el estado como referencia: `cl` = participación de la actividad en
+  el empleo del municipio entre su participación en el estado; `ventaja_pp` = crecimiento del municipio menos el del
+  estado en la misma actividad; `cuadrante` (motor, en_riesgo, emergente, rezagado).
+- `fuente = "censos"`: subsectores con personal ocupado publicado en 2018 y 2023 y 100 o más en 2023; solo
+  municipios con 5 subsectores o más (12 municipios). `periodo = "2018–2023"`.
+- `fuente = "imss"`, para el resto: puestos afiliados (`ta_ajustada`), promedio de los últimos 12 meses contra los
+  12 anteriores; ramas con 20 puestos o más en promedio; solo municipios con 3 ramas o más (13 municipios). Solo
+  empleo formal.
+- 14 municipios no tienen datos suficientes con ninguna de las dos fuentes y no aparecen.
+- Variables: `cvegeo, fuente, codigo, actividad, empleo, cl, crec_mun_pct, crec_estado_pct, ventaja_pp, cuadrante,
+  periodo`.

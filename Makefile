@@ -95,6 +95,7 @@ analisis:
 	uv run python -m durango.analisis.ied_revision
 	uv run python -m durango.analisis.censos
 	uv run python -m durango.analisis.oportunidades
+	uv run python -m durango.analisis.oportunidades_municipal
 	uv run python -m durango.analisis.fichas
 	uv run python -m durango.analisis.comparables
 	uv run python -m durango.analisis.cifras
