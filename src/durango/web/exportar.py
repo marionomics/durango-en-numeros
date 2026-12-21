@@ -48,6 +48,34 @@ def slug(nombre: str) -> str:
     return "-".join(s.split())
 
 
+CENSOS = {
+    "perdió empleo": "Perdió personal ocupado entre 2018 y 2023 (Censos Económicos).",
+    "valor agregado real −20% o más": "Su valor agregado real cayó 20% o más entre 2018 y 2023 (Censos Económicos).",
+    "concentrado en un sector": "Más de 60% del personal ocupado se concentra en un solo sector (Censos Económicos).",
+}
+OTRAS = {
+    "empleo formal debajo de su tendencia": "El empleo formal está por debajo de su tendencia.",
+    "menos de 5% de ingresos propios": "Menos de 5% de sus ingresos son propios.",
+    "CONAPO proyecta que pierde población": "El CONAPO proyecta que pierde población.",
+}
+
+
+def alertas_formales(texto) -> list[str]:
+    """Convierte la columna `alertas` de fichas_municipales.csv en oraciones formales para la web."""
+    if not isinstance(texto, str) or not texto:
+        return []
+    salida = []
+    for a in texto.split("; "):
+        if a.startswith("censos: "):
+            salida += [CENSOS[m] for m in a.removeprefix("censos: ").split(", ")]
+        elif a.startswith("remesas "):
+            caida = a.removeprefix("remesas ").split("%")[0].lstrip("−-")
+            salida.append(f"Las remesas cayeron {caida}% en el último año.")
+        else:
+            salida.append(OTRAS[a])
+    return salida
+
+
 def _limpio(x):
     """Convierte NaN, numpy y Timestamps en tipos de JSON."""
     if isinstance(x, dict):
@@ -141,7 +169,7 @@ def exportar() -> None:
                 {"codigo": p.codigo, "actividad": p.actividad, "empleo": p.empleo, "cl": p.cl,
                  "ventaja_pp": p.ventaja_pp, "cuadrante": p.cuadrante} for p in m.itertuples()]}
         serie = series.get(r["cvegeo"], []) if r["puestos_imss"] >= MIN_PUESTOS else []
-        alertas = [a for a in str(r["alertas"]).split("; ") if a and a != "nan"]
+        alertas = alertas_formales(r["alertas"])
         _escribir(DESTINO / "municipio" / f"{r['slug']}.json", {
             "cvegeo": r["cvegeo"], "slug": r["slug"], "nombre": r["municipio"], "region": r["region"],
             "poblacion": int(r["poblacion_2025"]), "indicadores": _indicadores(r, estado),

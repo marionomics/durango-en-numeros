@@ -79,3 +79,16 @@ def test_empleo_sin_alta_de_gomez():
     g = _leer(DATOS / "municipio" / "gomez-palacio.json")["indicadores"][0]
     assert math.isclose(g["valor"], 4.16, abs_tol=0.01)
     assert "alta agrícola" in g["nota"]
+
+
+def test_alertas_formales():
+    from durango.web.exportar import alertas_formales
+
+    assert alertas_formales("censos: perdió empleo, concentrado en un sector; remesas −42% en un año") == [
+        "Perdió personal ocupado entre 2018 y 2023 (Censos Económicos).",
+        "Más de 60% del personal ocupado se concentra en un solo sector (Censos Económicos).",
+        "Las remesas cayeron 42% en el último año.",
+    ]
+    assert alertas_formales("menos de 5% de ingresos propios") == [
+        "Menos de 5% de sus ingresos son propios."]
+    assert alertas_formales(float("nan")) == []
