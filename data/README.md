@@ -370,3 +370,11 @@ Esta información alimenta la nota metodológica en `paper/`.
 - 14 municipios no tienen datos suficientes con ninguna de las dos fuentes y no aparecen.
 - Variables: `cvegeo, fuente, codigo, actividad, empleo, cl, crec_mun_pct, crec_estado_pct, ventaja_pp, cuadrante,
   periodo`.
+
+## durango_municipios.topo.json
+
+- Fuente: INEGI, Marco Geoestadístico (diciembre de 2025), servicio web `wscatgeo`
+  (https://gaia.inegi.org.mx/wscatgeo/v2/geo/mgem/10). `make marco-geo` baja el GeoJSON a `data/raw/marco_geo/` y
+  `make mapa` lo simplifica con mapshaper (8% de los vértices, sin perder municipios) a TopoJSON.
+- Objeto `municipios`, 39 geometrías con `cvegeo` (5 dígitos) y `nombre`. Coordenadas geográficas (WGS84).
+- Uso: mapas de la web. No sirve para medir áreas (está simplificado).

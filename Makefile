@@ -1,4 +1,4 @@
-.PHONY: censos enec inegi_mineria enoe inegi_actividad contexto ams-local extract clean analisis figures all catalogos imss imss-lote imss-lento imss-local efipem conagua siap banxico inegi denue semarnat se_ied
+.PHONY: marco-geo mapa web-datos censos enec inegi_mineria enoe inegi_actividad contexto ams-local extract clean analisis figures all catalogos imss imss-lote imss-lento imss-local efipem conagua siap banxico inegi denue semarnat se_ied
 
 all: extract clean analisis figures
 
@@ -121,3 +121,12 @@ figures:
 
 censos:
 	uv run python -m durango.extract.censos
+
+# Mapa municipal para la web (Marco Geoestadístico del INEGI).
+marco-geo:
+	uv run python -m durango.extract.marco_geo
+
+mapa:
+	npx -y mapshaper@0.8.25 data/raw/marco_geo/mgem_10.json -filter-fields cvegeo,nomgeo -rename-fields nombre=nomgeo \
+		-simplify 8% keep-shapes -rename-layers municipios -o format=topojson quantization=1e5 \
+		data/processed/durango_municipios.topo.json
