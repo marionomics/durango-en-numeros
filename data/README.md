@@ -333,3 +333,15 @@ Esta información alimenta la nota metodológica en `paper/`.
   año (solo con 1 mdd o más); menos de 5% de ingresos propios; CONAPO proyecta que pierde población.
 - Las láminas están en `figures/fichas/ficha_{cvegeo}_{municipio}.{svg,png}` (`make figures`). Con menos de 50
   puestos IMSS no se dibuja la serie ni se reporta el cambio anual.
+
+## Regiones (constante `REGIONES` en `src/durango/config.py`)
+
+- Fuente: INAFED, *Enciclopedia de los Municipios y Delegaciones de México, Estado de Durango*, sección
+  "Regionalización" (http://www.inafed.gob.mx/work/enciclopedia/EMM10durango/regionalizacion.html; consultada el
+  21 dic. 2026 en la copia de web.archive.org porque el sitio no responde). Los documentos de regionalización de la
+  Secretaría de Planeación estatal no estaban disponibles en línea en esa fecha.
+- Tres regiones: Semidesierto (12 municipios, incluye La Laguna), Valles (17) y Sierra (10). El INAFED describe
+  también la región de las Quebradas, pero no le asigna ningún municipio completo; los municipios que toca están, al
+  menos en parte, en la Sierra, y aquí se cuentan en ella. Durango, Ocampo y San Bernardo tienen parte en la Sierra,
+  pero el INAFED los lista completos en los Valles.
+- Uso: municipios comparables de la web (`comparables_municipios.csv`).

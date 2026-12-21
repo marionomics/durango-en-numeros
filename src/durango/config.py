@@ -17,11 +17,30 @@ INEGI_TOKEN = os.getenv("INEGI_TOKEN", "")
 # Clave INEGI de Durango.
 CVE_ENT_INEGI = "10"
 
-# Regiones de análisis (ajustar a la regionalización oficial).
+# Regionalización del estado (INAFED, Enciclopedia de los Municipios, "Regionalización - Durango"; ver
+# data/README.md). La Sierra incluye la región de las Quebradas: el INAFED no asigna ningún municipio completo a
+# las Quebradas y todos los que toca están, al menos en parte, en la Sierra.
 REGIONES = {
-    "Capital": ["Durango"],
-    "La Laguna": ["Gómez Palacio", "Lerdo", "Tlahualilo", "Mapimí"],
-    "Valles y Centro": [],
-    "Sierra": [],
-    "Semidesierto": [],
+    "Semidesierto": [
+        "Hidalgo", "Mapimí", "Tlahualilo", "San Pedro del Gallo", "San Luis del Cordero", "Nazas", "Lerdo",
+        "Gómez Palacio", "Cuencamé", "Santa Clara", "General Simón Bolívar", "San Juan de Guadalupe",
+    ],
+    "Valles": [
+        "Nombre de Dios", "Durango", "Nuevo Ideal", "Canatlán", "Guadalupe Victoria", "Pánuco de Coronado",
+        "Poanas", "Súchil", "Vicente Guerrero", "Ocampo", "San Bernardo", "Indé", "Coneto de Comonfort", "El Oro",
+        "Rodeo", "San Juan del Río", "Peñón Blanco",
+    ],
+    "Sierra": [
+        "Guanaceví", "Tepehuanes", "Santiago Papasquiaro", "Topia", "Canelas", "Otáez", "Tamazula", "San Dimas",
+        "Pueblo Nuevo", "Mezquital",
+    ],
 }
+
+
+def region_de(cvegeo: str) -> str:
+    """Región del municipio con esa clave INEGI de 5 dígitos."""
+    import pandas as pd
+
+    eq = pd.read_csv(PROCESSED / "equivalencias_municipios.csv", dtype={"cvegeo": str})
+    nombre = eq.loc[eq["cvegeo"] == cvegeo, "municipio"].item()
+    return next(r for r, lista in REGIONES.items() if nombre in lista)

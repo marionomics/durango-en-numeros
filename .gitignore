@@ -22,3 +22,6 @@ paper/*.synctex.gz
 
 # Documentos internos de trabajo (no se publican)
 docs/interno/
+
+# Maquetas y espacio de trabajo de Claude (locales)
+.superpowers/
