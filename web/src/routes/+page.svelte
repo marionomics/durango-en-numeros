@@ -20,9 +20,10 @@
 </svelte:head>
 
 <section class="contenedor portada">
+	<p class="etiqueta">{data.portada.etiqueta}</p>
 	<p class="cifra">{data.portada.cifra}</p>
 	<h1>{data.portada.texto}</h1>
-	<p class="fuente">Fuente: {data.portada.fuente}. Dato de {data.portada.corte}.</p>
+	<p class="fuente">{data.portada.nota} Fuente: {data.portada.fuente}. Datos observados: {data.portada.corte}.</p>
 	<p class="bajada">Diagnóstico económico de Durango y sus 39 municipios, con datos públicos.</p>
 
 	<Buscador municipios={data.municipios} />

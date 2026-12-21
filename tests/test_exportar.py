@@ -72,8 +72,12 @@ def test_indicadores_y_estado():
 
 def test_portada():
     p = _leer(DATOS / "portada.json")
-    assert p["cifra"] == "−2.0%"
-    assert p["fuente"] and p["corte"]
+    assert p["cifra"] == "+0.8%"
+    assert p["etiqueta"] == "Estimación para 2026"
+    assert p["texto"] == "La economía de Durango crecería 0.8% en 2026, frente a 2.0% del país."
+    assert "+0.1% a +1.4%" in p["nota"]
+    assert p["corte"] == "Durango, segundo trimestre de 2026; país, tercer trimestre de 2026"
+    assert "ITAEE" in p["fuente"] or "Actividad Económica Estatal" in p["fuente"]
 
 
 def test_empleo_sin_alta_de_gomez():
@@ -113,6 +117,7 @@ def test_corte_texto():
     assert corte_texto("2026-11") == "noviembre de 2026"
     assert corte_texto("2026Q3") == "tercer trimestre de 2026"
     assert corte_texto("2025") == "2025"
+    assert corte_texto("2026T2") == "segundo trimestre de 2026"
 
 
 def test_cortes_formales_en_json():
@@ -134,4 +139,4 @@ def test_oportunidades_trae_umbral():
 
 def test_portada_toma_el_pais_de_los_datos():
     p = _leer(DATOS / "portada.json")
-    assert "0.6%" in p["texto"] and p["valor_pais"] == 0.6
+    assert p["valor_pais"] == 2.0

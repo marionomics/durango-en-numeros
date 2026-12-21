@@ -21,9 +21,11 @@ from durango.config import PROCESSED, ROOT, region_de
 DESTINO = ROOT / "web" / "static" / "datos"
 MIN_PUESTOS = 50
 
-# Cifra titular de la portada: fila de cifras_clave.csv. Mario confirma la final (debe abrir también el PDF).
-CIFRA_PORTADA = "2025: Durango -2.0%, país +0.6%"
-FUENTE_PORTADA = "INEGI, Producto Interno Bruto por Entidad Federativa"
+# Cifra titular de la portada (decisión de Mario, 21 dic. 2026): estimación del PIB 2026, escenario plano, de
+# pib_estimacion_2026.csv. Debe ser también la cifra que abra el PDF.
+ESCENARIO_PORTADA = "plano"
+FUENTE_PORTADA = ("Estimación propia con el Indicador Trimestral de la Actividad Económica Estatal (ITAEE) y el PIB "
+                  "trimestral del INEGI")
 
 NOTA_ALTA = "Sin el alta agrícola de noviembre de 2026, un registro único que no refleja la tendencia."
 NOTA_SERIE = ("El salto de noviembre de 2026 corresponde a un alta agrícola única; sin ella, el cambio anual del "
@@ -60,7 +62,7 @@ def corte_texto(corte) -> str:
     c = str(corte)
     if len(c) == 7 and c[4] == "-":
         return f"{MESES[int(c[5:]) - 1]} de {c[:4]}"
-    if len(c) == 6 and c[4] == "Q":
+    if len(c) == 6 and c[4] in "QT":
         return f"{TRIMESTRES[int(c[5]) - 1]} trimestre de {c[:4]}"
     return c
 
@@ -105,10 +107,25 @@ def conteo_cuadrantes(cuadrantes: pd.Series) -> dict[str, int]:
     return {k: int(v) for k, v in cuadrantes.value_counts().reindex(orden, fill_value=0).items()}
 
 
-def _crecimiento_pais(anio: int) -> float:
-    p = pd.read_csv(PROCESSED / "pib_actividad.csv")
-    t = p[(p["nivel"] == "total") & (p["area"] == "Nacional")].set_index("anio")["mdp_2018"]
-    return round((t[anio] / t[anio - 1] - 1) * 100, 1)
+def _portada() -> dict:
+    e = pd.read_csv(PROCESSED / "pib_estimacion_2026.csv").set_index(["area", "escenario"])
+    dgo = e.loc[("Durango", ESCENARIO_PORTADA)]
+    pais = round(e.loc[("Nacional", ESCENARIO_PORTADA), "crec_2026"], 1)
+    d = round(dgo["crec_2026"], 1)
+    baja, alta = e.loc[("Durango", "baja"), "crec_2026"], e.loc[("Durango", "tendencia"), "crec_2026"]
+    verbo = "crecería" if d >= 0 else "se contraería"
+    fmt = lambda v: f"{v:+.1f}%".replace("-", "−")  # noqa: E731
+    return {
+        "etiqueta": "Estimación para 2026",
+        "cifra": fmt(d),
+        "texto": f"La economía de Durango {verbo} {abs(d):.1f}% en 2026, frente a {pais:.1f}% del país.",
+        "valor_pais": pais,
+        "nota": (f"Estimación con supuestos, no pronóstico: los trimestres que faltan repiten el último observado. "
+                 f"Con otros supuestos, el rango va de {fmt(baja)} a {fmt(alta)}."),
+        "fuente": FUENTE_PORTADA,
+        "corte": (f"Durango, {corte_texto(dgo['ultimo_trimestre'])}; país, "
+                  f"{corte_texto(e.loc[('Nacional', ESCENARIO_PORTADA), 'ultimo_trimestre'])}"),
+    }
 
 
 def _limpio(x):
@@ -223,16 +240,7 @@ def exportar(destino: Path = DESTINO) -> None:
         "puntos": [{"codigo": p.codigo, "actividad": p.actividad, "empleo": p.po_2023, "cl": p.cl,
                     "ventaja_pp": p.ventaja_pp, "cuadrante": p.cuadrante} for p in op.itertuples()]})
 
-    cc = pd.read_csv(PROCESSED / "cifras_clave.csv")
-    fila = cc[cc["cifra"] == CIFRA_PORTADA].iloc[0]
-    anio = int(fila["corte"])
-    pais = _crecimiento_pais(anio)
-    verbo_dgo = "Se contrajo" if fila["valor"] < 0 else "Creció"
-    verbo_pais = "creció" if pais >= 0 else "se contrajo"
-    texto = f"{verbo_dgo} la economía de Durango en {anio}, mientras la del país {verbo_pais} {abs(pais):.1f}%."
-    _escribir(destino / "portada.json", {
-        "cifra": f"{fila['valor']:+.1f}%".replace("-", "−"), "texto": texto, "valor_pais": pais,
-        "fuente": FUENTE_PORTADA, "corte": str(fila["corte"])})
+    _escribir(destino / "portada.json", _portada())
 
     shutil.copy(PROCESSED / "durango_municipios.topo.json", destino / "mapa.topo.json")
     print(f"[web] {len(list(destino.rglob('*.json')))} archivos en {destino}")
