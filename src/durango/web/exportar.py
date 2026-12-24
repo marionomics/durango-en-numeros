@@ -17,6 +17,7 @@ import pandas as pd
 
 from durango.analisis.oportunidades import MIN_PO
 from durango.config import PROCESSED, ROOT, region_de
+from durango.web import ejes
 
 DESTINO = ROOT / "web" / "static" / "datos"
 MIN_PUESTOS = 50
@@ -241,6 +242,9 @@ def exportar(destino: Path = DESTINO) -> None:
                     "ventaja_pp": p.ventaja_pp, "cuadrante": p.cuadrante} for p in op.itertuples()]})
 
     _escribir(destino / "portada.json", _portada())
+    _escribir(destino / "estado" / "desempeno.json", ejes.desempeno())
+    _escribir(destino / "estado" / "choques.json", ejes.choques())
+    _escribir(destino / "estado" / "internos.json", ejes.internos())
 
     shutil.copy(PROCESSED / "durango_municipios.topo.json", destino / "mapa.topo.json")
     print(f"[web] {len(list(destino.rglob('*.json')))} archivos en {destino}")

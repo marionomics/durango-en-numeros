@@ -6,11 +6,11 @@
 
 	let { data }: PageProps = $props();
 	const ejes = [
-		{ titulo: 'Desempeño de la economía', ruta: null as string | null },
-		{ titulo: 'Empleo y salarios', ruta: null },
-		{ titulo: 'Inversión', ruta: null },
-		{ titulo: 'Construcción y minería', ruta: null },
-		{ titulo: 'Oportunidades de crecimiento', ruta: resolve('/ejes/oportunidades') }
+		{ titulo: 'Desempeño de la economía', ruta: resolve('/ejes/desempeno') },
+		{ titulo: 'Choques externos', ruta: resolve('/ejes/choques') },
+		{ titulo: 'Factores internos', ruta: resolve('/ejes/internos') },
+		{ titulo: 'Oportunidades de crecimiento', ruta: resolve('/ejes/oportunidades') },
+		{ titulo: 'Propuestas', ruta: resolve('/ejes/propuestas') }
 	];
 </script>
 

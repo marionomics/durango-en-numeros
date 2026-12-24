@@ -5,6 +5,8 @@ Actividad,"2026 estimado: Durango +0.8% (rango +0.1 a +1.4), país +2.0%",0.85,%
 Actividad,"Obra privada en Durango: -48% real contra 2018 (país -12%), ene–09",-48.23,%,2026-09,construccion_enec_mensual.csv
 Actividad,"Del aumento de la construcción en 2024, 74% fue obra de agua, riego y saneamiento",73.59,%,2024,construccion_enec_mensual.csv
 Actividad,"Producción de Durango contra 2022 (ene–09): oro -66%, plata -39%",-65.61,%,2026-09,mineria_mensual.csv
+Actividad,"Producción ene–09 2026 contra 2025: plata Durango -5.4%, país -0.9%; oro Durango -10.3%, país -12.8%",-5.36,%,2026-09,mineria_mensual.csv
+Actividad,"Producción ene–09 2026 contra 2025: plata San Dimas -22%, oro Otáez -37%",-22.16,%,2026-09,mineria_mensual.csv
 Censos,"Valor agregado real 2018–2023: Durango +12.8%, país sin petróleo +24.2%",12.75,%,2023,censos_resumen.csv
 Censos,"Valor agregado por ocupado: 384 mil pesos, 73% del país sin petróleo",72.69,%,2023,censos_resumen.csv
 Censos,"Remuneración media anual: 140 mil pesos, 83% de la del país (real 2018–2023: +10%)",82.71,%,2023,censos_resumen.csv
@@ -17,6 +19,14 @@ Empleo,"48% de ese aumento es agricultura de Gómez Palacio (14,380 puestos, cas
 Empleo,"Sin ese renglón, el empleo crece 4.5% anual contra una tendencia de 1.7%",4.52,%,2026-11,empleo_tendencia_estado.csv
 Empleo,"7 municipios pierden empleo o crecen muy debajo de su tendencia: Tlahualilo, Nombre de Dios, Pueblo Nuevo, Vicente Guerrero, Canatlán, Cuencamé, Lerdo",7.0,municipios,2026-11,empleo_tendencia_municipio.csv
 Empleo,Informalidad laboral: 48.9% (2024T2) a 55.9% (2026T3); país 55.0%,55.94,%,2026T3,enoe_indicadores.csv
+Empleo,"Ingreso laboral mediano real, 4T2025–3T2026 contra 4T2024–3T2025: Durango +1.2%, país +4.4%; nivel de Durango, 97% del país",1.18,%,4T2025–3T2026,enoe_anual.csv
+Empleo,"Informalidad laboral, promedio 4T2025–3T2026 contra 4T2024–3T2025: Durango 51.1% a 55.3%, país 54.8% a 55.0%",55.27,%,4T2025–3T2026,enoe_anual.csv
+Empleo,"Desocupación, promedio 4T2025–3T2026 contra 4T2024–3T2025: Durango 3.0% a 3.1%, país 2.6% a 2.7%",3.06,%,4T2025–3T2026,enoe_anual.csv
+Empleo,"Informalidad en manufacturas, 4T2025–3T2026 contra 4T2024–3T2025: Durango 28.8% a 34.6%, país 36.1% a 36.3%",34.63,%,4T2025–3T2026,enoe_cambio_sector.csv
+Productividad,"Ocupados (ENOE) 2024–2025: Durango +3.3%, país +0.1%",3.3,%,2025,enoe_indicadores.csv
+Productividad,"PIB real por ocupado 2024–2025: Durango -5.1%, país sin petróleo +0.7%",-5.11,%,2025,pib_actividad.csv; enoe_indicadores.csv
+Productividad,"PIB por ocupado 2025: 356 mil pesos de 2018, 90% del país sin petróleo (95% en 2024)",89.54,%,2025,pib_actividad.csv; enoe_indicadores.csv
+Productividad,"PIB por ocupado 2026 (estimado; PIB con el ITAEE, ocupados T1–T3): Durango +0.0%, país +1.0%",-0.04,%,2026T3,pib_estimacion_2026.csv; enoe_indicadores.csv
 Inversiones,"16,373 empleos anunciados con 28 proyectos; la manufactura suma +3,787 puestos desde 2025-08",3787.0,puestos,2026-11,inversiones_vs_imss.csv
 Inversiones,IED nueva registrada en Durango: 0 mdd en 2024 y 0 en 2025,0.0,mdd,2025,ied_entidad_tipo.csv
 Inversiones,La reinversión de utilidades cayó de 323 a 61 mdd entre 2023 y 2025,60.8,mdd,2025,ied_entidad_tipo.csv

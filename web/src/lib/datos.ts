@@ -46,3 +46,58 @@ export interface FichaMunicipal extends Municipio {
 	matriz: { fuente: 'censos' | 'imss'; periodo: string; puntos: Punto[] } | null;
 	corte: string;
 }
+
+export interface PuntoX {
+	x: string;
+	v: number;
+}
+
+export interface EjeDesempeno {
+	corte: string;
+	anio: number;
+	total: { durango: number; pais: number };
+	estimacion_2026: { durango: number; pais: number; baja: number; alta: number };
+	grupos: { grupo: string; durango: number; pais: number }[];
+}
+
+export interface EjeChoques {
+	corte: string;
+	autopartes: {
+		serie: PuntoX[];
+		unidad: string;
+		pico: PuntoX;
+		piso: PuntoX;
+		ultimo: PuntoX;
+		fuente: string;
+	};
+	ropa_madera: { series: Record<string, PuntoX[]>; unidad: string; fuente: string };
+	remesas: {
+		series: Record<string, PuntoX[]>;
+		unidad: string;
+		ultimo: Record<string, number>;
+		trimestre: string;
+		fuente: string;
+	};
+	becerros: { serie: PuntoX[]; unidad: string; anual: Record<string, number>; corte: string; fuente: string };
+}
+
+export interface EjeInternos {
+	corte: string;
+	construccion: {
+		series: Record<'publico' | 'privado' | 'agua_riego_saneamiento', PuntoX[]>;
+		meses: number;
+		anio: number;
+		unidad: string;
+		privado_vs_2018: { durango: number; pais: number };
+		total_anual: { durango: number; pais: number };
+		fuente: string;
+	};
+	finanzas: {
+		series: Record<'inversion' | 'intereses', PuntoX[]>;
+		unidad: string;
+		cruce: number;
+		anio: number;
+		ultimo: { inversion_mdp: number; intereses_mdp: number; pct_inversion: number; pct_inversion_2010: number };
+		fuente: string;
+	};
+}

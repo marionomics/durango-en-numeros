@@ -192,6 +192,19 @@ def _actividad(filas: list[dict]) -> None:
     oro, plata = [(m.loc[ua, x] / m.loc[2022, x] - 1) * 100 for x in ("oro", "plata")]
     filas.append(dict(eje="Actividad", cifra=f"Producción de Durango contra 2022 (ene–{um:02d}): oro {oro:.0f}%, plata {plata:.0f}%",
                       valor=oro, unidad="%", corte=f"{ua}-{um:02d}", tabla="mineria_mensual.csv"))
+    # Cambio anual (mismos meses del año anterior), Durango, país y municipios mineros.
+    m = pd.read_csv(PROCESSED / "mineria_mensual.csv", dtype={"cvegeo": str})
+    m = m.assign(anio=m["mes"].str[:4].astype(int), mm=m["mes"].str[5:7].astype(int))
+    m = m[(m["mm"] <= um) & m["anio"].isin([ua - 1, ua])]
+    v = m.pivot_table(index=["area", "metal"], columns="anio", values="volumen", aggfunc="sum")
+    v = (v[ua] / v[ua - 1] - 1) * 100
+    filas.append(dict(eje="Actividad", cifra=f"Producción ene–{um:02d} {ua} contra {ua - 1}: plata Durango {v[('Durango', 'plata')]:+.1f}%, "
+                                             f"país {v[('Nacional', 'plata')]:+.1f}%; oro Durango {v[('Durango', 'oro')]:+.1f}%, "
+                                             f"país {v[('Nacional', 'oro')]:+.1f}%",
+                      valor=v[("Durango", "plata")], unidad="%", corte=f"{ua}-{um:02d}", tabla="mineria_mensual.csv"))
+    filas.append(dict(eje="Actividad", cifra=f"Producción ene–{um:02d} {ua} contra {ua - 1}: plata San Dimas "
+                                             f"{v[('San Dimas', 'plata')]:+.0f}%, oro Otáez {v[('Otáez', 'oro')]:+.0f}%",
+                      valor=v[("San Dimas", "plata")], unidad="%", corte=f"{ua}-{um:02d}", tabla="mineria_mensual.csv"))
 
 
 def _enoe(filas: list[dict]) -> None:
@@ -202,11 +215,75 @@ def _enoe(filas: list[dict]) -> None:
     filas.append(dict(eje="Empleo", cifra=f"Informalidad laboral: {t.loc[piso, 'Durango']:.1f}% ({piso}) a "
                                           f"{t.loc[u, 'Durango']:.1f}% ({u}); país {t.loc[u, 'Nacional']:.1f}%",
                       valor=t.loc[u, "Durango"], unidad="%", corte=u, tabla="enoe_indicadores.csv"))
+    a = pd.read_csv(PROCESSED / "enoe_anual.csv")
+    p0, p1 = sorted(a.loc[a["periodo"].str.contains("–"), "periodo"].unique(), key=lambda x: x[-4:])
+    a = a.set_index(["periodo", "area", "indicador"])["valor"]
+    cambio = {ar: (a.loc[(p1, ar, "ingreso_mensual_mediana_real")] / a.loc[(p0, ar, "ingreso_mensual_mediana_real")] - 1)
+              * 100 for ar in ("Durango", "Nacional")}
+    nivel = a.loc[(p1, "Durango", "ingreso_mensual_mediana_real")] / a.loc[(p1, "Nacional", "ingreso_mensual_mediana_real")]
+    filas.append(dict(eje="Empleo", cifra=f"Ingreso laboral mediano real, {p1} contra {p0}: Durango {cambio['Durango']:+.1f}%, "
+                                          f"país {cambio['Nacional']:+.1f}%; nivel de Durango, {nivel:.0%} del país",
+                      valor=cambio["Durango"], unidad="%", corte=p1, tabla="enoe_anual.csv"))
+    for ind, nom in (("tasa_informalidad", "Informalidad laboral"), ("tasa_desocupacion", "Desocupación")):
+        filas.append(dict(eje="Empleo", cifra=f"{nom}, promedio {p1} contra {p0}: Durango {a.loc[(p0, 'Durango', ind)]:.1f}% a "
+                                              f"{a.loc[(p1, 'Durango', ind)]:.1f}%, país {a.loc[(p0, 'Nacional', ind)]:.1f}% a "
+                                              f"{a.loc[(p1, 'Nacional', ind)]:.1f}%",
+                          valor=a.loc[(p1, "Durango", ind)], unidad="%", corte=p1, tabla="enoe_anual.csv"))
+    cs = pd.read_csv(PROCESSED / "enoe_cambio_sector.csv").query("sector == 'Manufacturas'").set_index("area")
+    tm = {ar: (cs.loc[ar, "informales_previo"] / cs.loc[ar, "ocupados_previo"] * 100,
+               cs.loc[ar, "informales_ultimo"] / cs.loc[ar, "ocupados_ultimo"] * 100) for ar in ("Durango", "Nacional")}
+    filas.append(dict(eje="Empleo", cifra=f"Informalidad en manufacturas, {p1} contra {p0}: Durango {tm['Durango'][0]:.1f}% a "
+                                          f"{tm['Durango'][1]:.1f}%, país {tm['Nacional'][0]:.1f}% a {tm['Nacional'][1]:.1f}%",
+                      valor=tm["Durango"][1], unidad="%", corte=p1, tabla="enoe_cambio_sector.csv"))
+
+
+def _productividad(filas: list[dict]) -> None:
+    """PIB real por ocupado: PIB por entidad (INEGI) entre la población ocupada de la ENOE (promedio de 4 trimestres).
+
+    El país se compara sin minería petrolera (como en los Censos); sus ocupados no se restan porque la ENOE no los
+    separa y son una fracción muy chica del total.
+    """
+    i = pd.read_csv(PROCESSED / "enoe_indicadores.csv")
+    o = i[i["indicador"] == "poblacion_ocupada"].assign(anio=lambda d: d["trimestre"].str[:4].astype(int))
+    n = o.groupby(["area", "anio"])["trimestre"].count()
+    o = o.groupby(["area", "anio"])["valor"].mean()[n == 4]
+    p = pd.read_csv(PROCESSED / "pib_actividad.csv", dtype={"id": str}).pivot_table(
+        index=["area", "anio"], columns="id", values="mdp_2018")
+    pib = p["756261"].copy()
+    pib.loc["Nacional"] = (p.loc["Nacional", "756261"] - p.loc["Nacional", "756270"]).values
+    u = int(min(o.index.get_level_values("anio").max(), pib.index.get_level_values("anio").max()))
+    a0 = u - 1  # último año con PIB publicado contra el anterior
+    cambio = lambda s, a: (s.loc[(a, u)] / s.loc[(a, a0)] - 1) * 100  # noqa: E731
+    porocup = pib / o * 1e3  # miles de pesos de 2018 por ocupado
+    filas.append(dict(eje="Productividad", cifra=f"Ocupados (ENOE) {a0}–{u}: Durango {cambio(o, 'Durango'):+.1f}%, "
+                                                 f"país {cambio(o, 'Nacional'):+.1f}%",
+                      valor=cambio(o, "Durango"), unidad="%", corte=str(u), tabla="enoe_indicadores.csv"))
+    filas.append(dict(eje="Productividad", cifra=f"PIB real por ocupado {a0}–{u}: Durango {cambio(porocup, 'Durango'):+.1f}%, "
+                                                 f"país sin petróleo {cambio(porocup, 'Nacional'):+.1f}%",
+                      valor=cambio(porocup, "Durango"), unidad="%", corte=str(u),
+                      tabla="pib_actividad.csv; enoe_indicadores.csv"))
+    rel = {a: porocup.loc[("Durango", a)] / porocup.loc[("Nacional", a)] for a in (a0, u)}
+    filas.append(dict(eje="Productividad", cifra=f"PIB por ocupado {u}: {porocup.loc[('Durango', u)]:.0f} mil pesos de 2018, "
+                                                 f"{rel[u]:.0%} del país sin petróleo ({rel[a0]:.0%} en {a0})",
+                      valor=rel[u] * 100, unidad="%", corte=str(u), tabla="pib_actividad.csv; enoe_indicadores.csv"))
+    # Año en curso: PIB estimado con el ITAEE (escenario plano) entre ocupados de los trimestres publicados, contra los
+    # mismos trimestres del año anterior. El país usa el PIB total (la estimación no separa el petróleo).
+    t = i[i["indicador"] == "poblacion_ocupada"].assign(anio=lambda d: d["trimestre"].str[:4].astype(int))
+    a1 = int(t["anio"].max())
+    trims = sorted(t.loc[t["anio"] == a1, "trimestre"].str[4:])
+    m = t[t["trimestre"].str[4:].isin(trims)].groupby(["area", "anio"])["valor"].mean()
+    e = pd.read_csv(PROCESSED / "pib_estimacion_2026.csv")
+    e = e[e["escenario"] == "plano"].set_index("area")["crec_2026"]
+    est = {a: ((1 + e[a] / 100) / (m.loc[(a, a1)] / m.loc[(a, a1 - 1)]) - 1) * 100 for a in ("Durango", "Nacional")}
+    filas.append(dict(eje="Productividad", cifra=f"PIB por ocupado {a1} (estimado; PIB con el ITAEE, ocupados {trims[0]}–{trims[-1]}): "
+                                                 f"Durango {round(est['Durango'], 1) + 0:+.1f}%, país {round(est['Nacional'], 1) + 0:+.1f}%",
+                      valor=est["Durango"], unidad="%", corte=f"{a1}{trims[-1]}",
+                      tabla="pib_estimacion_2026.csv; enoe_indicadores.csv"))
 
 
 def main() -> None:
     filas: list[dict] = []
-    for f in (_actividad, _censos, _imss, _enoe, _inversiones, _remesas, _finanzas, _agua, _ganaderia):
+    for f in (_actividad, _censos, _imss, _enoe, _productividad, _inversiones, _remesas, _finanzas, _agua, _ganaderia):
         f(filas)
     t = pd.DataFrame(filas)
     t["valor"] = t["valor"].astype(float).round(2)

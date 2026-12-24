@@ -10,7 +10,11 @@ Salidas:
 - data/processed/enoe_indicadores.csv: trimestre, area, indicador, valor, n_muestra.
   Indicadores: poblacion_ocupada, tasa_desocupacion (% de la PEA), tasa_informalidad (TIL1, % de
   ocupados con empleo informal), ingreso_mensual_mediana (pesos corrientes, ocupados con ingreso > 0),
-  horas_semana_promedio.
+  horas_semana_promedio, poblacion_15_mas, ocupados_formales e informales (emp_ppal), tasa_participacion (total,
+  hombres, mujeres; % de la población de 15+), pct_asalariados (pos_ocu = 1), tasa_subocupacion (sub_o = 1, % de
+  ocupados), pct_ingreso_no_especificado (ing7c = 7), ingreso_hora_mediana (ing_x_hrs > 0) y la mediana del
+  ingreso mensual de formales e informales.
+  Áreas: Durango, Nacional y tres regiones de Durango por `cd_a` (capital, La Laguna, resto del estado).
 - data/processed/enoe_sectores.csv: trimestre, area, sector (rama_est2), ocupados, informales,
   tasa_informalidad, n_muestra.
 """
@@ -32,7 +36,10 @@ SECTORES = {
     11: "Gobierno", 12: "No especificado",
 }
 COLUMNAS = ["ent", "r_def", "c_res", "eda", "clase1", "clase2", "emp_ppal", "rama_est2", "ingocup",
-            "hrsocup", "fac"]
+            "hrsocup", "fac", "cd_a", "sex", "pos_ocu", "seg_soc", "sub_o", "ing_x_hrs", "ing7c"]
+# Regiones de Durango que la ENOE permite separar con `cd_a`: 26 = ciudad de Durango (capital), 6 = La Laguna
+# (en Durango: Gómez Palacio y Lerdo) y 83-86 = el resto del estado (complementos urbano y rural).
+REGIONES = {"Durango: capital": [26], "Durango: La Laguna": [6], "Durango: resto del estado": [83, 84, 85, 86]}
 
 
 def _lee(ruta) -> tuple[str, pd.DataFrame]:
@@ -63,7 +70,27 @@ def _indicadores(d: pd.DataFrame) -> list[tuple[str, float, int]]:
     pea = d[d["clase1"] == 1]
     ocu = d[d["clase2"] == 1]
     con_ing = ocu[ocu["ingocup"] > 0]
-    return [
+    con_hora = ocu[ocu["ing_x_hrs"] > 0]
+    pct = lambda sub, cond: sub.loc[cond, "fac"].sum() / sub["fac"].sum() * 100  # noqa: E731
+    extra = [
+        ("poblacion_15_mas", d["fac"].sum(), len(d)),
+        ("ocupados_formales", ocu.loc[ocu["emp_ppal"] == 2, "fac"].sum(), len(ocu)),
+        ("ocupados_informales", ocu.loc[ocu["emp_ppal"] == 1, "fac"].sum(), len(ocu)),
+        ("tasa_participacion", pct(d, d["clase1"] == 1), len(d)),
+    ]
+    for sexo, k in (("hombres", 1), ("mujeres", 2)):
+        s = d[d["sex"] == k]
+        extra.append((f"tasa_participacion_{sexo}", pct(s, s["clase1"] == 1), len(s)))
+    extra += [
+        ("pct_asalariados", pct(ocu, ocu["pos_ocu"] == 1), len(ocu)),
+        ("tasa_subocupacion", pct(ocu, ocu["sub_o"] == 1), len(ocu)),
+        ("pct_ingreso_no_especificado", pct(ocu, ocu["ing7c"] == 7), len(ocu)),
+        ("ingreso_hora_mediana", _mediana_ponderada(con_hora["ing_x_hrs"], con_hora["fac"]), len(con_hora)),
+    ]
+    for nombre, k in (("formales", 2), ("informales", 1)):
+        s = con_ing[con_ing["emp_ppal"] == k]
+        extra.append((f"ingreso_mensual_mediana_{nombre}", _mediana_ponderada(s["ingocup"], s["fac"]), len(s)))
+    return extra + [
         ("poblacion_ocupada", ocu["fac"].sum(), len(ocu)),
         ("tasa_desocupacion", pea.loc[pea["clase2"] == 2, "fac"].sum() / pea["fac"].sum() * 100, len(pea)),
         ("tasa_informalidad", ocu.loc[ocu["emp_ppal"] == 1, "fac"].sum() / ocu["fac"].sum() * 100, len(ocu)),
@@ -79,10 +106,14 @@ def main() -> None:
     ind, sec = [], []
     for ruta in archivos:
         trimestre, d = _lee(ruta)
-        for area, sub in [("Durango", d[d["ent"] == 10]), ("Nacional", d)]:
+        dgo = d[d["ent"] == 10]
+        regiones = [(r, dgo[dgo["cd_a"].isin(c)]) for r, c in REGIONES.items()]
+        for area, sub in [("Durango", dgo), ("Nacional", d)] + regiones:
             for nombre, valor, n in _indicadores(sub):
                 ind.append(dict(trimestre=trimestre, area=area, indicador=nombre, valor=round(valor, 2),
                                 n_muestra=n))
+            if area.startswith("Durango:"):
+                continue  # los sectores solo para el estado y el país: la muestra por región es chica
             ocu = sub[sub["clase2"] == 1]
             g = ocu.groupby("rama_est2")
             t = pd.DataFrame({

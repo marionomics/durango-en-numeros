@@ -101,9 +101,9 @@ def por_tipo() -> None:
     x = d.index.to_numpy()
 
     fig, ax = e.lienzo(
-        titulo=f"En {completo} no hubo inversión extranjera nueva en Durango, y la reinversión\n"
-               f"de las empresas ya instaladas cayó de {d.loc[completo - 2, 'reinversion']:,.0f} a "
-               f"{d.loc[completo, 'reinversion']:,.0f} mdd en dos años",
+        # Sin año base arbitrario: el título describe lo último (nuevas en cero desde 2024, reinversión en 2026).
+        titulo=f"Desde {completo - 1} casi no llega inversión extranjera nueva a Durango; la reinversión\n"
+               f"de las empresas ya instaladas repunta en {anio_ult}",
         unidad="Flujo anual de inversión extranjera directa por tipo, millones de dólares corrientes",
         fuente=FUENTE,
         nota=(f"{anio_ult}: enero a {MESES[trim_ult]}. " if parcial else "")

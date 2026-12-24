@@ -140,3 +140,17 @@ def test_oportunidades_trae_umbral():
 def test_portada_toma_el_pais_de_los_datos():
     p = _leer(DATOS / "portada.json")
     assert p["valor_pais"] == 2.0
+
+
+def test_ejes():
+    d = _leer(DATOS / "estado" / "desempeno.json")
+    # Las aportaciones suman el cambio total del PIB (la gráfica 2 del reporte).
+    assert abs(sum(g["durango"] for g in d["grupos"]) - d["total"]["durango"]) < 0.3
+    assert d["estimacion_2026"]["baja"] <= d["estimacion_2026"]["durango"] <= d["estimacion_2026"]["alta"]
+    c = _leer(DATOS / "estado" / "choques.json")
+    assert {"autopartes", "ropa_madera", "remesas", "becerros"} <= set(c)
+    assert c["remesas"]["ultimo"]["Nacional"] > 0
+    i = _leer(DATOS / "estado" / "internos.json")
+    assert i["finanzas"]["cruce"] <= i["finanzas"]["anio"]
+    for e in (d, c, i):
+        assert e["corte"]

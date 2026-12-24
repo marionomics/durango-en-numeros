@@ -71,7 +71,7 @@ def municipios() -> None:
                            for r in caen[caen["municipio"].isin(SIERRA)].head(2).itertuples()),
         unidad="Cambio real del valor agregado censal bruto de 2018 a 2023, %; municipios con 1,000 ocupados o más",
         fuente=FUENTE,
-        nota="En negro, los municipios a vigilar (perdieron más de 2% del empleo, más de 20% del valor agregado o "
+        nota="En negro, los municipios a vigilar (perdieron más de 2% del personal ocupado, más de 20% del valor agregado o "
              "un sector pesa más de 60%).\nGuanaceví, Tlahualilo y Poanas crecen, pero dependen de un sector. En Otáez, San Dimas, Tepehuanes y Santiago Papasquiaro INEGI no publica el "
              f"sector más grande\npor confidencialidad. Barras cortadas en +{TOPE}%.",
         alto_in=6.2, izq_in=1.55, der_in=0.45,

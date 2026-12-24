@@ -1,0 +1,551 @@
+periodo,area,indicador,valor,n_trimestres
+2023,Durango,horas_semana_promedio,39.77,4
+2023,Durango,ingreso_hora_mediana,39.06,4
+2023,Durango,ingreso_hora_mediana_real,42.47,4
+2023,Durango,ingreso_mensual_mediana,6772.5,4
+2023,Durango,ingreso_mensual_mediana_formales,8450.0,4
+2023,Durango,ingreso_mensual_mediana_formales_real,9185.5,4
+2023,Durango,ingreso_mensual_mediana_informales,5482.5,4
+2023,Durango,ingreso_mensual_mediana_informales_real,5959.59,4
+2023,Durango,ingreso_mensual_mediana_real,7362.13,4
+2023,Durango,ocupados_formales,400882.25,4
+2023,Durango,ocupados_informales,418394.0,4
+2023,Durango,pct_asalariados,70.43,4
+2023,Durango,pct_ingreso_no_especificado,5.99,4
+2023,Durango,poblacion_15_mas,1394876.25,4
+2023,Durango,poblacion_ocupada,819276.25,4
+2023,Durango,tasa_desocupacion,2.94,4
+2023,Durango,tasa_informalidad,51.07,4
+2023,Durango,tasa_participacion,60.52,4
+2023,Durango,tasa_participacion_hombres,77.47,4
+2023,Durango,tasa_participacion_mujeres,45.48,4
+2023,Durango,tasa_subocupacion,5.58,4
+2023,Durango: La Laguna,horas_semana_promedio,40.5,4
+2023,Durango: La Laguna,ingreso_hora_mediana,41.25,4
+2023,Durango: La Laguna,ingreso_hora_mediana_real,44.85,4
+2023,Durango: La Laguna,ingreso_mensual_mediana,7662.5,4
+2023,Durango: La Laguna,ingreso_mensual_mediana_formales,8492.5,4
+2023,Durango: La Laguna,ingreso_mensual_mediana_formales_real,9232.19,4
+2023,Durango: La Laguna,ingreso_mensual_mediana_informales,5590.0,4
+2023,Durango: La Laguna,ingreso_mensual_mediana_informales_real,6077.69,4
+2023,Durango: La Laguna,ingreso_mensual_mediana_real,8330.02,4
+2023,Durango: La Laguna,ocupados_formales,120310.0,4
+2023,Durango: La Laguna,ocupados_informales,69842.0,4
+2023,Durango: La Laguna,pct_asalariados,78.31,4
+2023,Durango: La Laguna,pct_ingreso_no_especificado,6.22,4
+2023,Durango: La Laguna,poblacion_15_mas,318525.5,4
+2023,Durango: La Laguna,poblacion_ocupada,190152.0,4
+2023,Durango: La Laguna,tasa_desocupacion,3.45,4
+2023,Durango: La Laguna,tasa_informalidad,36.72,4
+2023,Durango: La Laguna,tasa_participacion,61.84,4
+2023,Durango: La Laguna,tasa_participacion_hombres,77.11,4
+2023,Durango: La Laguna,tasa_participacion_mujeres,48.1,4
+2023,Durango: La Laguna,tasa_subocupacion,7.68,4
+2023,Durango: capital,horas_semana_promedio,41.24,4
+2023,Durango: capital,ingreso_hora_mediana,41.25,4
+2023,Durango: capital,ingreso_hora_mediana_real,44.85,4
+2023,Durango: capital,ingreso_mensual_mediana,7780.0,4
+2023,Durango: capital,ingreso_mensual_mediana_formales,8600.0,4
+2023,Durango: capital,ingreso_mensual_mediana_formales_real,9350.3,4
+2023,Durango: capital,ingreso_mensual_mediana_informales,6342.5,4
+2023,Durango: capital,ingreso_mensual_mediana_informales_real,6894.62,4
+2023,Durango: capital,ingreso_mensual_mediana_real,8458.68,4
+2023,Durango: capital,ocupados_formales,174987.75,4
+2023,Durango: capital,ocupados_informales,119407.25,4
+2023,Durango: capital,pct_asalariados,75.57,4
+2023,Durango: capital,pct_ingreso_no_especificado,7.89,4
+2023,Durango: capital,poblacion_15_mas,490384.25,4
+2023,Durango: capital,poblacion_ocupada,294395.0,4
+2023,Durango: capital,tasa_desocupacion,3.38,4
+2023,Durango: capital,tasa_informalidad,40.55,4
+2023,Durango: capital,tasa_participacion,62.13,4
+2023,Durango: capital,tasa_participacion_hombres,74.46,4
+2023,Durango: capital,tasa_participacion_mujeres,51.68,4
+2023,Durango: capital,tasa_subocupacion,3.69,4
+2023,Durango: resto del estado,horas_semana_promedio,38.08,4
+2023,Durango: resto del estado,ingreso_hora_mediana,35.03,4
+2023,Durango: resto del estado,ingreso_hora_mediana_real,38.07,4
+2023,Durango: resto del estado,ingreso_mensual_mediana,6185.75,4
+2023,Durango: resto del estado,ingreso_mensual_mediana_formales,7751.25,4
+2023,Durango: resto del estado,ingreso_mensual_mediana_formales_real,8425.7,4
+2023,Durango: resto del estado,ingreso_mensual_mediana_informales,5080.0,4
+2023,Durango: resto del estado,ingreso_mensual_mediana_informales_real,5523.47,4
+2023,Durango: resto del estado,ingreso_mensual_mediana_real,6725.16,4
+2023,Durango: resto del estado,ocupados_formales,105584.5,4
+2023,Durango: resto del estado,ocupados_informales,229144.75,4
+2023,Durango: resto del estado,pct_asalariados,61.42,4
+2023,Durango: resto del estado,pct_ingreso_no_especificado,4.2,4
+2023,Durango: resto del estado,poblacion_15_mas,585966.5,4
+2023,Durango: resto del estado,poblacion_ocupada,334729.25,4
+2023,Durango: resto del estado,tasa_desocupacion,2.26,4
+2023,Durango: resto del estado,tasa_informalidad,68.46,4
+2023,Durango: resto del estado,tasa_participacion,58.44,4
+2023,Durango: resto del estado,tasa_participacion_hombres,80.09,4
+2023,Durango: resto del estado,tasa_participacion_mujeres,38.64,4
+2023,Durango: resto del estado,tasa_subocupacion,6.04,4
+2023,Nacional,horas_semana_promedio,41.05,4
+2023,Nacional,ingreso_hora_mediana,39.55,4
+2023,Nacional,ingreso_hora_mediana_real,42.99,4
+2023,Nacional,ingreso_mensual_mediana,7178.75,4
+2023,Nacional,ingreso_mensual_mediana_formales,9419.25,4
+2023,Nacional,ingreso_mensual_mediana_formales_real,10237.6,4
+2023,Nacional,ingreso_mensual_mediana_informales,5542.0,4
+2023,Nacional,ingreso_mensual_mediana_informales_real,6022.03,4
+2023,Nacional,ingreso_mensual_mediana_real,7802.16,4
+2023,Nacional,ocupados_formales,26484092.25,4
+2023,Nacional,ocupados_informales,32412291.5,4
+2023,Nacional,pct_asalariados,68.64,4
+2023,Nacional,pct_ingreso_no_especificado,12.9,4
+2023,Nacional,poblacion_15_mas,100308930.5,4
+2023,Nacional,poblacion_ocupada,58896383.75,4
+2023,Nacional,tasa_desocupacion,2.79,4
+2023,Nacional,tasa_informalidad,55.03,4
+2023,Nacional,tasa_participacion,60.4,4
+2023,Nacional,tasa_participacion_hombres,76.36,4
+2023,Nacional,tasa_participacion_mujeres,46.26,4
+2023,Nacional,tasa_subocupacion,7.77,4
+2024,Durango,horas_semana_promedio,39.4,4
+2024,Durango,ingreso_hora_mediana,43.7,4
+2024,Durango,ingreso_hora_mediana_real,45.35,4
+2024,Durango,ingreso_mensual_mediana,7847.5,4
+2024,Durango,ingreso_mensual_mediana_formales,9337.0,4
+2024,Durango,ingreso_mensual_mediana_formales_real,9687.85,4
+2024,Durango,ingreso_mensual_mediana_informales,6117.5,4
+2024,Durango,ingreso_mensual_mediana_informales_real,6349.51,4
+2024,Durango,ingreso_mensual_mediana_real,8145.72,4
+2024,Durango,ocupados_formales,419838.25,4
+2024,Durango,ocupados_informales,416097.5,4
+2024,Durango,pct_asalariados,71.92,4
+2024,Durango,pct_ingreso_no_especificado,5.85,4
+2024,Durango,poblacion_15_mas,1425772.75,4
+2024,Durango,poblacion_ocupada,835935.75,4
+2024,Durango,tasa_desocupacion,3.05,4
+2024,Durango,tasa_informalidad,49.77,4
+2024,Durango,tasa_participacion,60.47,4
+2024,Durango,tasa_participacion_hombres,75.67,4
+2024,Durango,tasa_participacion_mujeres,47.15,4
+2024,Durango,tasa_subocupacion,5.57,4
+2024,Durango: La Laguna,horas_semana_promedio,40.58,4
+2024,Durango: La Laguna,ingreso_hora_mediana,46.84,4
+2024,Durango: La Laguna,ingreso_hora_mediana_real,48.62,4
+2024,Durango: La Laguna,ingreso_mensual_mediana,8450.0,4
+2024,Durango: La Laguna,ingreso_mensual_mediana_formales,9617.0,4
+2024,Durango: La Laguna,ingreso_mensual_mediana_formales_real,9980.2,4
+2024,Durango: La Laguna,ingreso_mensual_mediana_informales,6235.0,4
+2024,Durango: La Laguna,ingreso_mensual_mediana_informales_real,6470.57,4
+2024,Durango: La Laguna,ingreso_mensual_mediana_real,8771.02,4
+2024,Durango: La Laguna,ocupados_formales,123119.5,4
+2024,Durango: La Laguna,ocupados_informales,65796.75,4
+2024,Durango: La Laguna,pct_asalariados,78.53,4
+2024,Durango: La Laguna,pct_ingreso_no_especificado,8.06,4
+2024,Durango: La Laguna,poblacion_15_mas,325806.25,4
+2024,Durango: La Laguna,poblacion_ocupada,188916.25,4
+2024,Durango: La Laguna,tasa_desocupacion,3.43,4
+2024,Durango: La Laguna,tasa_informalidad,34.83,4
+2024,Durango: La Laguna,tasa_participacion,60.04,4
+2024,Durango: La Laguna,tasa_participacion_hombres,73.14,4
+2024,Durango: La Laguna,tasa_participacion_mujeres,48.61,4
+2024,Durango: La Laguna,tasa_subocupacion,6.0,4
+2024,Durango: capital,horas_semana_promedio,40.72,4
+2024,Durango: capital,ingreso_hora_mediana,45.06,4
+2024,Durango: capital,ingreso_hora_mediana_real,46.77,4
+2024,Durango: capital,ingreso_mensual_mediana,8442.5,4
+2024,Durango: capital,ingreso_mensual_mediana_formales,9707.5,4
+2024,Durango: capital,ingreso_mensual_mediana_formales_real,10075.02,4
+2024,Durango: capital,ingreso_mensual_mediana_informales,6557.5,4
+2024,Durango: capital,ingreso_mensual_mediana_informales_real,6806.42,4
+2024,Durango: capital,ingreso_mensual_mediana_real,8763.37,4
+2024,Durango: capital,ocupados_formales,172094.75,4
+2024,Durango: capital,ocupados_informales,123303.5,4
+2024,Durango: capital,pct_asalariados,75.7,4
+2024,Durango: capital,pct_ingreso_no_especificado,7.57,4
+2024,Durango: capital,poblacion_15_mas,488845.25,4
+2024,Durango: capital,poblacion_ocupada,295398.25,4
+2024,Durango: capital,tasa_desocupacion,2.92,4
+2024,Durango: capital,tasa_informalidad,41.74,4
+2024,Durango: capital,tasa_participacion,62.25,4
+2024,Durango: capital,tasa_participacion_hombres,74.69,4
+2024,Durango: capital,tasa_participacion_mujeres,51.89,4
+2024,Durango: capital,tasa_subocupacion,3.9,4
+2024,Durango: resto del estado,horas_semana_promedio,37.67,4
+2024,Durango: resto del estado,ingreso_hora_mediana,41.63,4
+2024,Durango: resto del estado,ingreso_hora_mediana_real,43.21,4
+2024,Durango: resto del estado,ingreso_mensual_mediana,6880.0,4
+2024,Durango: resto del estado,ingreso_mensual_mediana_formales,8922.5,4
+2024,Durango: resto del estado,ingreso_mensual_mediana_formales_real,9258.49,4
+2024,Durango: resto del estado,ingreso_mensual_mediana_informales,5477.5,4
+2024,Durango: resto del estado,ingreso_mensual_mediana_informales_real,5683.04,4
+2024,Durango: resto del estado,ingreso_mensual_mediana_real,7139.91,4
+2024,Durango: resto del estado,ocupados_formales,124624.0,4
+2024,Durango: resto del estado,ocupados_informales,226997.25,4
+2024,Durango: resto del estado,pct_asalariados,65.19,4
+2024,Durango: resto del estado,pct_ingreso_no_especificado,3.2,4
+2024,Durango: resto del estado,poblacion_15_mas,611121.25,4
+2024,Durango: resto del estado,poblacion_ocupada,351621.25,4
+2024,Durango: resto del estado,tasa_desocupacion,2.96,4
+2024,Durango: resto del estado,tasa_informalidad,64.57,4
+2024,Durango: resto del estado,tasa_participacion,59.28,4
+2024,Durango: resto del estado,tasa_participacion_hombres,77.74,4
+2024,Durango: resto del estado,tasa_participacion_mujeres,42.4,4
+2024,Durango: resto del estado,tasa_subocupacion,6.74,4
+2024,Nacional,horas_semana_promedio,40.74,4
+2024,Nacional,ingreso_hora_mediana,43.69,4
+2024,Nacional,ingreso_hora_mediana_real,45.35,4
+2024,Nacional,ingreso_mensual_mediana,7970.5,4
+2024,Nacional,ingreso_mensual_mediana_formales,10562.5,4
+2024,Nacional,ingreso_mensual_mediana_formales_real,10963.78,4
+2024,Nacional,ingreso_mensual_mediana_informales,6342.5,4
+2024,Nacional,ingreso_mensual_mediana_informales_real,6583.52,4
+2024,Nacional,ingreso_mensual_mediana_real,8273.71,4
+2024,Nacional,ocupados_formales,27056890.75,4
+2024,Nacional,ocupados_informales,32309074.5,4
+2024,Nacional,pct_asalariados,69.17,4
+2024,Nacional,pct_ingreso_no_especificado,13.94,4
+2024,Nacional,poblacion_15_mas,101467570.25,4
+2024,Nacional,poblacion_ocupada,59365965.25,4
+2024,Nacional,tasa_desocupacion,2.7,4
+2024,Nacional,tasa_informalidad,54.42,4
+2024,Nacional,tasa_participacion,60.13,4
+2024,Nacional,tasa_participacion_hombres,75.94,4
+2024,Nacional,tasa_participacion_mujeres,46.23,4
+2024,Nacional,tasa_subocupacion,7.6,4
+2025,Durango,horas_semana_promedio,39.67,4
+2025,Durango,ingreso_hora_mediana,48.13,4
+2025,Durango,ingreso_hora_mediana_real,48.13,4
+2025,Durango,ingreso_mensual_mediana,8600.0,4
+2025,Durango,ingreso_mensual_mediana_formales,10321.25,4
+2025,Durango,ingreso_mensual_mediana_formales_real,10321.09,4
+2025,Durango,ingreso_mensual_mediana_informales,6450.0,4
+2025,Durango,ingreso_mensual_mediana_informales_real,6450.6,4
+2025,Durango,ingreso_mensual_mediana_real,8600.8,4
+2025,Durango,ocupados_formales,414354.75,4
+2025,Durango,ocupados_informales,449134.5,4
+2025,Durango,pct_asalariados,70.01,4
+2025,Durango,pct_ingreso_no_especificado,11.32,4
+2025,Durango,poblacion_15_mas,1469839.0,4
+2025,Durango,poblacion_ocupada,863489.25,4
+2025,Durango,tasa_desocupacion,2.84,4
+2025,Durango,tasa_informalidad,51.99,4
+2025,Durango,tasa_participacion,60.46,4
+2025,Durango,tasa_participacion_hombres,75.47,4
+2025,Durango,tasa_participacion_mujeres,46.9,4
+2025,Durango,tasa_subocupacion,4.84,4
+2025,Durango: La Laguna,horas_semana_promedio,40.74,4
+2025,Durango: La Laguna,ingreso_hora_mediana,52.45,4
+2025,Durango: La Laguna,ingreso_hora_mediana_real,52.46,4
+2025,Durango: La Laguna,ingreso_mensual_mediana,9548.75,4
+2025,Durango: La Laguna,ingreso_mensual_mediana_formales,10675.0,4
+2025,Durango: La Laguna,ingreso_mensual_mediana_formales_real,10675.03,4
+2025,Durango: La Laguna,ingreso_mensual_mediana_informales,7041.25,4
+2025,Durango: La Laguna,ingreso_mensual_mediana_informales_real,7042.3,4
+2025,Durango: La Laguna,ingreso_mensual_mediana_real,9547.82,4
+2025,Durango: La Laguna,ocupados_formales,127443.25,4
+2025,Durango: La Laguna,ocupados_informales,71537.0,4
+2025,Durango: La Laguna,pct_asalariados,78.59,4
+2025,Durango: La Laguna,pct_ingreso_no_especificado,10.74,4
+2025,Durango: La Laguna,poblacion_15_mas,330718.75,4
+2025,Durango: La Laguna,poblacion_ocupada,198980.25,4
+2025,Durango: La Laguna,tasa_desocupacion,2.82,4
+2025,Durango: La Laguna,tasa_informalidad,35.94,4
+2025,Durango: La Laguna,tasa_participacion,61.9,4
+2025,Durango: La Laguna,tasa_participacion_hombres,75.26,4
+2025,Durango: La Laguna,tasa_participacion_mujeres,50.1,4
+2025,Durango: La Laguna,tasa_subocupacion,4.23,4
+2025,Durango: capital,horas_semana_promedio,40.51,4
+2025,Durango: capital,ingreso_hora_mediana,49.65,4
+2025,Durango: capital,ingreso_hora_mediana_real,49.66,4
+2025,Durango: capital,ingreso_mensual_mediana,8707.5,4
+2025,Durango: capital,ingreso_mensual_mediana_formales,10367.5,4
+2025,Durango: capital,ingreso_mensual_mediana_formales_real,10369.28,4
+2025,Durango: capital,ingreso_mensual_mediana_informales,7632.5,4
+2025,Durango: capital,ingreso_mensual_mediana_informales_real,7632.82,4
+2025,Durango: capital,ingreso_mensual_mediana_real,8706.85,4
+2025,Durango: capital,ocupados_formales,171262.25,4
+2025,Durango: capital,ocupados_informales,130329.25,4
+2025,Durango: capital,pct_asalariados,77.25,4
+2025,Durango: capital,pct_ingreso_no_especificado,17.15,4
+2025,Durango: capital,poblacion_15_mas,507423.5,4
+2025,Durango: capital,poblacion_ocupada,301591.5,4
+2025,Durango: capital,tasa_desocupacion,3.46,4
+2025,Durango: capital,tasa_informalidad,43.2,4
+2025,Durango: capital,tasa_participacion,61.57,4
+2025,Durango: capital,tasa_participacion_hombres,73.18,4
+2025,Durango: capital,tasa_participacion_mujeres,51.55,4
+2025,Durango: capital,tasa_subocupacion,3.58,4
+2025,Durango: resto del estado,horas_semana_promedio,38.4,4
+2025,Durango: resto del estado,ingreso_hora_mediana,43.63,4
+2025,Durango: resto del estado,ingreso_hora_mediana_real,43.64,4
+2025,Durango: resto del estado,ingreso_mensual_mediana,7740.0,4
+2025,Durango: resto del estado,ingreso_mensual_mediana_formales,9810.0,4
+2025,Durango: resto del estado,ingreso_mensual_mediana_formales_real,9811.34,4
+2025,Durango: resto del estado,ingreso_mensual_mediana_informales,6214.5,4
+2025,Durango: resto del estado,ingreso_mensual_mediana_informales_real,6214.04,4
+2025,Durango: resto del estado,ingreso_mensual_mediana_real,7740.72,4
+2025,Durango: resto del estado,ocupados_formales,115649.25,4
+2025,Durango: resto del estado,ocupados_informales,247268.25,4
+2025,Durango: resto del estado,pct_asalariados,59.3,4
+2025,Durango: resto del estado,pct_ingreso_no_especificado,6.78,4
+2025,Durango: resto del estado,poblacion_15_mas,631696.75,4
+2025,Durango: resto del estado,poblacion_ocupada,362917.5,4
+2025,Durango: resto del estado,tasa_desocupacion,2.34,4
+2025,Durango: resto del estado,tasa_informalidad,68.09,4
+2025,Durango: resto del estado,tasa_participacion,58.82,4
+2025,Durango: resto del estado,tasa_participacion_hombres,77.34,4
+2025,Durango: resto del estado,tasa_participacion_mujeres,41.24,4
+2025,Durango: resto del estado,tasa_subocupacion,6.2,4
+2025,Nacional,horas_semana_promedio,40.57,4
+2025,Nacional,ingreso_hora_mediana,48.39,4
+2025,Nacional,ingreso_hora_mediana_real,48.39,4
+2025,Nacional,ingreso_mensual_mediana,8600.0,4
+2025,Nacional,ingreso_mensual_mediana_formales,11500.0,4
+2025,Nacional,ingreso_mensual_mediana_formales_real,11496.47,4
+2025,Nacional,ingreso_mensual_mediana_informales,6450.0,4
+2025,Nacional,ingreso_mensual_mediana_informales_real,6450.6,4
+2025,Nacional,ingreso_mensual_mediana_real,8600.8,4
+2025,Nacional,ocupados_formales,26813555.5,4
+2025,Nacional,ocupados_informales,32626712.5,4
+2025,Nacional,pct_asalariados,69.02,4
+2025,Nacional,pct_ingreso_no_especificado,15.88,4
+2025,Nacional,poblacion_15_mas,102856540.75,4
+2025,Nacional,poblacion_ocupada,59440268.0,4
+2025,Nacional,tasa_desocupacion,2.64,4
+2025,Nacional,tasa_informalidad,54.89,4
+2025,Nacional,tasa_participacion,59.36,4
+2025,Nacional,tasa_participacion_hombres,74.89,4
+2025,Nacional,tasa_participacion_mujeres,45.66,4
+2025,Nacional,tasa_subocupacion,7.0,4
+4T2024–3T2025,Durango,horas_semana_promedio,39.49,4
+4T2024–3T2025,Durango,ingreso_hora_mediana,47.64,4
+4T2024–3T2025,Durango,ingreso_hora_mediana_real,48.08,4
+4T2024–3T2025,Durango,ingreso_mensual_mediana,8492.5,4
+4T2024–3T2025,Durango,ingreso_mensual_mediana_formales,10187.5,4
+4T2024–3T2025,Durango,ingreso_mensual_mediana_formales_real,10280.05,4
+4T2024–3T2025,Durango,ingreso_mensual_mediana_informales,6450.0,4
+4T2024–3T2025,Durango,ingreso_mensual_mediana_informales_real,6509.24,4
+4T2024–3T2025,Durango,ingreso_mensual_mediana_real,8569.03,4
+4T2024–3T2025,Durango,ocupados_formales,419038.0,4
+4T2024–3T2025,Durango,ocupados_informales,437478.5,4
+4T2024–3T2025,Durango,pct_asalariados,70.87,4
+4T2024–3T2025,Durango,pct_ingreso_no_especificado,10.16,4
+4T2024–3T2025,Durango,poblacion_15_mas,1458136.75,4
+4T2024–3T2025,Durango,poblacion_ocupada,856516.5,4
+4T2024–3T2025,Durango,tasa_desocupacion,3.03,4
+4T2024–3T2025,Durango,tasa_informalidad,51.07,4
+4T2024–3T2025,Durango,tasa_participacion,60.58,4
+4T2024–3T2025,Durango,tasa_participacion_hombres,75.4,4
+4T2024–3T2025,Durango,tasa_participacion_mujeres,47.2,4
+4T2024–3T2025,Durango,tasa_subocupacion,5.09,4
+4T2024–3T2025,Durango: La Laguna,horas_semana_promedio,41.01,4
+4T2024–3T2025,Durango: La Laguna,ingreso_hora_mediana,51.28,4
+4T2024–3T2025,Durango: La Laguna,ingreso_hora_mediana_real,51.73,4
+4T2024–3T2025,Durango: La Laguna,ingreso_mensual_mediana,9280.0,4
+4T2024–3T2025,Durango: La Laguna,ingreso_mensual_mediana_formales,10487.5,4
+4T2024–3T2025,Durango: La Laguna,ingreso_mensual_mediana_formales_real,10580.97,4
+4T2024–3T2025,Durango: La Laguna,ingreso_mensual_mediana_informales,7041.25,4
+4T2024–3T2025,Durango: La Laguna,ingreso_mensual_mediana_informales_real,7100.93,4
+4T2024–3T2025,Durango: La Laguna,ingreso_mensual_mediana_real,9360.88,4
+4T2024–3T2025,Durango: La Laguna,ocupados_formales,124503.25,4
+4T2024–3T2025,Durango: La Laguna,ocupados_informales,70030.75,4
+4T2024–3T2025,Durango: La Laguna,pct_asalariados,78.72,4
+4T2024–3T2025,Durango: La Laguna,pct_ingreso_no_especificado,9.75,4
+4T2024–3T2025,Durango: La Laguna,poblacion_15_mas,329576.5,4
+4T2024–3T2025,Durango: La Laguna,poblacion_ocupada,194534.0,4
+4T2024–3T2025,Durango: La Laguna,tasa_desocupacion,3.06,4
+4T2024–3T2025,Durango: La Laguna,tasa_informalidad,36.0,4
+4T2024–3T2025,Durango: La Laguna,tasa_participacion,60.89,4
+4T2024–3T2025,Durango: La Laguna,tasa_participacion_hombres,74.94,4
+4T2024–3T2025,Durango: La Laguna,tasa_participacion_mujeres,48.47,4
+4T2024–3T2025,Durango: La Laguna,tasa_subocupacion,4.35,4
+4T2024–3T2025,Durango: capital,horas_semana_promedio,40.4,4
+4T2024–3T2025,Durango: capital,ingreso_hora_mediana,48.82,4
+4T2024–3T2025,Durango: capital,ingreso_hora_mediana_real,49.26,4
+4T2024–3T2025,Durango: capital,ingreso_mensual_mediana,8600.0,4
+4T2024–3T2025,Durango: capital,ingreso_mensual_mediana_formales,10267.5,4
+4T2024–3T2025,Durango: capital,ingreso_mensual_mediana_formales_real,10361.54,4
+4T2024–3T2025,Durango: capital,ingreso_mensual_mediana_informales,7417.5,4
+4T2024–3T2025,Durango: capital,ingreso_mensual_mediana_informales_real,7483.26,4
+4T2024–3T2025,Durango: capital,ingreso_mensual_mediana_real,8678.98,4
+4T2024–3T2025,Durango: capital,ocupados_formales,171978.5,4
+4T2024–3T2025,Durango: capital,ocupados_informales,127909.0,4
+4T2024–3T2025,Durango: capital,pct_asalariados,77.25,4
+4T2024–3T2025,Durango: capital,pct_ingreso_no_especificado,14.66,4
+4T2024–3T2025,Durango: capital,poblacion_15_mas,501975.5,4
+4T2024–3T2025,Durango: capital,poblacion_ocupada,299887.5,4
+4T2024–3T2025,Durango: capital,tasa_desocupacion,3.41,4
+4T2024–3T2025,Durango: capital,tasa_informalidad,42.64,4
+4T2024–3T2025,Durango: capital,tasa_participacion,61.86,4
+4T2024–3T2025,Durango: capital,tasa_participacion_hombres,73.47,4
+4T2024–3T2025,Durango: capital,tasa_participacion_mujeres,51.89,4
+4T2024–3T2025,Durango: capital,tasa_subocupacion,3.76,4
+4T2024–3T2025,Durango: resto del estado,horas_semana_promedio,37.92,4
+4T2024–3T2025,Durango: resto del estado,ingreso_hora_mediana,44.01,4
+4T2024–3T2025,Durango: resto del estado,ingreso_hora_mediana_real,44.42,4
+4T2024–3T2025,Durango: resto del estado,ingreso_mensual_mediana,7632.5,4
+4T2024–3T2025,Durango: resto del estado,ingreso_mensual_mediana_formales,9810.0,4
+4T2024–3T2025,Durango: resto del estado,ingreso_mensual_mediana_formales_real,9901.24,4
+4T2024–3T2025,Durango: resto del estado,ingreso_mensual_mediana_informales,6102.0,4
+4T2024–3T2025,Durango: resto del estado,ingreso_mensual_mediana_informales_real,6157.6,4
+4T2024–3T2025,Durango: resto del estado,ingreso_mensual_mediana_real,7701.13,4
+4T2024–3T2025,Durango: resto del estado,ocupados_formales,122556.25,4
+4T2024–3T2025,Durango: resto del estado,ocupados_informales,239538.75,4
+4T2024–3T2025,Durango: resto del estado,pct_asalariados,61.34,4
+4T2024–3T2025,Durango: resto del estado,pct_ingreso_no_especificado,6.62,4
+4T2024–3T2025,Durango: resto del estado,poblacion_15_mas,626584.75,4
+4T2024–3T2025,Durango: resto del estado,poblacion_ocupada,362095.0,4
+4T2024–3T2025,Durango: resto del estado,tasa_desocupacion,2.69,4
+4T2024–3T2025,Durango: resto del estado,tasa_informalidad,66.15,4
+4T2024–3T2025,Durango: resto del estado,tasa_participacion,59.39,4
+4T2024–3T2025,Durango: resto del estado,tasa_participacion_hombres,77.1,4
+4T2024–3T2025,Durango: resto del estado,tasa_participacion_mujeres,42.55,4
+4T2024–3T2025,Durango: resto del estado,tasa_subocupacion,6.59,4
+4T2024–3T2025,Nacional,horas_semana_promedio,40.52,4
+4T2024–3T2025,Nacional,ingreso_hora_mediana,47.26,4
+4T2024–3T2025,Nacional,ingreso_hora_mediana_real,47.68,4
+4T2024–3T2025,Nacional,ingreso_mensual_mediana,8485.5,4
+4T2024–3T2025,Nacional,ingreso_mensual_mediana_formales,11187.5,4
+4T2024–3T2025,Nacional,ingreso_mensual_mediana_formales_real,11285.92,4
+4T2024–3T2025,Nacional,ingreso_mensual_mediana_informales,6450.0,4
+4T2024–3T2025,Nacional,ingreso_mensual_mediana_informales_real,6509.24,4
+4T2024–3T2025,Nacional,ingreso_mensual_mediana_real,8561.86,4
+4T2024–3T2025,Nacional,ocupados_formales,26862433.75,4
+4T2024–3T2025,Nacional,ocupados_informales,32503257.25,4
+4T2024–3T2025,Nacional,pct_asalariados,69.16,4
+4T2024–3T2025,Nacional,pct_ingreso_no_especificado,16.62,4
+4T2024–3T2025,Nacional,poblacion_15_mas,102469931.75,4
+4T2024–3T2025,Nacional,poblacion_ocupada,59365691.0,4
+4T2024–3T2025,Nacional,tasa_desocupacion,2.64,4
+4T2024–3T2025,Nacional,tasa_informalidad,54.75,4
+4T2024–3T2025,Nacional,tasa_participacion,59.51,4
+4T2024–3T2025,Nacional,tasa_participacion_hombres,75.06,4
+4T2024–3T2025,Nacional,tasa_participacion_mujeres,45.82,4
+4T2024–3T2025,Nacional,tasa_subocupacion,7.32,4
+4T2025–3T2026,Durango,horas_semana_promedio,39.35,4
+4T2025–3T2026,Durango,ingreso_hora_mediana,51.07,4
+4T2025–3T2026,Durango,ingreso_hora_mediana_real,49.67,4
+4T2025–3T2026,Durango,ingreso_mensual_mediana,8915.0,4
+4T2025–3T2026,Durango,ingreso_mensual_mediana_formales,10977.5,4
+4T2025–3T2026,Durango,ingreso_mensual_mediana_formales_real,10674.78,4
+4T2025–3T2026,Durango,ingreso_mensual_mediana_informales,6860.0,4
+4T2025–3T2026,Durango,ingreso_mensual_mediana_informales_real,6670.24,4
+4T2025–3T2026,Durango,ingreso_mensual_mediana_real,8669.89,4
+4T2025–3T2026,Durango,ocupados_formales,388820.25,4
+4T2025–3T2026,Durango,ocupados_informales,480379.25,4
+4T2025–3T2026,Durango,pct_asalariados,68.59,4
+4T2025–3T2026,Durango,pct_ingreso_no_especificado,10.42,4
+4T2025–3T2026,Durango,poblacion_15_mas,1486325.75,4
+4T2025–3T2026,Durango,poblacion_ocupada,869199.5,4
+4T2025–3T2026,Durango,tasa_desocupacion,3.06,4
+4T2025–3T2026,Durango,tasa_informalidad,55.27,4
+4T2025–3T2026,Durango,tasa_participacion,60.32,4
+4T2025–3T2026,Durango,tasa_participacion_hombres,75.52,4
+4T2025–3T2026,Durango,tasa_participacion_mujeres,46.76,4
+4T2025–3T2026,Durango,tasa_subocupacion,4.77,4
+4T2025–3T2026,Durango: La Laguna,horas_semana_promedio,40.18,4
+4T2025–3T2026,Durango: La Laguna,ingreso_hora_mediana,56.54,4
+4T2025–3T2026,Durango: La Laguna,ingreso_hora_mediana_real,54.97,4
+4T2025–3T2026,Durango: La Laguna,ingreso_mensual_mediana,10293.75,4
+4T2025–3T2026,Durango: La Laguna,ingreso_mensual_mediana_formales,11653.75,4
+4T2025–3T2026,Durango: La Laguna,ingreso_mensual_mediana_formales_real,11331.07,4
+4T2025–3T2026,Durango: La Laguna,ingreso_mensual_mediana_informales,7310.0,4
+4T2025–3T2026,Durango: La Laguna,ingreso_mensual_mediana_informales_real,7106.36,4
+4T2025–3T2026,Durango: La Laguna,ingreso_mensual_mediana_real,10009.94,4
+4T2025–3T2026,Durango: La Laguna,ocupados_formales,127619.0,4
+4T2025–3T2026,Durango: La Laguna,ocupados_informales,76651.25,4
+4T2025–3T2026,Durango: La Laguna,pct_asalariados,77.4,4
+4T2025–3T2026,Durango: La Laguna,pct_ingreso_no_especificado,10.32,4
+4T2025–3T2026,Durango: La Laguna,poblacion_15_mas,334017.0,4
+4T2025–3T2026,Durango: La Laguna,poblacion_ocupada,204270.25,4
+4T2025–3T2026,Durango: La Laguna,tasa_desocupacion,3.14,4
+4T2025–3T2026,Durango: La Laguna,tasa_informalidad,37.53,4
+4T2025–3T2026,Durango: La Laguna,tasa_participacion,63.14,4
+4T2025–3T2026,Durango: La Laguna,tasa_participacion_hombres,75.53,4
+4T2025–3T2026,Durango: La Laguna,tasa_participacion_mujeres,52.23,4
+4T2025–3T2026,Durango: La Laguna,tasa_subocupacion,5.12,4
+4T2025–3T2026,Durango: capital,horas_semana_promedio,40.68,4
+4T2025–3T2026,Durango: capital,ingreso_hora_mediana,52.05,4
+4T2025–3T2026,Durango: capital,ingreso_hora_mediana_real,50.62,4
+4T2025–3T2026,Durango: capital,ingreso_mensual_mediana,9675.0,4
+4T2025–3T2026,Durango: capital,ingreso_mensual_mediana_formales,10832.5,4
+4T2025–3T2026,Durango: capital,ingreso_mensual_mediana_formales_real,10534.44,4
+4T2025–3T2026,Durango: capital,ingreso_mensual_mediana_informales,7870.0,4
+4T2025–3T2026,Durango: capital,ingreso_mensual_mediana_informales_real,7654.43,4
+4T2025–3T2026,Durango: capital,ingreso_mensual_mediana_real,9407.58,4
+4T2025–3T2026,Durango: capital,ocupados_formales,169444.75,4
+4T2025–3T2026,Durango: capital,ocupados_informales,136754.75,4
+4T2025–3T2026,Durango: capital,pct_asalariados,75.73,4
+4T2025–3T2026,Durango: capital,pct_ingreso_no_especificado,16.22,4
+4T2025–3T2026,Durango: capital,poblacion_15_mas,519825.5,4
+4T2025–3T2026,Durango: capital,poblacion_ocupada,306199.5,4
+4T2025–3T2026,Durango: capital,tasa_desocupacion,4.09,4
+4T2025–3T2026,Durango: capital,tasa_informalidad,44.66,4
+4T2025–3T2026,Durango: capital,tasa_participacion,61.42,4
+4T2025–3T2026,Durango: capital,tasa_participacion_hombres,73.3,4
+4T2025–3T2026,Durango: capital,tasa_participacion_mujeres,51.11,4
+4T2025–3T2026,Durango: capital,tasa_subocupacion,3.86,4
+4T2025–3T2026,Durango: resto del estado,horas_semana_promedio,37.73,4
+4T2025–3T2026,Durango: resto del estado,ingreso_hora_mediana,46.9,4
+4T2025–3T2026,Durango: resto del estado,ingreso_hora_mediana_real,45.6,4
+4T2025–3T2026,Durango: resto del estado,ingreso_mensual_mediana,7805.0,4
+4T2025–3T2026,Durango: resto del estado,ingreso_mensual_mediana_formales,10447.5,4
+4T2025–3T2026,Durango: resto del estado,ingreso_mensual_mediana_formales_real,10158.96,4
+4T2025–3T2026,Durango: resto del estado,ingreso_mensual_mediana_informales,6450.0,4
+4T2025–3T2026,Durango: resto del estado,ingreso_mensual_mediana_informales_real,6273.71,4
+4T2025–3T2026,Durango: resto del estado,ingreso_mensual_mediana_real,7591.23,4
+4T2025–3T2026,Durango: resto del estado,ocupados_formales,91756.5,4
+4T2025–3T2026,Durango: resto del estado,ocupados_informales,266973.25,4
+4T2025–3T2026,Durango: resto del estado,pct_asalariados,57.5,4
+4T2025–3T2026,Durango: resto del estado,pct_ingreso_no_especificado,5.56,4
+4T2025–3T2026,Durango: resto del estado,poblacion_15_mas,632483.25,4
+4T2025–3T2026,Durango: resto del estado,poblacion_ocupada,358729.75,4
+4T2025–3T2026,Durango: resto del estado,tasa_desocupacion,2.1,4
+4T2025–3T2026,Durango: resto del estado,tasa_informalidad,74.45,4
+4T2025–3T2026,Durango: resto del estado,tasa_participacion,57.93,4
+4T2025–3T2026,Durango: resto del estado,tasa_participacion_hombres,77.28,4
+4T2025–3T2026,Durango: resto del estado,tasa_participacion_mujeres,40.13,4
+4T2025–3T2026,Durango: resto del estado,tasa_subocupacion,5.34,4
+4T2025–3T2026,Nacional,horas_semana_promedio,40.4,4
+4T2025–3T2026,Nacional,ingreso_hora_mediana,51.46,4
+4T2025–3T2026,Nacional,ingreso_hora_mediana_real,50.05,4
+4T2025–3T2026,Nacional,ingreso_mensual_mediana,9191.25,4
+4T2025–3T2026,Nacional,ingreso_mensual_mediana_formales,12127.5,4
+4T2025–3T2026,Nacional,ingreso_mensual_mediana_formales_real,11795.11,4
+4T2025–3T2026,Nacional,ingreso_mensual_mediana_informales,7310.0,4
+4T2025–3T2026,Nacional,ingreso_mensual_mediana_informales_real,7106.09,4
+4T2025–3T2026,Nacional,ingreso_mensual_mediana_real,8936.66,4
+4T2025–3T2026,Nacional,ocupados_formales,26959012.25,4
+4T2025–3T2026,Nacional,ocupados_informales,32926250.25,4
+4T2025–3T2026,Nacional,pct_asalariados,68.78,4
+4T2025–3T2026,Nacional,pct_ingreso_no_especificado,9.77,4
+4T2025–3T2026,Nacional,poblacion_15_mas,104206590.5,4
+4T2025–3T2026,Nacional,poblacion_ocupada,59885262.5,4
+4T2025–3T2026,Nacional,tasa_desocupacion,2.66,4
+4T2025–3T2026,Nacional,tasa_informalidad,54.98,4
+4T2025–3T2026,Nacional,tasa_participacion,59.04,4
+4T2025–3T2026,Nacional,tasa_participacion_hombres,74.16,4
+4T2025–3T2026,Nacional,tasa_participacion_mujeres,45.69,4
+4T2025–3T2026,Nacional,tasa_subocupacion,6.82,4
+2023,Durango,tasa_ocupacion,58.73,4
+2023,Durango: La Laguna,tasa_ocupacion,59.7,4
+2023,Durango: capital,tasa_ocupacion,60.03,4
+2023,Durango: resto del estado,tasa_ocupacion,57.12,4
+2023,Nacional,tasa_ocupacion,58.71,4
+2024,Durango,tasa_ocupacion,58.63,4
+2024,Durango: La Laguna,tasa_ocupacion,57.98,4
+2024,Durango: capital,tasa_ocupacion,60.43,4
+2024,Durango: resto del estado,tasa_ocupacion,57.54,4
+2024,Nacional,tasa_ocupacion,58.51,4
+2025,Durango,tasa_ocupacion,58.75,4
+2025,Durango: La Laguna,tasa_ocupacion,60.17,4
+2025,Durango: capital,tasa_ocupacion,59.44,4
+2025,Durango: resto del estado,tasa_ocupacion,57.45,4
+2025,Nacional,tasa_ocupacion,57.79,4
+4T2024–3T2025,Durango,tasa_ocupacion,58.74,4
+4T2024–3T2025,Durango: La Laguna,tasa_ocupacion,59.03,4
+4T2024–3T2025,Durango: capital,tasa_ocupacion,59.74,4
+4T2024–3T2025,Durango: resto del estado,tasa_ocupacion,57.79,4
+4T2024–3T2025,Nacional,tasa_ocupacion,57.93,4
+4T2025–3T2026,Durango,tasa_ocupacion,58.48,4
+4T2025–3T2026,Durango: La Laguna,tasa_ocupacion,61.16,4
+4T2025–3T2026,Durango: capital,tasa_ocupacion,58.9,4
+4T2025–3T2026,Durango: resto del estado,tasa_ocupacion,56.72,4
+4T2025–3T2026,Nacional,tasa_ocupacion,57.47,4

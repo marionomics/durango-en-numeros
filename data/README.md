@@ -140,6 +140,11 @@ Esta información alimenta la nota metodológica en `paper/`.
 - Fuente: las tablas de `data/processed/`; se genera con `make analisis` (`src/durango/analisis/cifras.py`)
 - Una fila por cifra del reporte: `eje`, `cifra` (texto listo), `valor`, `unidad`, `corte`, `tabla` (de dónde sale)
 - Regla: ninguna cifra entra al reporte si no está aquí o en otra tabla procesada
+- Eje Productividad: PIB por entidad (precios de 2018) entre la población ocupada de la ENOE (promedio de 4
+  trimestres): el último año con PIB publicado contra el anterior (2025 contra 2024) y 2026 estimado con el PIB
+  de `pib_estimacion_2026.csv` (escenario plano) entre los ocupados de los trimestres publicados. El país va sin minería petrolera en el PIB; sus ocupados no se restan. Es la medida de
+  empleo y productividad para el total del estado; el personal ocupado de los Censos se usa solo por subsector y
+  municipio, y no es "empleo" (deja fuera el campo, el gobierno y el trabajo fuera de establecimientos)
 
 ## ganaderia_municipal.csv
 
@@ -226,9 +231,49 @@ Esta información alimenta la nota metodológica en `paper/`.
 - Indicadores: población ocupada, tasa de desocupación (% de la PEA), tasa de informalidad laboral TIL1 (`emp_ppal` = 1,
   % de ocupados), mediana del ingreso mensual (pesos corrientes, ocupados con ingreso > 0), horas promedio. Control: la
   desocupación de Durango en 3T-2026 da 3.8%, igual a la del BIE de INEGI
+- Indicadores nuevos (15 dic.): población de 15+, ocupados formales e informales, tasa de participación (total, hombres,
+  mujeres), % de asalariados, tasa de subocupación, % con ingreso no especificado, mediana del ingreso por hora y del
+  ingreso mensual de formales e informales
+- Áreas: `Durango`, `Nacional` y tres regiones de Durango por `cd_a`: `Durango: capital` (26), `Durango: La Laguna` (6:
+  Gómez Palacio y Lerdo) y `Durango: resto del estado` (83 a 86). Las regiones tienen de 1,300 a 3,000 ocupados en la
+  muestra por trimestre: usarlas en promedio anual
 - Sectores: `rama_est2` (12 grandes sectores), ocupados, informales, tasa de informalidad y `n_muestra`
 - Cuidado: muestra estatal de ~5,800 ocupados por trimestre; un sector con menos de 300 casos (minería y electricidad,
   gobierno) es poco confiable, y cambios de 1 a 2 puntos de un año a otro pueden ser ruido
+
+## enoe_anual.csv, enoe_cambio_sector.csv
+
+- Fuente: `enoe_indicadores.csv`, `enoe_sectores.csv` e INPC de Banxico (`contexto_mensual.csv`);
+  `src/durango/analisis/enoe.py` (`make analisis`)
+- `enoe_anual.csv`: `periodo` (años calendario completos desde 2023, más el último año con datos y el anterior en
+  ventanas de cuatro trimestres, p. ej. "4T2025–3T2026" y "4T2024–3T2025"), `area`, `indicador`, `valor` (promedio de
+  los trimestres), `n_trimestres`. Los ingresos con sufijo `_real` están en pesos de 2025 (INPC promedio del
+  trimestre). Agrega `tasa_ocupacion` (ocupados / población 15+). 2019 no se usa aquí: solo donde se cruza con los
+  Censos o el PIB
+- `enoe_cambio_sector.csv`: por `area` y `sector`, ocupados, formales e informales del año anterior (`_previo`) y del
+  último año con datos (`_ultimo`), su cambio, `aportacion_*_pp` (puntos porcentuales del cambio total) y
+  `n_muestra_ultimo`; los periodos van en `periodo_previo` y `periodo_ultimo`
+- Comparabilidad: los microdatos de 2019 traen el factor `fac` ajustado el 22 nov. 2021 a las estimaciones de
+  población del Marco de Muestreo de Viviendas (nota dentro de cada zip), la misma base que la ENOE^N. La población
+  de 15+ de la ENOE (Durango +10.6% de 2019 a 2025) no coincide con CONAPO: son estimaciones distintas. Las medianas de ingreso se amontonan en
+  cifras redondas (8,600 = 2 × 4,300) y el ingreso no especificado subió de 6% a 11% de los ocupados de Durango en
+  2025; para comparar con el país conviene el ingreso por hora
+
+## emec_entidad_variacion.csv
+
+- Fuente: INEGI, Encuesta Mensual sobre Empresas Comerciales (EMEC), serie 2018, Cuadro 2 de los boletines mensuales
+  ("Variación de los indicadores de empresas comerciales, por sector de actividad y entidad federativa"). `make emec`
+  baja los PDF a `data/raw/emec/boletines/`; `src/durango/clean/emec.py` los lee con `pdftotext -layout` (poppler).
+  Los datos abiertos por entidad (`emec_mensual_entidad_federativa_csv.zip`) se quedaron en marzo de 2025
+- Corte: enero de 2025 a septiembre de 2026 (el boletín de octubre sale el 17 dic. 2026)
+- Variables: `mes` (de los datos), `entidad` (32 y `Nacional`), `sector` (`mayor`, `menor`), `variable` (`ingresos`,
+  `personal`, `mercancias`, `remuneraciones_medias`), `variacion_anual` (% contra el mismo mes del año anterior; real
+  salvo personal), `boletin`
+- NO USAR para comparar a Durango con el país. Según la nota metodológica de los boletines, los dominios de estudio
+  son 38 ramas y un subsector a nivel nacional: los estados no son dominio de estudio. Desde noviembre de 2025 la
+  variación estatal del comercio al por menor casi copia a la nacional (desviación estándar entre estados de 0.3
+  puntos, contra 2 a 6 antes). En 2025 el promedio de Durango da 2.3% (país 2.4%) y el PIB por actividad da 2.7%
+  (país 2.2%): no cuadran
 
 ## construccion_enec_mensual.csv
 
@@ -390,3 +435,11 @@ Esta información alimenta la nota metodológica en `paper/`.
   Municipios con menos de 50 puestos IMSS: sin cambio anual ni serie.
 - Valores estatales: puestos por cada 100 y remesas por habitante son la suma de los municipios; valor agregado por
   persona ocupada sale del total estatal de los Censos 2024 (383.7 miles de pesos).
+
+## referencias.csv (captura manual)
+
+- Base de referencias del reporte: datos oficiales, documentos oficiales, reportes, literatura académica y prensa.
+- Variables: `id`, `tipo` (dato, oficial, reporte, academica, prensa, secundaria), `autor`, `anio`, `titulo`, `medio`,
+  `url`, `secciones` (secciones del índice separadas por `;`; `met` = anexo metodológico) y `estado` (usada, citar, por
+  leer, por consultar, por verificar).
+- Se actualiza a mano cada vez que se usa una fuente nueva. Alimenta la bibliografía de la nota en LaTeX.

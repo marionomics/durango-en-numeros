@@ -1,7 +1,7 @@
 """Gráficas de la matriz de oportunidades (Censos Económicos 2019 y 2024).
 
 - oportunidades_matriz: subsectores con 1,000 ocupados o más; eje x especialización (coeficiente de localización,
-  escala logarítmica), eje y ventaja contra el país (crecimiento del empleo 2018–2023 en Durango menos el del país
+  escala logarítmica), eje y ventaja contra el país (crecimiento del personal ocupado 2018–2023 en Durango menos el del país
   en el mismo subsector). Los comerciables en negro, con nombre.
 - oportunidades_productividad: los subsectores comerciables, valor agregado por ocupado como % del nacional.
 """
@@ -32,17 +32,17 @@ def matriz() -> None:
     c = m[m["comerciable"]]
     ss = pd.read_csv(PROCESSED / "censos_shift_share.csv").set_index("sector").loc["total"]
     fig, ax = e.lienzo(
-        titulo="Durango gana empleo en lo que ya sabe hacer: equipo de transporte creció\n"
+        titulo="Durango gana personal ocupado en lo que ya sabe hacer: equipo de transporte creció\n"
                f"{c.set_index('codigo').loc['336', 'crec_po_dgo']:.0f}% contra "
                f"{c.set_index('codigo').loc['336', 'crec_po_nac']:.0f}% en el país; ropa y madera se quedan atrás",
-        unidad="Especialización (eje horizontal) contra crecimiento del empleo de 2018 a 2023 frente al mismo "
+        unidad="Especialización (eje horizontal) contra crecimiento del personal ocupado de 2018 a 2023 frente al mismo "
                "subsector del país",
         fuente=FUENTE,
-        nota="Especialización: peso del subsector en el empleo de Durango entre su peso en el país (2 = el doble). "
+        nota="Especialización: peso del subsector en el personal ocupado de Durango entre su peso en el país (2 = el doble). "
              "Tamaño del punto: ocupados en 2023.\nEn negro, lo que se vende fuera del estado (minería, "
              "manufactura, carga y hoteles); en gris, comercio y servicios locales. Puntos cortados en ±"
              f"{TOPE} pp.\nDe {ss['cambio']:+,.0f} ocupados, {ss['efecto_competitivo']:+,.0f} se explican porque "
-             "Durango creció más que el país en los mismos subsectores. Carga: el IMSS no confirma el rezago (ver bitácora).",
+             "Durango creció más que el país en los mismos subsectores. Carga: el IMSS no muestra la misma caída.",
         alto_in=5.6, izq_in=0.55, der_in=0.3,
     )
     for d, color, z in [(m[~m["comerciable"]], e.CONTEXTO, 2), (c, e.PRINCIPAL, 3)]:

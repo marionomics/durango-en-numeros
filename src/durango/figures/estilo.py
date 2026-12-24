@@ -60,6 +60,7 @@ def aplicar() -> None:
             "xtick.major.pad": 4,
             "ytick.major.pad": 4,
             "lines.linewidth": 2,
+            "hatch.linewidth": 0.8,  # rayado de las estimaciones
             "lines.solid_capstyle": "round",
             "legend.frameon": False,
             # Texto convertido a trazos: se ve idéntico en Canva aunque no tenga la fuente.

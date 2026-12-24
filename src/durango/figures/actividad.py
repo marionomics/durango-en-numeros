@@ -2,6 +2,7 @@
 
 - actividad_pib_indice: PIB a precios constantes, índice 2019 = 100, Durango y nacional.
 - actividad_sectores: crecimiento del último año por actividad, Durango contra nacional.
+- actividad_aportaciones: aportación de cada actividad, en puntos, al cambio del PIB del último año (gráfica 2).
 """
 
 from __future__ import annotations
@@ -128,10 +129,93 @@ def sectores() -> None:
     print(f"[fig] actividad_sectores: {DESDE}–{u}")
 
 
+# Grupos que no se traslapan y suman el total: nombre -> (ids que suman, ids que restan)
+GRUPOS = {
+    "Construcción": (["756273"], []),
+    "Minería": (["756269"], []),
+    "Maquinaria y equipo de transporte": (["756284"], []),
+    "Industria de la madera": (["756279"], []),
+    "Ropa, cuero y calzado": (["756278"], []),
+    "Muebles": (["756285"], []),
+    "Industria alimentaria": (["756275"], []),
+    "Resto de la manufactura y electricidad": (["756274", "756272"],
+                                               ["756284", "756279", "756278", "756285", "756275"]),
+    "Agropecuario y forestal": (["756262"], []),
+    "Comercio": (["756288", "756289"], []),
+    "Transportes": (["756290"], []),
+    "Gobierno": (["756302"], []),
+    "Resto de los servicios": (["756287"], ["756288", "756289", "756290", "756302"]),
+}
+TOTAL = "756261"
+
+
+def aportaciones_tabla() -> pd.DataFrame:
+    """Aportación en puntos porcentuales de cada grupo al cambio del PIB, último año contra el anterior."""
+    p = _pib().pivot_table(index="id", columns=["area", "anio"], values="mdp_2018")
+    u = int(p.columns.get_level_values("anio").max())
+    filas = {}
+    for nombre, (mas, menos) in GRUPOS.items():
+        g = p.loc[mas].sum() - (p.loc[menos].sum() if menos else 0)
+        filas[nombre] = g
+    g = pd.DataFrame(filas).T
+    out = {}
+    for a in ["Durango", "Nacional"]:
+        tot0 = p.loc[TOTAL, (a, u - 1)]
+        out[a] = (g[(a, u)] - g[(a, u - 1)]) / tot0 * 100
+        resid = (p.loc[TOTAL, (a, u)] - p.loc[TOTAL, (a, u - 1)]) / tot0 * 100 - out[a].sum()
+        assert abs(resid) < 0.05, f"los grupos no suman el total de {a}: residuo {resid:.3f} puntos"
+    t = pd.DataFrame(out)
+    t.attrs["anio"] = u
+    t.attrs["total"] = {a: (p.loc[TOTAL, (a, u)] / p.loc[TOTAL, (a, u - 1)] - 1) * 100 for a in out}
+    return t
+
+
+def aportaciones() -> None:
+    t = aportaciones_tabla()
+    u, tot = t.attrs["anio"], t.attrs["total"]
+    t = t.loc[list(GRUPOS)[::-1]]
+    fig, ax = e.lienzo(
+        titulo=f"En {u}, la construcción y la minería le restaron a Durango más de\n"
+               "tres puntos de PIB; el campo sumó 1.3",
+        unidad=f"Aportación de cada actividad al cambio del PIB real, {u} contra {u - 1}, puntos porcentuales",
+        fuente=FUENTE,
+        nota=(f"PIB total: Durango {tot['Durango']:+.1f}%, país {tot['Nacional']:+.1f}%. Las aportaciones suman el "
+              "cambio total. Maquinaria y equipo de\ntransporte incluye autopartes (SCIAN 333–336). "
+              f"Las cifras de {u} son preliminares y el INEGI las revisa.").replace("-", "−"),
+        alto_in=5.4, izq_in=2.55, der_in=0.3,
+    )
+    y = range(len(t))
+    for i, (_, r) in enumerate(t.iterrows()):
+        ax.plot([r["Nacional"], r["Durango"]], [i, i], color=e.REJILLA, linewidth=2.2, zorder=1)
+    ax.scatter(t["Nacional"], y, color="white", edgecolor=e.COMPARACION, linewidth=1.4, s=42, zorder=2,
+               label="País")
+    ax.scatter(t["Durango"], y, color=e.PRINCIPAL, s=46, zorder=3, label="Durango")
+    for i, (_, r) in enumerate(t.iterrows()):
+        lado = 1 if r["Durango"] >= r["Nacional"] else -1
+        borde = max(r["Durango"], r["Nacional"]) if lado > 0 else min(r["Durango"], r["Nacional"])
+        v = round(r["Durango"], 1)
+        txt = "0.0" if v == 0 else f"{v:+.1f}".replace("-", "−")
+        # Desplazamiento en puntos, no en datos: la etiqueta libra el círculo aunque los dos estén muy juntos.
+        ax.annotate(txt, (borde, i), xytext=(lado * 7, 0), textcoords="offset points", va="center",
+                    ha="left" if lado > 0 else "right", fontsize=8, color=e.TEXTO,
+                    bbox=dict(facecolor="white", edgecolor="none", pad=0.8), zorder=4)
+    ax.set_yticks(list(y))
+    ax.set_yticklabels(t.index)
+    ax.tick_params(axis="y", labelsize=8.5, labelcolor=e.TEXTO)
+    e.rejilla_x(ax, cero=0)
+    ax.xaxis.set_major_formatter(e.con_signo(1))
+    ax.set_xlim(min(t.min().min() - 0.35, -0.5), max(t.max().max() + 0.35, 0.5))
+    ax.legend(loc="upper right", frameon=False, fontsize=8.5)
+    e.guardar(fig, "actividad_aportaciones")
+    print(f"[fig] actividad_aportaciones: {u}")
+    print(t.round(2).iloc[::-1].to_string())
+
+
 def main() -> None:
     e.aplicar()
     pib_indice()
     sectores()
+    aportaciones()
 
 
 if __name__ == "__main__":

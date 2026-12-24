@@ -28,20 +28,23 @@ def crecimiento() -> None:
         unidad="Crecimiento real anual del PIB, por ciento; 2026 es estimación",
         fuente="INEGI: PIB por entidad federativa (2018–2025), ITAEE de Durango y PIB trimestral nacional "
                "(series desestacionalizadas). Estimación propia.",
-        nota=f"2026: barra = rango entre dos supuestos para los trimestres que faltan (−1% por trimestre o la tendencia "
-             f"de 2026); punto = si se quedan en el último dato.\nDatos: Durango hasta {ult['Durango']}, país hasta "
+        nota=f"2026: barra rayada = estimación si los trimestres que faltan se quedan en el último dato; bigote = rango "
+             f"entre caer 1% por trimestre o seguir la tendencia de 2026.\nDatos: Durango hasta {ult['Durango']}, país hasta "
              f"{ult['Nacional']}. El ITAEE todavía no incorpora la revisión del PIB estatal del 7 dic. 2026.",
         der_in=0.3,
     )
     ax.bar([i - w / 2 for i in x], h["Durango"], width=w, color=e.PRINCIPAL, label="Durango", zorder=2)
     ax.bar([i + w / 2 for i in x], h["Nacional"], width=w, color=e.CONTEXTO, label="País", zorder=2)
-    for area, dx, color in [("Durango", -w / 2, e.PRINCIPAL), ("Nacional", w / 2, e.COMPARACION)]:
+    # 2026e: mismas barras y colores que los años observados; rayado = estimación, bigote = rango.
+    for area, dx, color in [("Durango", -w / 2, e.PRINCIPAL), ("Nacional", w / 2, e.CONTEXTO)]:
         g = est[area]
-        ax.plot([xe + dx] * 2, [g["baja"], g["tendencia"]], color=color, linewidth=11, alpha=0.4,
-                solid_capstyle="butt", zorder=2)
-        ax.plot(xe + dx, g["plano"], "o", color=color, markersize=6, zorder=3)
-        ax.annotate(f"{g['plano']:+.1f}".replace("-", "−"), xy=(xe + dx, g["tendencia"]), xytext=(0, 4),
-                    textcoords="offset points", ha="center", va="bottom", fontsize=8.5, color=color)
+        ax.bar(xe + dx, g["plano"], width=w, facecolor=e.FONDO, edgecolor=color, hatch="////", linewidth=1,
+               zorder=2)
+        ax.errorbar(xe + dx, g["plano"], yerr=[[g["plano"] - g["baja"]], [g["tendencia"] - g["plano"]]],
+                    fmt="none", ecolor=e.TEXTO_SECUNDARIO, elinewidth=1, capsize=3, capthick=1, zorder=3)
+    g = est["Durango"]
+    ax.annotate(f"{g['plano']:+.1f}".replace("-", "−"), xy=(xe - w / 2, g["tendencia"]), xytext=(0, 6),
+                textcoords="offset points", ha="center", va="bottom", fontsize=7.5, color=e.TEXTO)
     for i, an in enumerate(anios):
         v = h.loc[an, "Durango"]
         ax.annotate(f"{v:+.1f}".replace("-", "−"), xy=(i - w / 2, v), xytext=(0, 3 if v >= 0 else -3),
