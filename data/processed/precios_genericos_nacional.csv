@@ -1,0 +1,39 @@
+periodo,componente,orden_incidencia,clave,generico,var_anual_pct
+2026-11,Mercancías,1,82,Azúcar,7.59
+2026-11,Mercancías,2,12,"Pasteles, pastelillos y pan dulce empaquetado",4.25
+2026-11,Mercancías,3,89,Gelatina en polvo,4.1
+2026-11,Mercancías,4,189,Dermatológicos,6.59
+2026-11,Mercancías,5,92,Moles y salsas,4.03
+2026-11,Mercancías,6,156,Aparatos de aire acondicionado,7.12
+2026-11,Mercancías,7,5,Harinas de trigo,-1.38
+2026-11,Mercancías,8,276,Desodorantes personales,3.52
+2026-11,Mercancías,9,242,Plantas y flores,5.54
+2026-11,Mercancías,10,38,Queso manchego y Chihuahua,1.07
+2026-11,Servicios,1,292,Servicios profesionales,6.59
+2026-11,Servicios,2,222,Autobús foráneo,6.68
+2026-11,Servicios,3,271,Seguro de automóvil,9.34
+2026-11,Servicios,4,217,Reparación de automóvil,5.34
+2026-11,Servicios,5,216,Mantenimiento de automóvil,5.26
+2026-11,Servicios,6,268,Restaurantes y similares,5.24
+2026-11,Servicios,7,250,Paquetes para fiesta,3.62
+2026-11,Servicios,8,132,Servicio de tintorería,7.32
+2026-11,Servicios,9,265,"Loncherías, fondas, torterías y taquerías",7.19
+2026-11,Servicios,10,131,Servicio de lavandería,7.41
+2026-11,Frutas y verduras,1,76,Tomate verde,78.95
+2026-11,Frutas y verduras,2,70,Jitomate,77.9
+2026-11,Frutas y verduras,3,63,Chile poblano,50.46
+2026-11,Frutas y verduras,4,65,Chile serrano,-16.34
+2026-11,Frutas y verduras,5,81,Otros chiles frescos,4.46
+2026-11,Frutas y verduras,6,72,Nopales,9.42
+2026-11,Frutas y verduras,7,56,Sandía,22.18
+2026-11,Frutas y verduras,8,75,Pepino,9.0
+2026-11,Frutas y verduras,9,52,Papaya,-3.03
+2026-11,Frutas y verduras,10,50,Melón,5.09
+2026-11,Pecuarios,1,14,Huevo,-12.09
+2026-11,Pecuarios,2,22,Pollo,1.2
+2026-11,Pecuarios,3,43,Manteca de cerdo,2.21
+2026-11,Pecuarios,4,25,Vísceras de res,3.28
+2026-11,Pecuarios,5,18,Carne de res,1.27
+2026-11,Pecuarios,6,28,Pescado,-2.4
+2026-11,Pecuarios,7,17,Carne de cerdo,-3.37
+2026-11,Pecuarios,8,27,Camarón,-6.56

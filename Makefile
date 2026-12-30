@@ -1,4 +1,4 @@
-.PHONY: marco-geo mapa web-datos emec censos enec inegi_mineria enoe inegi_actividad contexto ams-local extract clean analisis figures all catalogos imss imss-lote imss-lento imss-local efipem conagua siap banxico inegi denue semarnat se_ied
+.PHONY: precios marco-geo mapa web-datos emec censos enec inegi_mineria enoe inegi_actividad contexto ams-local extract clean analisis figures all catalogos imss imss-lote imss-lento imss-local efipem conagua siap banxico inegi denue semarnat se_ied
 
 all: extract clean analisis figures
 
@@ -135,6 +135,12 @@ mapa:
 	npx -y mapshaper@0.8.25 data/raw/marco_geo/mgem_10.json -filter-fields cvegeo,nomgeo -rename-fields nombre=nomgeo \
 		-simplify 8% keep-shapes -rename-layers municipios -o format=topojson quantization=1e5 \
 		data/processed/durango_municipios.topo.json
+
+# Precios e inflación: INPC por ciudad y componentes, líneas de pobreza, expectativas y salarios reales.
+precios:
+	uv run python -m durango.extract.precios
+	uv run python -m durango.clean.precios
+	uv run python -m durango.analisis.precios
 
 # Datos de la web (edición congelada: solo se regeneran a propósito).
 web-datos:

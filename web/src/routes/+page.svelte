@@ -9,6 +9,7 @@
 		{ titulo: 'Desempeño de la economía', ruta: resolve('/ejes/desempeno') },
 		{ titulo: 'Choques externos', ruta: resolve('/ejes/choques') },
 		{ titulo: 'Factores internos', ruta: resolve('/ejes/internos') },
+		{ titulo: 'Precios e inflación', ruta: resolve('/ejes/precios') },
 		{ titulo: 'Oportunidades de crecimiento', ruta: resolve('/ejes/oportunidades') },
 		{ titulo: 'Propuestas', ruta: resolve('/ejes/propuestas') }
 	];

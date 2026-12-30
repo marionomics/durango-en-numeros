@@ -101,3 +101,31 @@ export interface EjeInternos {
 		fuente: string;
 	};
 }
+
+interface InflacionArea {
+	periodo: string;
+	durango: number;
+	pais: number;
+	torreon: number;
+	lugar_durango: number;
+	n_ciudades: number;
+}
+
+export interface EjePrecios {
+	corte: string;
+	mensual: InflacionArea;
+	quincenal: InflacionArea;
+	ciudades: { ciudad: string; v: number }[];
+	pais: { subyacente: number; no_subyacente: number };
+	componentes: { nombre: string; v: number }[];
+	destacados: Record<string, number>;
+	canasta: { linea: string; ambito: string; pesos: number; pesos_hace_un_anio: number; var: number }[];
+	salarios: {
+		mes: string;
+		imss: { ini: number; fin: number; nominal: number; real: number; inflacion: number };
+		minimo: { anterior: number; nuevo: number; var: number; mensual: number; real_esperado: number };
+	};
+	familia: { personas: number; canasta: number; pct_minimo: number };
+	municipios: { municipio: string; puestos: number; salario: number; nominal: number; real: number; vigilar: boolean }[];
+	expectativas: { general_2027: number; subyacente_2027: number; general_2026: number; encuesta: string };
+}

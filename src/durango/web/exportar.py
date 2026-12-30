@@ -245,6 +245,7 @@ def exportar(destino: Path = DESTINO) -> None:
     _escribir(destino / "estado" / "desempeno.json", ejes.desempeno())
     _escribir(destino / "estado" / "choques.json", ejes.choques())
     _escribir(destino / "estado" / "internos.json", ejes.internos())
+    _escribir(destino / "estado" / "precios.json", ejes.precios())
 
     shutil.copy(PROCESSED / "durango_municipios.topo.json", destino / "mapa.topo.json")
     print(f"[web] {len(list(destino.rglob('*.json')))} archivos en {destino}")

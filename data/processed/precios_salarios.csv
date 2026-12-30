@@ -1,0 +1,4 @@
+concepto,fecha_ini,fecha_fin,valor_ini,valor_fin,var_nominal_pct,inflacion_ref_pct,var_real_pct
+Salario diario promedio IMSS (estado),2025-11-30,2026-11-30,507.31,551.23,8.66,3.98,4.5
+Salario mínimo general diario,2026-01-01,2027-01-01,315.04,348.12,10.5,,
+Salario mínimo general mensual,,2027-01-01,,10588.65,,,

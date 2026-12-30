@@ -424,13 +424,40 @@ Esta información alimenta la nota metodológica en `paper/`.
 - Objeto `municipios`, 39 geometrías con `cvegeo` (5 dígitos) y `nombre`. Coordenadas geográficas (WGS84).
 - Uso: mapas de la web. No sirve para medir áreas (está simplificado).
 
+## precios_*.csv (precios e inflación)
+
+- Se generan con `make precios` (`src/durango/extract/precios.py`, `clean/precios.py`, `analisis/precios.py`).
+  Todas las variaciones son anuales, contra el mismo mes o quincena del año anterior.
+- Fuentes: INEGI, INPC (tabulados predefinidos, base 2.ª quincena de julio de 2018 con ponderadores de 2024; sin
+  token); INEGI, líneas de pobreza por ingresos (boletín mensual en PDF, cifras nacionales); Banxico, Encuesta sobre
+  las Expectativas de los Especialistas en Economía del Sector Privado (dic. 2026); IMSS, puestos afiliados;
+  CONASAMI, salario mínimo 2027 (DOF, 21 dic. 2026).
+- Corte: INPC de noviembre de 2026 y de la 1.ª quincena de diciembre de 2026; IMSS de noviembre de 2026.
+- `precios_inflacion_ciudades.csv`: `periodicidad` (mensual, quincenal), `periodo`, `ciudad` (55 ciudades y
+  Nacional), `serie_inegi`, `var_anual_pct`, `var_periodo_pct`, `var_acumulada_pct`, `lugar` (1 = la mayor
+  inflación anual), `n_ciudades`.
+- `precios_componentes_nacional.csv`: `periodo`, `clasificacion` (componentes u objeto del gasto), `orden`,
+  `nivel`, `concepto`, `var_anual_pct`, `incidencia_mensual_pp`. Solo nacional.
+- `precios_genericos_nacional.csv`: los diez genéricos de mayor incidencia mensual en cuatro componentes, con
+  `var_anual_pct`. Solo nacional.
+- `precios_canasta.csv`: `linea` (canasta alimentaria, línea de pobreza por ingresos), `ambito` (urbano, rural),
+  pesos por persona al mes de nov. 2025 y nov. 2026, `var_anual_pct`.
+- `precios_expectativas.csv`: medianas de la encuesta de Banxico para el cierre de 2026 y de 2027, general y
+  subyacente, y las de la encuesta previa.
+- `precios_salarios.csv`: salario diario promedio IMSS del estado (sin el alta agrícola de Gómez Palacio de nov.
+  2026) y salario mínimo, con cambio nominal y real.
+- `precios_salarios_municipio.csv`: salario diario promedio IMSS por municipio, cambio nominal y real, ciudad del
+  INPC usada (Durango; Torreón para Gómez Palacio y Lerdo) y `vigilar`. La web muestra solo municipios con al menos
+  1,000 puestos.
+- Pendiente: desglose por componente de la ciudad de Durango y precios de gasolina y gas LP (CNE).
+
 ## web/static/datos/ (datos de la web)
 
 - Fuente: `src/durango/web/exportar.py` (`make web-datos`). Edición congelada: solo se regenera a propósito; la
   construcción de la web no lo llama.
 - `municipios.json` (lista de los 39 con `slug`, región y población), `municipio/{slug}.json` (seis indicadores con
   valor estatal, comparables, serie mensual IMSS, alertas, sector principal y matriz), `estado/oportunidades.json`
-  (matriz estatal), `portada.json` (cifra titular, elegida en `CIFRA_PORTADA`) y `mapa.topo.json`.
+  (matriz estatal), `estado/precios.json` (precios e inflación), `portada.json` (cifra titular, elegida en `CIFRA_PORTADA`) y `mapa.topo.json`.
 - Empleo formal: el total estatal y Gómez Palacio se muestran sin el alta agrícola de nov. 2026 (registro único).
   Municipios con menos de 50 puestos IMSS: sin cambio anual ni serie.
 - Valores estatales: puestos por cada 100 y remesas por habitante son la suma de los municipios; valor agregado por

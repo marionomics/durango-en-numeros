@@ -140,3 +140,93 @@ def internos() -> dict:
             "fuente": "INEGI, Estadística de Finanzas Públicas Estatales y Municipales",
         },
     }
+
+
+
+CIUDADES_WEB = {"Durango, Dgo.": "durango", "Nacional": "pais", "Torreón, Coah.": "torreon"}
+QUINCENA = {"1Q": "primera", "2Q": "segunda"}
+
+
+def _periodo_texto(p: str) -> str:
+    """'2026-11' -> 'noviembre de 2026'; '2026-12-1Q' -> 'primera quincena de diciembre de 2026'."""
+    partes = p.split("-")
+    mes = f"{MESES[int(partes[1]) - 1]} de {partes[0]}"
+    return f"{QUINCENA[partes[2]]} quincena de {mes}" if len(partes) == 3 else mes
+
+
+def precios() -> dict:
+    """Precios e inflación: ciudades, componentes, canasta, salarios, municipios y expectativas."""
+    inf = pd.read_csv(PROCESSED / "precios_inflacion_ciudades.csv")
+
+    def area(periodicidad: str) -> dict:
+        d = inf[inf["periodicidad"] == periodicidad]
+        sel = d[d["ciudad"].isin(CIUDADES_WEB)].set_index("ciudad")
+        dgo = sel.loc["Durango, Dgo."]
+        return {"periodo": _periodo_texto(d["periodo"].iloc[0]),
+                **{CIUDADES_WEB[c]: _r(r["var_anual_pct"], 2) for c, r in sel.iterrows()},
+                "lugar_durango": int(dgo["lugar"]), "n_ciudades": int(d["n_ciudades"].iloc[0])}
+
+    men = inf[(inf["periodicidad"] == "mensual") & (inf["ciudad"] != "Nacional")].sort_values("var_anual_pct")
+    ciudades = [{"ciudad": r.ciudad, "v": _r(r.var_anual_pct, 2)} for r in men.itertuples()]
+
+    comp = pd.read_csv(PROCESSED / "precios_componentes_nacional.csv")
+    c = comp[comp["clasificacion"] == "componentes"].set_index("concepto")["var_anual_pct"]
+    componentes = [{"nombre": nombre, "v": _r(c[clave], 1)} for nombre, clave in [
+        ("Frutas y verduras", "Frutas y verduras"),
+        ("Tarifas autorizadas por el gobierno", "Tarifas autorizadas por el gobierno"),
+        ("Alimentos procesados, bebidas y tabaco", "Alimentos, bebidas y tabaco"),
+        ("Servicios", "Servicios"),
+        ("Vivienda", "Vivienda"),
+        ("Energéticos", "Energéticos"),
+        ("Mercancías no alimenticias", "Mercancías no alimenticias"),
+        ("Carnes, huevo y leche (pecuarios)", "Pecuarios"),
+    ]]
+    ge = pd.read_csv(PROCESSED / "precios_genericos_nacional.csv")
+    gen = ge.set_index("generico")["var_anual_pct"]
+    destacados = {k: _r(gen[k], 1) for k in ["Jitomate", "Tomate verde", "Chile poblano", "Huevo", "Pollo",
+                                             "Carne de res", "Loncherías, fondas, torterías y taquerías",
+                                             "Seguro de automóvil"]}
+
+    can = pd.read_csv(PROCESSED / "precios_canasta.csv")
+    sal = pd.read_csv(PROCESSED / "precios_salarios.csv").set_index("concepto")
+    imss = sal.loc["Salario diario promedio IMSS (estado)"]
+    smin = sal.loc["Salario mínimo general diario"]
+    mun = pd.read_csv(PROCESSED / "precios_salarios_municipio.csv", dtype={"cvegeo": str})
+    mun = mun[mun["puestos_con_salario"] >= 1000].sort_values("var_real_pct")
+    exp = pd.read_csv(PROCESSED / "precios_expectativas.csv").set_index("horizonte")
+    exp_2027 = exp.loc["cierre de 2027", "general_pct"]
+    canasta_urbana = can.set_index(["linea", "ambito"]).loc[("Canasta alimentaria", "Urbano"), "pesos_2026_11"]
+    minimo_mensual = sal.loc["Salario mínimo general mensual", "valor_fin"]
+
+    return {
+        "corte": f"INPC, {area('mensual')['periodo']} y {area('quincenal')['periodo']}",
+        "mensual": area("mensual"),
+        "quincenal": area("quincenal"),
+        "ciudades": ciudades,
+        "pais": {"subyacente": _r(c["Subyacente"], 2), "no_subyacente": _r(c["No subyacente"], 2)},
+        "componentes": componentes,
+        "destacados": destacados,
+        "canasta": [{"linea": r.linea, "ambito": r.ambito, "pesos": _r(r.pesos_2026_11, 2),
+                     "pesos_hace_un_anio": _r(r.pesos_2025_11, 2), "var": _r(r.var_anual_pct, 1)}
+                    for r in can.itertuples()],
+        "salarios": {
+            "mes": _periodo_texto(str(imss["fecha_fin"])[:7]),
+            "imss": {"ini": _r(imss["valor_ini"], 0), "fin": _r(imss["valor_fin"], 0),
+                     "nominal": _r(imss["var_nominal_pct"], 1), "real": _r(imss["var_real_pct"], 1),
+                     "inflacion": _r(imss["inflacion_ref_pct"], 2)},
+            "minimo": {"anterior": _r(smin["valor_ini"], 2), "nuevo": _r(smin["valor_fin"], 2),
+                       "var": _r(smin["var_nominal_pct"], 1), "mensual": _r(minimo_mensual, 2),
+                       # Ganancia real si la inflación de 2027 fuera la que esperan los analistas.
+                       "real_esperado": _r(((1 + smin["var_nominal_pct"] / 100) / (1 + exp_2027 / 100) - 1) * 100, 1)},
+        },
+        # Ilustración: canasta alimentaria urbana de cuatro personas contra el salario mínimo mensual de 2027.
+        "familia": {"personas": 4, "canasta": _r(canasta_urbana * 4, 2),
+                    "pct_minimo": _r(canasta_urbana * 4 / minimo_mensual * 100, 0)},
+        "municipios": [{"municipio": r.municipio, "puestos": int(r.puestos_con_salario),
+                        "salario": _r(r.salario_diario_fin, 0), "nominal": _r(r.var_nominal_pct, 1),
+                        "real": _r(r.var_real_pct, 1), "vigilar": bool(r.vigilar)} for r in mun.itertuples()],
+        "expectativas": {"general_2027": _r(exp.loc["cierre de 2027", "general_pct"], 2),
+                         "subyacente_2027": _r(exp.loc["cierre de 2027", "subyacente_pct"], 2),
+                         "general_2026": _r(exp.loc["cierre de 2026", "general_pct"], 2),
+                         "encuesta": "diciembre de 2026"},
+    }

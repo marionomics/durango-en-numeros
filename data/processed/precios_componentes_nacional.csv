@@ -1,0 +1,26 @@
+periodo,clasificacion,orden,nivel,concepto,var_anual_pct,incidencia_mensual_pp
+2026-11,componentes,0,0,Precios al Consumidor (INPC),3.88,0.782
+2026-11,componentes,1,1,Subyacente,3.65,0.031
+2026-11,componentes,2,2,Mercancías,3.13,-0.057
+2026-11,componentes,3,3,"Alimentos, bebidas y tabaco",4.63,0.027
+2026-11,componentes,4,3,Mercancías no alimenticias,1.83,-0.083
+2026-11,componentes,5,2,Servicios,4.14,0.087
+2026-11,componentes,6,2,Vivienda,3.53,0.043
+2026-11,componentes,7,3,Educación (colegiaturas),5.84,0.0
+2026-11,componentes,8,3,Otros servicios,4.48,0.044
+2026-11,componentes,9,1,No subyacente,4.65,0.752
+2026-11,componentes,10,2,Agropecuarios,5.99,0.437
+2026-11,componentes,11,3,Frutas y verduras,17.88,0.335
+2026-11,componentes,12,3,Pecuarios,-1.97,0.102
+2026-11,componentes,13,2,Energéticos y tarifas autorizadas por el gobierno,3.59,0.315
+2026-11,componentes,14,3,Energéticos,2.68,0.306
+2026-11,componentes,15,3,Tarifas autorizadas por el gobierno,5.19,0.009
+2026-11,objeto del gasto,0,0,Precios al Consumidor (INPC),3.88,0.0
+2026-11,objeto del gasto,1,1,"1. Alimentos, bebidas y tabaco",5.13,0.0
+2026-11,objeto del gasto,2,1,"2. Ropa, calzado y accesorios",2.47,0.0
+2026-11,objeto del gasto,3,1,3. Vivienda,3.52,0.0
+2026-11,objeto del gasto,4,1,"4. Muebles, aparatos y accesorios domésticos",1.74,0.0
+2026-11,objeto del gasto,5,1,5. Salud y cuidado personal,3.4,0.0
+2026-11,objeto del gasto,6,1,6. Transporte,2.81,0.0
+2026-11,objeto del gasto,7,1,7. Educación y esparcimiento,2.13,0.0
+2026-11,objeto del gasto,8,1,8. Otros servicios,6.39,0.0
