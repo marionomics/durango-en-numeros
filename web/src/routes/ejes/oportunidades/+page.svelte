@@ -48,7 +48,7 @@
 
 	<Scrolly {pasos} bind:paso>
 		{#snippet grafica()}
-			<Matriz puntos={data.op.puntos} resaltar={RESALTE[paso]} alto={340} />
+			<Matriz puntos={data.op.puntos} resaltar={RESALTE[paso]} alto={340} etiquetas={3} />
 			<p class="fuente">Fuente: INEGI, Censos Económicos 2019 y 2024. Periodo: 2018–2023. Referencia: el país.</p>
 		{/snippet}
 	</Scrolly>

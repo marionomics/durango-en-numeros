@@ -1,16 +1,19 @@
 <script lang="ts">
 	import { extent, max } from 'd3-array';
-	import { scaleLog, scaleLinear, scaleSqrt } from 'd3-scale';
+	import { scaleLog, scaleSqrt, scaleSymlog } from 'd3-scale';
 	import { duracion } from '../movimiento';
 	import { conSigno } from '../textos';
+	import { corto } from '../subsectores';
 	import type { Punto } from '../datos';
 
 	interface Props {
 		puntos: Punto[];
 		resaltar?: Punto['cuadrante'] | null;
 		alto?: number;
+		/** Cuántos subsectores etiquetar: los de más empleo entre los resaltados (0 = ninguno). */
+		etiquetas?: number;
 	}
-	let { puntos, resaltar = null, alto = 320 }: Props = $props();
+	let { puntos, resaltar = null, alto = 320, etiquetas = 0 }: Props = $props();
 	let ancho = $state(320);
 	let elegido = $state<Punto | null>(null);
 	const m = { arriba: 22, derecha: 10, abajo: 30, izquierda: 10 };
@@ -22,12 +25,51 @@
 		const lim = Math.max(Math.abs(Math.log10(a)), Math.abs(Math.log10(b)), 0.3);
 		return scaleLog().domain([10 ** -lim, 10 ** lim]).range([m.izquierda, ancho - m.derecha]);
 	});
+	// Escala simétrica logarítmica: comprime los subsectores extremos (p. ej. +208 puntos) para que el resto no
+	// quede aplastado en el centro. El cero y, por lo tanto, los cuadrantes no cambian.
 	const y = $derived.by(() => {
-		const lim = Math.max(...puntos.map((p) => Math.abs(p.ventaja_pp)), 5);
-		return scaleLinear().domain([-lim, lim]).nice().range([alto - m.abajo, m.arriba]);
+		const lim = Math.max(...puntos.map((p) => Math.abs(p.ventaja_pp)), 5) * 1.1;
+		return scaleSymlog().constant(10).domain([-lim, lim]).range([alto - m.abajo, m.arriba]);
 	});
 	const t = duracion(400);
 	const r = $derived(scaleSqrt().domain([0, max(puntos, (p) => p.empleo) ?? 1]).range([2.5, 14]));
+
+	// Etiquetas: se prueban cuatro posiciones alrededor del círculo (hacia afuera del eje, arriba, abajo y hacia
+	// adentro) y se usa la primera que no choca con otra etiqueta ni se sale del recuadro. El ancho del texto se estima por caracteres.
+	const ALTO_ETIQUETA = 14;
+	const ANCHO_CARACTER = 6.3;
+	type Caja = { x0: number; x1: number; y0: number; y1: number };
+	const choca = (a: Caja, b: Caja) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+	const rotulos = $derived.by(() => {
+		if (!etiquetas) return [];
+		const puestas: { codigo: string; texto: string; tx: number; ty: number; ancla: 'start' | 'end' | 'middle'; caja: Caja }[] = [];
+		const elegibles = puntos
+			.filter((p) => resaltar === null || p.cuadrante === resaltar)
+			.sort((a, b) => b.empleo - a.empleo)
+			.slice(0, etiquetas);
+		for (const p of elegibles) {
+			const texto = corto(p.codigo, p.actividad);
+			const w = texto.length * ANCHO_CARACTER;
+			const cx = x(p.cl);
+			const cy = y(p.ventaja_pp);
+			const d = r(p.empleo) + 4;
+			const opciones: { tx: number; ty: number; ancla: 'start' | 'end' | 'middle'; caja: Caja }[] = [
+				{ tx: cx + d, ty: cy + 4, ancla: 'start', caja: { x0: cx + d, x1: cx + d + w, y0: cy - 7, y1: cy + 7 } },
+				{ tx: cx - d, ty: cy + 4, ancla: 'end', caja: { x0: cx - d - w, x1: cx - d, y0: cy - 7, y1: cy + 7 } },
+				{ tx: cx, ty: cy - d - 2, ancla: 'middle', caja: { x0: cx - w / 2, x1: cx + w / 2, y0: cy - d - 13, y1: cy - d + 1 } },
+				{ tx: cx, ty: cy + d + 11, ancla: 'middle', caja: { x0: cx - w / 2, x1: cx + w / 2, y0: cy + d, y1: cy + d + ALTO_ETIQUETA } }
+			];
+			// Del lado de su cuadrante primero: a la izquierda del eje vertical, la etiqueta va a la izquierda.
+			if (cx < x(1)) [opciones[0], opciones[1]] = [opciones[1], opciones[0]];
+			// Hacia adentro del eje va al final: antes se prueba arriba y abajo.
+			opciones.push(opciones.splice(1, 1)[0]);
+			const dentro = (c: Caja) => c.x0 >= 0 && c.x1 <= ancho && c.y0 >= m.arriba && c.y1 <= alto - m.abajo;
+			const libre = (c: Caja) => !puestas.some((q) => choca(c, q.caja));
+			const elegida = opciones.find((o) => dentro(o.caja) && libre(o.caja)) ?? opciones.find((o) => dentro(o.caja)) ?? opciones[0];
+			puestas.push({ codigo: p.codigo, texto, ...elegida });
+		}
+		return puestas;
+	});
 </script>
 
 <div class="matriz" bind:clientWidth={ancho}>
@@ -58,6 +100,15 @@
 				}}
 			/>
 		{/each}
+		{#each rotulos as e (e.codigo)}
+			<text
+				x={e.tx}
+				y={e.ty}
+				text-anchor={e.ancla}
+				class="rotulo"
+				aria-hidden="true">{e.texto}</text
+			>
+		{/each}
 	</svg>
 	<p class="detalle" aria-live="polite">
 		{#if elegido}
@@ -80,4 +131,5 @@
 	circle.activo { fill: var(--principal); opacity: 0.85; }
 	circle.elegido { stroke: var(--principal); stroke-width: 2.5; }
 	.detalle { font-size: 0.85rem; min-height: 2.6em; }
+	.rotulo { font-size: 0.75rem; font-weight: 600; fill: var(--principal); paint-order: stroke; stroke: var(--fondo); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
 </style>
